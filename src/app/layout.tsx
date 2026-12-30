@@ -1,34 +1,61 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Oswald } from "next/font/google";
+import { Geist, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { ScrollProgressRail } from "@/components/portfolio/ScrollProgressRail";
 import "./globals.css";
 
-const oswald = Oswald({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Umang Sharma — Systems Builder, AI Automation & Shopify Engineering",
+  metadataBase: new URL("https://umang-sharma-portfolio.vercel.app"),
+  title: {
+    default: "Umang Sharma — Private Engineering Command Centre",
+    template: "%s",
+  },
   description:
-    "Monochrome engineering portfolio of Umang Sharma (Kanpur, India). Systems Builder, AI Automation & Workflow Engineer, Shopify Technical Developer, Founder – TRUV Tech & Consultancy, DevOps at Arabian Aroma.",
+    "Systems Builder, AI Automation & Workflow Engineer, Shopify Technical Developer, Founder – TRUV Tech & Consultancy, DevOps at Arabian Aroma. Kanpur, India.",
+  openGraph: {
+    type: "website",
+    url: "https://umang-sharma-portfolio.vercel.app",
+    siteName: "Umang Sharma",
+    title: "Umang Sharma — Systems Builder & AI Automation Engineer",
+    description:
+      "Production systems, AI automation pipelines, Shopify engineering, and DevOps infrastructure by Umang Sharma / TRUV Tech & Consultancy.",
+    images: [
+      {
+        url: "/images/defaults/about-main.webp",
+        width: 1200,
+        height: 630,
+        alt: "Umang Sharma — Systems Builder & AI Automation Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Umang Sharma — Systems Builder & AI Automation Engineer",
+    description:
+      "Production systems, AI automation pipelines, Shopify engineering, and DevOps infrastructure.",
+    images: ["/images/defaults/about-main.webp"],
+  },
 };
 
 export default function RootLayout({
@@ -39,9 +66,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${oswald.variable} ${inter.variable} ${jetbrainsMono.variable} bg-[#050505] text-[#F5F5F5] antialiased`}
+      className={`${spaceGrotesk.variable} ${geist.variable} ${ibmPlexMono.variable} bg-[#050505] text-[#FFFFFF] antialiased`}
     >
-      <body className="min-h-screen bg-[#030306] text-[#F5F5F5] font-sans overflow-x-clip">
+      <body className="min-h-screen overflow-x-clip bg-[#050505] font-sans text-[#FFFFFF]">
         <AmbientBackdrop />
         <ScrollProgressRail />
         <div className="relative z-10">{children}</div>

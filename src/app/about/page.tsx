@@ -2,16 +2,14 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { StackDeck, StackLayer } from "@/components/StackDeck";
 import { AboutSection } from "@/components/portfolio/AboutSection";
 import { PageShell } from "@/components/portfolio/PageShell";
-import { TiltSlab3D } from "@/components/portfolio/TiltSlab3D";
 import { getPortfolioData } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
   title: "About — Umang Sharma",
   description:
-    "Background, Vibe Coding + Systems Thinking philosophy, principles, and core stack of Umang Sharma.",
+    "Engineering philosophy, current roles, and production practice of Umang Sharma.",
 };
 
 export const instant = false;
@@ -19,22 +17,22 @@ export const instant = false;
 const PRINCIPLES = [
   {
     code: "01",
-    title: "SYSTEMS FIRST",
-    body: "Every project starts with explicit boundaries, failure modes, and data flow before a single component or workflow is wired.",
+    title: "Systems First",
+    body: "Every build starts with explicit boundaries, failure modes, and data flow before a single component or workflow is wired.",
   },
   {
     code: "02",
-    title: "VIBE CODING + RIGOR",
-    body: "AI coding agents accelerate iteration — architecture reviews, strict validation, and security testing keep output production-grade.",
+    title: "Execution With Rigor",
+    body: "Fast iteration paired with architecture review, strict schema validation, and verification so output stays production-grade.",
   },
   {
     code: "03",
-    title: "SECURITY BY DEFAULT",
-    body: "Least-privilege database roles, cryptographic webhook verification, strict CSP, and fail-closed guards built in from day one.",
+    title: "Security By Default",
+    body: "Least-privilege database roles, cryptographic webhook verification, strict CSP, and fail-closed guards enforced from day one.",
   },
   {
     code: "04",
-    title: "DIRECT OWNERSHIP",
+    title: "Direct Ownership",
     body: "Clear communication and end-to-end accountability from discovery and schema design through deployment and monitoring.",
   },
 ] as const;
@@ -49,75 +47,85 @@ export default async function AboutPage() {
 
   return (
     <PageShell settings={data.settings}>
-      <StackDeck>
-      <StackLayer first zClass="z-10" bgClass="bg-transparent" centerContent>
-        <div className="px-5 pt-16 pb-16 sm:px-8 lg:px-12 lg:pt-24">
-          <div className="mx-auto max-w-[1440px]">
-            <p className="editorial-index mb-3 text-white">
+      {/* Two-Column Editorial Introduction */}
+      <section className="border-b border-white/[0.12] bg-[#050505] px-4 pt-14 pb-16 sm:px-6 lg:px-10 lg:pt-24 lg:pb-20">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="space-y-4 lg:col-span-7">
+            <p className="editorial-index text-[#F5F0E6]/65">
               ■ {data.settings.location}
             </p>
-            <h1 className="font-display text-5xl font-bold uppercase text-[#F5F5F5] sm:text-7xl lg:text-8xl">
-              ABOUT UMANG
+            <h1 className="display-heading font-bold uppercase text-[#FFFFFF]">
+              About Umang Sharma
             </h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-[1.65] tracking-[0.01em] text-[#A1A1AA] md:text-base">
-              {data.settings.roleLine}.
+          </div>
+          <div className="space-y-4 border-t border-white/[0.12] pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <p className="editorial-index text-[#F5F0E6]/65">
+              CURRENT PRACTICE
+            </p>
+            <p className="text-[15px] leading-[1.65] text-[#F5F0E6]/85 md:text-base">
+              {data.settings.roleLine}. {data.settings.heroSubtitle}.
             </p>
           </div>
         </div>
-      </StackLayer>
+      </section>
 
-      <StackLayer zClass="z-20" bgClass="bg-[#050508]">
+      <div className="border-b border-white/[0.12] bg-[#050505]">
         <AboutSection settings={data.settings} />
-      </StackLayer>
+      </div>
 
-      {/* Principles Grid with 3D Hover Tilt Cards */}
-      <StackLayer zClass="z-30" bgClass="bg-[#07070c]" centerContent>
-      <section className="px-5 py-20 sm:px-8 lg:px-12">
+      {/* Operating Principles Ledger */}
+      <section className="border-b border-white/[0.12] bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-[1440px]">
-          <p className="editorial-index mb-3 text-[#8A8A8A]">
-            ■ OPERATING PRINCIPLES
-          </p>
-          <h2 className="font-display mb-10 text-4xl font-bold uppercase text-[#F5F5F5] sm:text-5xl">
-            HOW I THINK &amp; SHIP
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mb-10 border-b border-white/[0.12] pb-5">
+            <p className="editorial-index mb-3 text-[#F5F0E6]/65">
+              ■ OPERATING PRINCIPLES
+            </p>
+            <h2 className="display-heading font-bold uppercase text-[#FFFFFF]">
+              Architecture &amp; Execution
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-px border border-white/[0.12] bg-white/[0.12] sm:grid-cols-2 lg:grid-cols-4">
             {PRINCIPLES.map((p) => (
-              <TiltSlab3D
+              <div
                 key={p.code}
-                maxTilt={6}
-                className="border border-[rgba(255,255,255,0.14)] bg-[#080B14]/80 p-7 backdrop-blur-sm"
+                className="flex flex-col justify-between gap-6 bg-[#050505] p-7 transition-colors duration-150 hover:bg-white/[0.04]"
               >
-                <p className="editorial-index mb-4 text-[10px] text-white">
-                  {p.code}
-                </p>
-                <h3 className="font-display mb-3 text-2xl font-bold uppercase text-[#F5F5F5]">
-                  {p.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#A1A1AA]">
-                  {p.body}
-                </p>
-              </TiltSlab3D>
+                <p className="editorial-index text-[#F5F0E6]/65">{p.code}</p>
+                <div className="space-y-2.5">
+                  <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#FFFFFF]">
+                    {p.title}
+                  </h3>
+                  <p className="text-sm leading-[1.6] text-[#F5F0E6]/70">
+                    {p.body}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
-      </StackLayer>
 
-      {/* Tech Stack Matrix derived from actual project records */}
-      <StackLayer zClass="z-40" bgClass="bg-[#05060c]" centerContent>
-      <section className="border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-20 sm:px-8 lg:px-12">
+      {/* Stack Matrix derived strictly from project records */}
+      <section className="border-b border-white/[0.12] bg-[#050505] px-4 py-20 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-[1440px]">
-          <p className="editorial-index mb-3 text-[#8A8A8A]">
-            ■ STACK MATRIX
-          </p>
-          <h2 className="font-display mb-8 text-4xl font-bold uppercase text-[#F5F5F5] sm:text-5xl">
-            TOOLS IN PRODUCTION
-          </h2>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="editorial-index mb-3 text-[#F5F0E6]/65">
+                ■ STACK MATRIX
+              </p>
+              <h2 className="font-display text-3xl font-bold tracking-[-0.04em] text-[#FFFFFF] sm:text-5xl">
+                Tools in Production
+              </h2>
+            </div>
+            <span className="font-mono-label text-[11px] text-[#F5F0E6]/65">
+              {stackMatrix.length} Recorded Technologies
+            </span>
+          </div>
           <div className="flex flex-wrap gap-2">
             {stackMatrix.map((tech) => (
               <span
                 key={tech}
-                className="border border-[rgba(255,255,255,0.16)] bg-[#0A0E18]/80 px-4 py-2 editorial-index text-[10px] text-[#F5F5F5] transition-colors hover:border-white"
+                className="rounded-[2px] border border-white/[0.12] bg-white/[0.03] px-3.5 py-2 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#F5F0E6]"
               >
                 {tech}
               </span>
@@ -126,33 +134,29 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-16 sm:px-8 lg:px-12">
+      <section className="border-b border-white/[0.12] bg-[#050505] px-4 py-16 sm:px-6 lg:px-10">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6">
-          <p className="font-display text-3xl font-bold uppercase text-[#F5F5F5] sm:text-4xl">
-            EXPLORE PRODUCTION BUILDS
+          <p className="font-display text-3xl font-bold tracking-[-0.04em] text-[#FFFFFF] sm:text-4xl">
+            Explore Production Builds
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/work"
-              data-cursor="link"
-              className="btn-wipe btn-wipe-dark inline-flex items-center gap-2 px-6 py-3 editorial-index text-[11px]"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-white/[0.24] px-6 py-3 font-display text-xs font-medium uppercase tracking-[0.03em] text-[#F5F0E6] transition-colors duration-150 hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
             >
-              VIEW WORK
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              View Work
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
               href="/contact"
-              data-cursor="link"
-              className="btn-wipe btn-wipe-white inline-flex items-center gap-2 px-6 py-3 editorial-index text-[11px] font-medium"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
             >
-              START A PROJECT
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              Start a Project
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
-      </StackLayer>
-      </StackDeck>
     </PageShell>
   );
 }

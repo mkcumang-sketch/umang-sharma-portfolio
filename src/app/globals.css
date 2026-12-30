@@ -1,88 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --bg-dark: #030306;
-  --bg-elevated: #07090f;
-  --bg-light: #ffffff;
-  --accent-cream: #FFFFFF;
-  --accent-white: #FFFFFF;
-  --text-primary: #ffffff;
-  --text-cream: #f5f0e6;
-  --text-muted: rgba(245, 240, 230, 0.7);
-  --border-dark: rgba(255, 255, 255, 0.12);
-  --border-light: rgba(3, 3, 6, 0.12);
+  --bg-primary: #050505;
+  --fg-white: #ffffff;
+  --fg-cream: #f5f0e6;
+  --bg-secondary: rgba(255, 255, 255, 0.04);
+  --bg-elevated: rgba(255, 255, 255, 0.07);
+  --text-muted: rgba(245, 240, 230, 0.65);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --radius-xs: 2px;
+  --radius-sm: 4px;
 }
 
 @theme inline {
-  --color-background: var(--bg-dark);
-  --color-foreground: var(--text-primary);
-  --color-surface: var(--bg-elevated);
-  --color-cream: var(--text-cream);
-  --color-accent-white: var(--accent-white);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--fg-white);
+  --color-surface: var(--bg-secondary);
+  --color-elevated: var(--bg-elevated);
+  --color-cream: var(--fg-cream);
   --color-muted: var(--text-muted);
-  --font-display: var(--font-display), "Oswald", sans-serif;
-  --font-sans: var(--font-sans), "Inter", sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+  --font-display: var(--font-display), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-sans), "Geist", sans-serif;
+  --font-mono: var(--font-mono), "IBM Plex Mono", monospace;
 }
 
 html {
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  color: var(--fg-white);
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
-  font-family: var(--font-sans), "Inter", sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--fg-white);
+  font-family: var(--font-sans), "Geist", sans-serif;
   font-size: 15px;
-  line-height: 1.65;
-  letter-spacing: 0.01em;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
   overflow-x: clip;
-  border-radius: 0px;
 }
 
 @media (min-width: 768px) {
   body {
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.62;
   }
-}
-
-/* Subtle zero-JS monochrome film grain overlay for tactile studio depth */
-body::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  opacity: 0.035;
-  background-image:
-    repeating-radial-gradient(
-      circle at 17% 32%,
-      rgba(255, 255, 255, 0.9) 0px,
-      transparent 1px,
-      transparent 3px
-    ),
-    repeating-radial-gradient(
-      circle at 83% 68%,
-      rgba(255, 255, 255, 0.65) 0px,
-      transparent 1px,
-      transparent 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.18) 0px,
-      transparent 1px,
-      transparent 2px
-    );
-  background-size: 96px 96px, 128px 128px, 6px 6px;
-}
-
-*,
-*::before,
-*::after {
-  border-radius: 0px;
 }
 
 ::selection {
@@ -90,56 +53,61 @@ body::after {
   color: #050505;
 }
 
-/* Readable Oswald display typography with comfortable mobile breathing room */
+/* Swiss International Typography display scale & tracking */
 .font-display {
-  font-family: var(--font-display), "Oswald", sans-serif;
-  letter-spacing: 0.02em;
-  line-height: 1.12;
-  text-transform: uppercase;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
 }
 
-@media (min-width: 768px) {
-  .font-display {
-    letter-spacing: 0.015em;
-    line-height: 0.98;
-  }
+.display-heading {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
 .font-mono-label {
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .editorial-index {
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .hairline-dark {
-  border-color: var(--border-dark);
+  border-color: var(--border-subtle);
 }
 
-.hairline-light {
-  border-color: var(--border-light);
+.hairline-strong {
+  border-color: var(--border-strong);
 }
 
-/* Tactile monochrome editorial frame texture */
+/* Subtle flat architectural grid surface */
 .editorial-frame {
-  background-color: #0e0e0e;
+  background-color: #050505;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 28px 28px;
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Vertical background-wipe CTA inversion utilities (GPU transform only) */
+/* Restrained sharp monochrome button inversion (GPU transform only) */
 .btn-wipe {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  transition: color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 2px;
+  transition:
+    color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-wipe::before {
@@ -148,7 +116,7 @@ body::after {
   inset: 0;
   z-index: -1;
   transform: translate3d(0, 100%, 0);
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-wipe:hover::before,
@@ -168,13 +136,13 @@ body::after {
 
 .btn-wipe-white:hover,
 .btn-wipe-white:focus-visible {
-  color: #f5f5f5;
+  color: #f5f0e6;
 }
 
 .btn-wipe-dark {
   background-color: transparent;
-  color: #f5f5f5;
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #f5f0e6;
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 .btn-wipe-dark::before {
@@ -187,28 +155,14 @@ body::after {
   border-color: #ffffff;
 }
 
-.btn-wipe-black {
-  background-color: #050505;
-  color: #ffffff;
-  border: 1px solid #050505;
-}
-
-.btn-wipe-black::before {
-  background-color: #ffffff;
-}
-
-.btn-wipe-black:hover,
-.btn-wipe-black:focus-visible {
-  color: #050505;
-}
-
+/* Live system status indicator */
 @keyframes pulse-dot {
   0%,
   100% {
     opacity: 1;
   }
   50% {
-    opacity: 0.32;
+    opacity: 0.35;
   }
 }
 
@@ -216,19 +170,7 @@ body::after {
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
-@keyframes scroll-line {
-  0% {
-    transform: translate3d(0, -100%, 0);
-  }
-  100% {
-    transform: translate3d(0, 100%, 0);
-  }
-}
-
-.scroll-indicator-bar {
-  animation: scroll-line 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
+/* Hero single-line infinite marquee (GPU transform only) */
 @keyframes marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -241,21 +183,35 @@ body::after {
 .hero-marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 25s linear infinite;
+  animation: marquee 28s linear infinite;
   will-change: transform;
 }
 
-/* Signature capability hover-bar transition */
-.cap-hover-bar {
-  transform: scaleY(0);
-  transform-origin: center bottom;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+/* Subtle CSS cue for scroll-down control */
+@keyframes scroll-cue-bounce {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
 }
 
-.cap-row-active .cap-hover-bar,
-.group:hover .cap-hover-bar,
-.group:focus-visible .cap-hover-bar {
-  transform: scaleY(1);
+.scroll-bounce-cue {
+  animation: scroll-cue-bounce 2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Sharp editorial radius utilities */
+.contact-glass-card,
+.popup-glass-card,
+.footer-cta-card {
+  border-radius: 4px;
+}
+
+.popup-pill {
+  border-radius: 2px;
 }
 
 .no-scrollbar {
@@ -267,133 +223,29 @@ body::after {
   display: none;
 }
 
-/* PS5 dark-theme volumetric ambient ribbons & dot-grid */
-@keyframes ps5-drift-a {
-  0%,
-  100% {
-    transform: translate3d(-6%, -4%, 0) rotate(-12deg) scale(1);
-  }
-  50% {
-    transform: translate3d(6%, 5%, 0) rotate(-6deg) scale(1.08);
-  }
-}
-
-@keyframes ps5-drift-b {
-  0%,
-  100% {
-    transform: translate3d(8%, 6%, 0) rotate(14deg) scale(1.04);
-  }
-  50% {
-    transform: translate3d(-7%, -5%, 0) rotate(8deg) scale(0.96);
-  }
-}
-
-.ps5-ribbon {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(110px);
-  will-change: transform;
-}
-
-.ps5-ribbon-blue {
-  left: -10%;
-  top: 8%;
-  height: 46vh;
-  width: 72vw;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255,255,255,0.06) 0%,
-    rgba(255,255,255,0.06) 45%,
-    transparent 75%
-  );
-  animation: ps5-drift-a 26s ease-in-out infinite;
-}
-
-.ps5-ribbon-cyan {
-  right: -14%;
-  bottom: 10%;
-  height: 42vh;
-  width: 68vw;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255,255,255,0.06) 0%,
-    rgba(255,255,255,0.06) 48%,
-    transparent 76%
-  );
-  animation: ps5-drift-b 32s ease-in-out infinite;
-}
-
-.ps5-ribbon-white {
-  left: 18%;
-  top: 38%;
-  height: 36vh;
-  width: 64vw;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.07) 0%,
-    transparent 68%
-  );
-  animation: ps5-drift-a 38s ease-in-out infinite reverse;
-}
-
-.ps5-dot-grid {
+/* Subtle architectural dot grid */
+.cmd-dot-grid {
   background-image: radial-gradient(
-    rgba(255, 255, 255, 0.055) 1px,
+    rgba(255, 255, 255, 0.04) 1px,
     transparent 1px
   );
-  background-size: 28px 28px;
-  opacity: 0.45;
+  background-size: 32px 32px;
 }
 
-/* Frosted glass card radius override specifically for the Contact form */
-.contact-glass-card {
-  border-radius: 1rem;
-}
-
-/* Frosted glass popup & floating trigger pill on /automations */
-.popup-glass-card {
-  border-radius: 1rem;
-}
-
-.popup-pill {
-  border-radius: 9999px;
-}
-
-.footer-cta-card {
-  border-radius: 1rem;
-}
-
-/* Pure CSS bounce cue for Explore by App scroll indicator */
-@keyframes scroll-cue-bounce {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, 5px, 0);
-  }
-}
-
-.scroll-bounce-cue {
-  animation: scroll-cue-bounce 1.8s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Off-screen paint skipping for fast 60fps /automations cards & sections */
+/* Safe CSS containment for off-screen rows/sections */
 .auto-card-cv {
   content-visibility: auto;
-  contain-intrinsic-size: 160px;
+  contain-intrinsic-size: 76px;
 }
 
 .auto-section-cv {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
+  contain: layout style;
 }
 
-/* Slim dark-minimal monochrome scrollbar for /automations */
+/* Slim monochrome scrollbar */
 .automations-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.03);
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
 }
 
 .automations-scroll::-webkit-scrollbar {
@@ -402,69 +254,36 @@ body::after {
 }
 
 .automations-scroll::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.03);
+  background: transparent;
 }
 
 .automations-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 2px;
 }
 
 .automations-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.48);
 }
 
-/* Reusable card surface */
-
-/* Sticky-curtain overlapping sheet top corners on the Home page stack */
-.curtain-sheet {
-  border-top-left-radius: 28px;
-  border-top-right-radius: 28px;
-}
-
-@media (min-width: 768px) {
-  .curtain-sheet {
-    border-top-left-radius: 44px;
-    border-top-right-radius: 44px;
-  }
-}
-
-/* True deck-of-cards top sheet corners */
+.curtain-sheet,
 .stack-deck-sheet {
-  border-top-left-radius: 32px;
-  border-top-right-radius: 32px;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
 }
 
-@media (min-width: 768px) {
-  .stack-deck-sheet {
-    border-top-left-radius: 48px;
-    border-top-right-radius: 48px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ps5-ribbon-blue,
-  .ps5-ribbon-cyan,
-  .ps5-ribbon-white {
-    animation: none;
-  }
-}
-
-/* Razor-thin top scroll progress & specular sheen utilities */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .availability-dot,
-  .scroll-indicator-bar,
   .scroll-bounce-cue,
   .hero-marquee-track {
     animation: none;
   }
 
-  .btn-wipe::before,
-  .cap-hover-bar {
+  .btn-wipe::before {
     transition-duration: 0.01ms !important;
   }
 

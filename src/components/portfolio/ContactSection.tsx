@@ -27,6 +27,8 @@ export function ContactSection({
   showBackgroundVideo = false,
   availabilityText,
   availabilityActive,
+  prefillRef = "",
+  prefillWorkflow = "",
 }: {
   location: string;
   contactMedia?: PortfolioMediaRef | null;
@@ -34,12 +36,21 @@ export function ContactSection({
   showBackgroundVideo?: boolean;
   availabilityText?: string | null;
   availabilityActive?: boolean;
+  prefillRef?: string;
+  prefillWorkflow?: string;
 }) {
+  const initialMsg =
+    prefillRef || prefillWorkflow
+      ? `Interested in deploying ${prefillRef ? `${prefillRef} — ` : ""}${prefillWorkflow || "custom automation"}.\n`
+      : "";
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [timeline, setTimeline] = useState("");
+  const [stack, setStack] = useState("");
   const [scopes, setScopes] = useState<string[]>(["AUTOMATION / N8N"]);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(initialMsg);
   const [website, setWebsite] = useState(""); // honeypot
   const [submitState, setSubmitState] = useState<SubmitState>({ status: "idle" });
   const [btnOffset, setBtnOffset] = useState({ x: 0, y: 0 });
@@ -104,6 +115,16 @@ export function ContactSection({
 
     setSubmitState({ status: "submitting" });
 
+    const extraMeta = [
+      timeline.trim() ? `Timeline: ${timeline.trim()}` : "",
+      stack.trim() ? `Stack: ${stack.trim()}` : "",
+    ]
+      .filter(Boolean)
+      .join(" | ");
+    const finalMessage = extraMeta
+      ? `${message.trim()}\n\n${extraMeta}`
+      : message.trim();
+
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
@@ -113,7 +134,7 @@ export function ContactSection({
           email: email.trim(),
           ...(phone.trim() ? { phone: phone.trim() } : {}),
           scopes,
-          message: message.trim(),
+          message: finalMessage,
           website,
         }),
       });
@@ -139,6 +160,8 @@ export function ContactSection({
       setName("");
       setEmail("");
       setPhone("");
+      setTimeline("");
+      setStack("");
       setMessage("");
       setWebsite("");
       setScopes(["AUTOMATION / N8N"]);
@@ -191,12 +214,7 @@ export function ContactSection({
         </>
       )}
 
-      {/* Subtle PS5 ambient glow behind inquiry panel */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/2 h-[520px] w-[520px] -translate-y-1/2 bg-[radial-gradient(circle,rgba(255,255,255,0.06),transparent_68%)] blur-3xl"
-      />
-      <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 border border-white/10 bg-[#07090F] lg:grid-cols-12">
+      <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 rounded-[4px] border border-white/[0.12] bg-[#0C0C0C] lg:grid-cols-12">
         {/* Left dark macro frame + headline */}
         <div className="editorial-frame flex flex-col justify-between border-b border-[rgba(255,255,255,0.14)] bg-[#05070E]/55 p-8 sm:p-12 lg:col-span-5 lg:border-b-0 lg:border-r">
           <div>
@@ -247,10 +265,10 @@ export function ContactSection({
         {/* Right frosted glass inquiry form card (blur ONLY over video background) */}
         <div className="flex items-center p-5 sm:p-8 lg:col-span-7 lg:p-12">
           <div
-            className={`contact-glass-card relative z-10 w-full rounded-2xl border border-white/10 p-6 md:p-8 ${
+            className={`contact-glass-card relative z-10 w-full rounded-[4px] border border-white/[0.12] p-6 md:p-8 ${
               showBackgroundVideo
-                ? "bg-[#030306]/65 shadow-2xl backdrop-blur-xl"
-                : "bg-[#030306]"
+                ? "bg-[#050505]/85"
+                : "bg-[#050505]"
             }`}
           >
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -353,6 +371,45 @@ export function ContactSection({
                       </button>
                     );
                   })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-timeline"
+                    className="font-mono-label mb-2 block text-[11px] uppercase tracking-[0.12em] text-[#F5F0E6]/75"
+                  >
+                    TIMELINE (OPTIONAL)
+                  </label>
+                  <input
+                    id="contact-timeline"
+                    name="timeline"
+                    type="text"
+                    maxLength={80}
+                    placeholder="e.g. 2–4 weeks"
+                    value={timeline}
+                    onChange={(e) => setTimeline(e.target.value)}
+                    className="w-full rounded-[2px] border border-white/[0.12] bg-white/[0.04] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/40 outline-none transition-colors focus:border-[#FFFFFF]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-stack"
+                    className="font-mono-label mb-2 block text-[11px] uppercase tracking-[0.12em] text-[#F5F0E6]/75"
+                  >
+                    STACK / TOOLS (OPTIONAL)
+                  </label>
+                  <input
+                    id="contact-stack"
+                    name="stack"
+                    type="text"
+                    maxLength={120}
+                    placeholder="e.g. n8n, Shopify, Next.js"
+                    value={stack}
+                    onChange={(e) => setStack(e.target.value)}
+                    className="w-full rounded-[2px] border border-white/[0.12] bg-white/[0.04] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/40 outline-none transition-colors focus:border-[#FFFFFF]"
+                  />
                 </div>
               </div>
 

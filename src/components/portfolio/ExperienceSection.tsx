@@ -26,54 +26,49 @@ export function ExperienceSection({
   return (
     <section
       id="experience"
-      className="border-b border-white/10 bg-[#030306] px-5 py-16 sm:px-6 lg:px-12 lg:py-20"
+      className="border-b border-white/[0.12] bg-[#050505] px-4 py-16 sm:px-6 lg:px-10 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-14 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
+        <div className="mb-14 flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="editorial-index mb-3 text-white">
+            <p className="editorial-index mb-3 text-[#A39F96]">
               ■ 05 / EXPERIENCE
             </p>
-            <h2 className="font-display text-4xl font-bold uppercase text-white sm:text-6xl">
-              TIMELINE &amp; ROLES
+            <h2 className="display-heading font-bold uppercase text-[#F5F0E6]">
+              Timeline &amp; Roles
             </h2>
           </div>
-          <p className="editorial-index text-[10px] text-[#F5F0E6]/70">
-            {experiences.length} ORGANISATIONS
+          <p className="editorial-index text-[11px] text-[#A39F96]">
+            {experiences.length} Organisations
           </p>
         </div>
 
-        {/* Scroll-drawn glowing #FFFFFF vertical spine */}
+        {/* Scroll-drawn hairline vertical spine */}
         <div ref={wrapRef} className="relative pl-8 lg:pl-0">
-          {/* Background track */}
           <div
             aria-hidden="true"
-            className="absolute bottom-0 left-[7px] top-0 w-px bg-white/12 lg:left-1/2 lg:-translate-x-1/2"
+            className="absolute bottom-0 left-[7px] top-0 w-px bg-white/[0.12] lg:left-1/2 lg:-translate-x-1/2"
           />
-          {/* Animated blue spine */}
           <motion.div
             aria-hidden="true"
             style={prefersReduced ? { scaleY: 1 } : { scaleY: spineScaleY }}
-            className="absolute bottom-0 left-[6px] top-0 w-[3px] origin-top bg-white  will-change-transform lg:left-1/2 lg:-translate-x-1/2"
+            className="absolute bottom-0 left-[6px] top-0 w-[2px] origin-top bg-[#F5F0E6] will-change-transform lg:left-1/2 lg:-translate-x-1/2"
           />
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {experiences.map((item, idx) => {
               const isLeft = idx % 2 === 0;
               return (
                 <div
                   key={item.id}
-                  className={`relative lg:grid lg:grid-cols-2 lg:gap-12 ${
-                    isLeft ? "" : ""
-                  }`}
+                  className="relative lg:grid lg:grid-cols-2 lg:gap-12"
                 >
-                  {/* Node marker */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-8 top-8 block h-3.5 w-3.5 border lg:left-1/2 lg:-translate-x-1/2 ${
+                    className={`absolute -left-8 top-8 block h-3 w-3 rounded-[1px] border lg:left-1/2 lg:-translate-x-1/2 ${
                       item.verified
-                        ? "border-white bg-white"
-                        : "border-white/40 bg-[#07090F]"
+                        ? "border-[#F5F0E6] bg-[#F5F0E6]"
+                        : "border-white/[0.22] bg-[#0C0C0C]"
                     }`}
                   />
 
@@ -88,26 +83,24 @@ export function ExperienceSection({
                       initial={
                         prefersReduced
                           ? false
-                          : { opacity: 0, y: 20, x: isLeft ? -14 : 14 }
+                          : { opacity: 0, y: 14 }
                       }
-                      whileInView={{ opacity: 1, y: 0, x: 0 }}
+                      whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.45, ease: "easeOut" }}
-                      className="border border-white/10 border-l-2 border-l-white bg-[#07090F] p-6 transition-colors hover:border-white/40 sm:p-7"
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                      className="rounded-[3px] border border-white/[0.12] bg-[#0C0C0C] p-6 transition-colors duration-150 hover:border-white/[0.22] hover:bg-[#121212] sm:p-7"
                     >
-                      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono-label text-[10px] uppercase tracking-[0.14em] text-white">
-                        <span>{item.indexLabel}</span>
-                        <span className="text-[#F5F0E6]/70">
-                          {item.periodLabel}
-                        </span>
+                      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono-label text-[11px] text-[#A39F96]">
+                        <span className="text-[#F5F0E6]">{item.indexLabel}</span>
+                        <span>{item.periodLabel}</span>
                       </div>
-                      <h3 className="font-display mb-1.5 text-2xl font-bold uppercase text-white">
+                      <h3 className="font-display mb-1.5 text-2xl font-bold tracking-[-0.03em] text-[#F5F0E6]">
                         {item.organisation}
                       </h3>
-                      <p className="font-mono-label mb-3 text-[10px] uppercase tracking-[0.14em] text-[#F5F0E6]">
+                      <p className="font-mono-label mb-3 text-[11px] uppercase tracking-[0.06em] text-[#F5F0E6]">
                         {item.role}
                       </p>
-                      <p className="text-sm leading-relaxed text-[#F5F0E6]/75">
+                      <p className="text-sm leading-[1.6] text-[#A39F96]">
                         {item.description}
                       </p>
                     </motion.article>

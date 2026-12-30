@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { StackDeck, StackLayer } from "@/components/StackDeck";
 import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
 import { PageShell } from "@/components/portfolio/PageShell";
 import { AUTOMATION_STATS } from "@/data/automations";
@@ -22,42 +21,32 @@ export default async function ExperiencePage() {
 
   return (
     <PageShell settings={data.settings}>
-      <StackDeck>
-      <StackLayer first zClass="z-10" bgClass="bg-transparent" centerContent>
-        <div className="px-5 pt-16 pb-16 sm:px-8 lg:px-12 lg:pt-24">
-          <div className="mx-auto max-w-[1440px]">
-            <p className="editorial-index mb-3 text-white">
+      <section className="border-b border-white/[0.12] bg-[#050505] px-4 pt-14 pb-16 sm:px-6 lg:px-10 lg:pt-24">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="space-y-4 lg:col-span-7">
+            <p className="editorial-index text-[#F5F0E6]/65">
               ■ TRACK RECORD
             </p>
-            <h1 className="font-display text-5xl font-bold uppercase text-[#F5F5F5] sm:text-7xl lg:text-8xl">
-              EXPERIENCE
+            <h1 className="display-heading font-bold uppercase text-[#FFFFFF]">
+              Experience
             </h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-[1.65] tracking-[0.01em] text-[#A1A1AA] md:text-base">
-              Founder roles, DevOps execution, and technical builds.
-            </p>
           </div>
-        </div>
-      </StackLayer>
-
-      <StackLayer zClass="z-20" bgClass="bg-[#050508]">
-        <div className="border-b border-[rgba(255,255,255,0.12)] bg-[#080B14]/70 px-5 py-5 sm:px-8 lg:px-12">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4">
-            <p className="editorial-index text-[10px] text-[#A1A1AA]">
-              ■ TRUV AUTOMATION INDEX: {AUTOMATION_STATS.totalWorkflows.toLocaleString()} SYSTEMS · {AUTOMATION_STATS.totalNodes.toLocaleString()} NODES · {AUTOMATION_STATS.categoriesCount} CATEGORIES
+          <div className="space-y-3 border-t border-white/[0.12] pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <p className="text-[15px] leading-[1.6] text-[#F5F0E6]/75">
+              Founder roles, DevOps execution, and technical collaborations.
             </p>
             <Link
               href="/automations"
-              className="inline-flex items-center gap-1.5 editorial-index text-[10px] text-white transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#FFFFFF] underline underline-offset-4 hover:text-[#F5F0E6]"
             >
-              EXPLORE AUTOMATIONS
+              {AUTOMATION_STATS.uniqueWorkflows} Canonical Workflows · {AUTOMATION_STATS.uniqueNodes.toLocaleString()} Nodes
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
+      </section>
 
-        <ExperienceTimeline experiences={data.experiences} />
-      </StackLayer>
-      </StackDeck>
+      <ExperienceTimeline experiences={data.experiences} />
     </PageShell>
   );
 }

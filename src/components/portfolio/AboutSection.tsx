@@ -127,7 +127,7 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
           <div className="lg:col-span-9">
             <h2
               ref={manifestoRef}
-              className="font-display text-3xl font-bold uppercase leading-[1.12] text-white sm:text-5xl lg:text-[4rem]"
+              className="display-heading font-bold uppercase text-[#F5F0E6]"
             >
               {manifestoWords.map((word, index) => (
                 <span
@@ -151,7 +151,7 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
             <h3 className="font-display mb-5 text-3xl font-bold uppercase leading-[1.08] text-white sm:text-4xl">
               {settings.aboutSplitOneTitle}
             </h3>
-            <p className="max-w-xl text-[15px] leading-[1.7] text-[#F5F0E6]/80 md:text-base">
+            <p className="max-w-xl text-[15px] leading-[1.6] text-[#A39F96] md:text-base">
               {settings.aboutSplitOneBody}
             </p>
           </div>
@@ -227,9 +227,9 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
           <p className="editorial-index mb-5 text-white">
             01.C / WORKFLOW PIPELINE
           </p>
-          <ol
+            <ol
             ref={workflowRef}
-            className="flex flex-wrap items-center gap-x-5 gap-y-4 border border-white/10 bg-[#07090F] p-6"
+            className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[3px] border border-white/[0.12] bg-[#050505] p-6"
           >
             {settings.workflowSteps.map((step, index) => (
               <li

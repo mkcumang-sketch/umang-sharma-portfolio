@@ -58,31 +58,30 @@ export function ImpactCounters({ metrics }: { metrics: FactualMetric[] }) {
   return (
     <section
       ref={sectionRef}
-      className="border-b border-white/10 bg-[#030306] px-5 py-20 sm:px-6 lg:px-12 lg:py-24"
+      className="border-b border-white/[0.12] bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px]">
-        <p className="editorial-index mb-8 text-white">
-          ■ SYSTEMS INDEX
+        <p className="editorial-index mb-8 text-[#A39F96]">
+          ■ SYSTEMS TELEMETRY
         </p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px border border-white/[0.12] bg-white/[0.12] sm:grid-cols-2 lg:grid-cols-4">
           {metrics.map((metric, idx) => (
             <motion.div
               key={metric.label}
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.06, ease: "easeOut" }}
-              whileHover={prefersReduced ? undefined : { y: -4 }}
-              className="border border-white/10 border-l-2 border-l-white bg-[#07090F] p-7 transition-colors hover:border-white/40"
+              transition={{ duration: 0.35, delay: idx * 0.05, ease: "easeOut" }}
+              className="bg-[#0C0C0C] p-7 transition-colors duration-150 hover:bg-[#121212]"
             >
-              <p className="editorial-index text-[10px] text-[#F5F0E6]/70">
+              <p className="editorial-index text-[11px] text-[#A39F96]">
                 {String(idx + 1).padStart(2, "0")} / {metric.label}
               </p>
-              <p className="font-display mt-4 text-5xl font-bold text-white sm:text-6xl">
+              <p className="font-display font-mono-label mt-4 text-5xl font-bold tracking-[-0.04em] text-[#F5F0E6] tabular-nums sm:text-6xl">
                 {(counts.at(idx) ?? 0).toLocaleString()}
                 {metric.suffix ?? ""}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#F5F0E6]/70">
+              <p className="mt-3 text-sm leading-[1.55] text-[#A39F96]">
                 {metric.detail}
               </p>
             </motion.div>

@@ -13,7 +13,7 @@ import { getPortfolioData } from "@/lib/portfolio-data";
 export const metadata: Metadata = {
   title: "Automations — Umang Sharma",
   description:
-    "Section-by-section index of 736 automation systems and 13,167 engineered nodes by Umang Sharma / TRUV Tech & Consultancy.",
+    "Audited index of 448 canonical (736 total) automation systems and engineered workflows by Umang Sharma / TRUV Tech & Consultancy.",
 };
 
 export const instant = false;
@@ -39,7 +39,7 @@ export default async function AutomationsPage({
   const initialSuggest = rawSuggest === "1";
 
   return (
-    <div className="relative bg-[#000000]">
+    <div className="relative bg-[#050505]">
       <AutomationsCatalog
         items={AUTOMATIONS}
         categories={AUTOMATION_CATEGORIES}
@@ -48,6 +48,9 @@ export default async function AutomationsPage({
         initialAppSlug={initialAppSlug}
         initialQuery={initialQuery}
         initialSuggest={initialSuggest}
+        contactEmail={data.settings.contactEmail}
+        location={data.settings.location}
+        socialLinks={data.settings.socialLinks}
       />
       <Footer settings={data.settings} />
     </div>

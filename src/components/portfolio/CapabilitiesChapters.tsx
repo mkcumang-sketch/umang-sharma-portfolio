@@ -1,161 +1,180 @@
 "use client";
 
 import { useState } from "react";
-import { MotionConfig, motion } from "framer-motion";
-import type { PortfolioCapability } from "@/lib/portfolio-data";
-import { SafeMediaImage } from "./SafeMediaImage";
-import { TiltSlab3D } from "./TiltSlab3D";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import type {
+  PortfolioCapability,
+  PortfolioProject,
+} from "@/lib/portfolio-data";
 
 const PROCESS_STEPS = [
-  { step: "01", title: "DISCOVERY", detail: "Map workflows, constraints, failure modes, and security boundaries." },
-  { step: "02", title: "BUILD", detail: "Ship clean typed systems, guarded automations, and modular UI." },
-  { step: "03", title: "DEPLOY", detail: "Zero-trust env configuration, least-privilege DB roles, CI gates." },
-  { step: "04", title: "SCALE", detail: "Audit logs, rate limits, runbooks, and measurable observability." },
+  {
+    step: "01",
+    title: "Discovery",
+    detail: "Map workflows, constraints, failure modes, and security boundaries.",
+  },
+  {
+    step: "02",
+    title: "Build",
+    detail: "Ship clean typed systems, guarded automations, and modular UI.",
+  },
+  {
+    step: "03",
+    title: "Deploy",
+    detail: "Zero-trust env configuration, least-privilege DB roles, CI gates.",
+  },
+  {
+    step: "04",
+    title: "Scale",
+    detail: "Audit logs, rate limits, runbooks, and measurable observability.",
+  },
 ] as const;
+
+function findRelatedProject(
+  cap: PortfolioCapability,
+  projects: PortfolioProject[],
+): PortfolioProject | null {
+  const hay = `${cap.title} ${cap.description}`.toLowerCase();
+  const terms = [
+    "shopify",
+    "automation",
+    "n8n",
+    "warehouse",
+    "scanner",
+    "security",
+    "compliance",
+    "devops",
+    "crm",
+    "real estate",
+    "web",
+  ];
+  for (const term of terms) {
+    if (!hay.includes(term)) continue;
+    const match = projects.find((p) =>
+      `${p.title} ${p.category} ${p.summary} ${p.stackTags.join(" ")}`
+        .toLowerCase()
+        .includes(term),
+    );
+    if (match) return match;
+  }
+  return projects.at(0) ?? null;
+}
 
 export function CapabilitiesChapters({
   capabilities,
+  projects = [],
 }: {
   capabilities: PortfolioCapability[];
+  projects?: PortfolioProject[];
 }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const active = capabilities.at(activeIndex) ?? capabilities.at(0) ?? null;
+  const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <MotionConfig reducedMotion="user">
-    <div className="bg-transparent">
-      <section className="border-b border-[rgba(255,255,255,0.12)] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Interactive chapter list */}
-          <div className="divide-y divide-[rgba(255,255,255,0.12)] border-y border-[rgba(255,255,255,0.12)] lg:col-span-7">
+    <div className="bg-[#050505]">
+      <section className="border-b border-white/[0.12] px-4 py-12 sm:px-6 lg:px-10 lg:py-20">
+        <div className="mx-auto max-w-[1440px]">
+          <p className="editorial-index mb-6 text-[#F5F0E6]/65">
+            {String(capabilities.length).padStart(2, "0")} Numbered Disciplines
+          </p>
+
+          <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
             {capabilities.map((cap, idx) => {
-              const isActive = idx === activeIndex;
+              const isOpen = idx === openIndex;
+              const evidence = findRelatedProject(cap, projects);
               return (
-                <button
-                  key={cap.id}
-                  type="button"
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onFocus={() => setActiveIndex(idx)}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`relative w-full cursor-pointer py-8 text-left transition-colors ${
-                    isActive
-                      ? "bg-white/10 px-5"
-                      : "bg-transparent px-2 hover:bg-[#080B14]/40"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="active-capability-indicator"
-                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                <div key={cap.id} className="bg-[#050505]">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                    className="group flex w-full cursor-pointer items-center justify-between gap-6 py-7 text-left transition-colors duration-150 hover:bg-white/[0.03] focus-visible:bg-white/[0.04] focus-visible:outline-none sm:px-3"
+                  >
+                    <div className="flex min-w-0 items-baseline gap-5 sm:gap-8">
+                      <span className="font-mono-label text-[12px] text-[#F5F0E6]/65">
+                        {cap.indexLabel}
+                      </span>
+                      <h2 className="font-display text-2xl font-bold tracking-[-0.035em] text-[#FFFFFF] sm:text-4xl">
+                        {cap.title}
+                      </h2>
+                    </div>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-[#F5F0E6]/65 transition-transform duration-150 ${
+                        isOpen ? "rotate-180 text-[#FFFFFF]" : ""
+                      }`}
                       aria-hidden="true"
-                      className="absolute bottom-0 left-0 top-0 w-[3px] bg-white "
                     />
+                  </button>
+
+                  {isOpen && (
+                    <div className="grid grid-cols-1 gap-8 border-t border-white/[0.08] pb-8 pt-6 sm:px-3 lg:grid-cols-12">
+                      <div className="space-y-4 lg:col-span-7">
+                        <p className="editorial-index text-[#F5F0E6]/55">
+                          Description
+                        </p>
+                        <p className="max-w-2xl text-[15px] leading-[1.65] text-[#F5F0E6]/85">
+                          {cap.description}
+                        </p>
+                      </div>
+
+                      <div className="space-y-4 border-t border-white/[0.12] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                        <p className="editorial-index text-[#F5F0E6]/55">
+                          Project Evidence &amp; Stack
+                        </p>
+                        {evidence ? (
+                          <div className="space-y-3">
+                            <p className="font-display text-xl font-bold text-[#FFFFFF]">
+                              {evidence.title}
+                            </p>
+                            <p className="font-mono-label text-[11px] text-[#F5F0E6]/70">
+                              {evidence.stackTags.slice(0, 6).join(" · ")}
+                            </p>
+                            <Link
+                              href={`/work/${encodeURIComponent(evidence.slug)}`}
+                              className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/[0.24] px-3.5 py-2 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505]"
+                            >
+                              View Relevant Build
+                              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                          </div>
+                        ) : (
+                          <p className="text-sm text-[#F5F0E6]/65">
+                            Available on custom engagement.
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   )}
-                  <div className="flex items-start justify-between gap-4">
-                    <span
-                      className={`editorial-index text-[10px] ${
-                        isActive ? "text-white" : "text-[#8A8A8A]"
-                      }`}
-                    >
-                      {cap.indexLabel} / DISCIPLINE
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`inline-block h-2 w-2 transition-colors ${
-                        isActive ? "bg-white" : "bg-[#8A8A8A]/40"
-                      }`}
-                    />
-                  </div>
-                  <h2 className="font-display mt-3 text-3xl font-bold uppercase text-[#F5F5F5] sm:text-4xl">
-                    {cap.title}
-                  </h2>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-                    {cap.description}
-                  </p>
-                </button>
+                </div>
               );
             })}
-          </div>
-
-          {/* Sticky visual preview panel */}
-          <div className="lg:col-span-5">
-            <div className="sticky top-24">
-              <TiltSlab3D
-                maxTilt={5}
-                className="overflow-hidden border border-[rgba(255,255,255,0.16)] bg-[#080B14]/85 backdrop-blur-sm"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#030306]">
-                  {capabilities.map((cap, idx) => (
-                    <div
-                      key={cap.id}
-                      className={`absolute inset-0 transition-opacity duration-300 ${
-                        idx === activeIndex ? "opacity-100" : "opacity-0"
-                      }`}
-                    >
-                      <SafeMediaImage
-                        src={cap.previewMediaUrl}
-                        alt={cap.previewMediaAlt}
-                        className="h-full w-full object-cover object-center grayscale contrast-110"
-                        fallbackLabel={cap.slotCode}
-                        fallbackTitle={cap.indexLabel}
-                      />
-                    </div>
-                  ))}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(255,255,255,0.06),transparent_60%)]"
-                  />
-                </div>
-                {active && (
-                  <div className="border-t border-[rgba(255,255,255,0.12)] p-6">
-                    <p className="editorial-index text-[10px] text-white">
-                      {active.indexLabel} / ACTIVE CHAPTER
-                    </p>
-                    <p className="font-display mt-2 text-2xl font-bold uppercase text-[#F5F5F5]">
-                      {active.title}
-                    </p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA]">
-                      {active.description}
-                    </p>
-                  </div>
-                )}
-              </TiltSlab3D>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Workflow Process Strip */}
-      <section className="border-b border-[rgba(255,255,255,0.12)] bg-[#030306]/60 px-5 py-20 sm:px-8 lg:px-12">
+      <section className="border-b border-white/[0.12] px-4 py-20 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-[1440px]">
-          <p className="editorial-index mb-3 text-[#8A8A8A]">
+          <p className="editorial-index mb-3 text-[#F5F0E6]/65">
             ■ DELIVERY CADENCE
           </p>
-          <h2 className="font-display mb-10 text-4xl font-bold uppercase text-[#F5F5F5] sm:text-5xl">
-            DISCOVERY → SCALE
+          <h2 className="font-display mb-10 text-3xl font-bold tracking-[-0.04em] text-[#FFFFFF] sm:text-5xl">
+            Discovery → Scale
           </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-px border border-white/[0.12] bg-white/[0.12] sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((p) => (
-              <TiltSlab3D
-                key={p.step}
-                maxTilt={4}
-                className="border border-[rgba(255,255,255,0.14)] bg-[#080B14]/80 p-6"
-              >
-                <p className="editorial-index text-[10px] text-white">
-                  {p.step}
-                </p>
-                <h3 className="font-display mt-3 text-2xl font-bold uppercase text-[#F5F5F5]">
+              <div key={p.step} className="bg-[#050505] p-6">
+                <p className="editorial-index text-[#F5F0E6]/65">{p.step}</p>
+                <h3 className="font-display mt-3 text-2xl font-bold tracking-[-0.03em] text-[#FFFFFF]">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="mt-2 text-sm leading-[1.6] text-[#F5F0E6]/70">
                   {p.detail}
                 </p>
-              </TiltSlab3D>
+              </div>
             ))}
           </div>
         </div>
       </section>
     </div>
-    </MotionConfig>
   );
 }

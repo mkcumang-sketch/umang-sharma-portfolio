@@ -41,7 +41,7 @@ export default async function HomePage() {
     <MotionProvider>
       <Preloader />
       <CustomCursor />
-      <div className="min-h-screen bg-transparent text-[#F5F5F5]">
+      <div className="min-h-screen bg-[#050505] text-[#FFFFFF]">
         <Navbar />
         <main className="relative overflow-x-clip">
           <StackDeck>
@@ -49,12 +49,12 @@ export default async function HomePage() {
             <HeroSection settings={data.settings} />
 
             {/* Layer 2 (z-20): About slides up over Hero */}
-            <StackLayer zClass="z-20" bgClass="bg-[#07090F]">
+            <StackLayer zClass="z-20" bgClass="bg-[#050505]">
               <AboutSection settings={data.settings} />
             </StackLayer>
 
             {/* Layer 3 (z-30): Selected Work slides up over About */}
-            <StackLayer zClass="z-30" bgClass="bg-[#030306]">
+            <StackLayer zClass="z-30" bgClass="bg-[#050505]">
               <WorkSection projects={data.projects} />
               <ShowcaseSlab3D
                 eyebrow="3D ARCHITECTURAL SHOWCASE"
@@ -75,7 +75,7 @@ export default async function HomePage() {
             </StackLayer>
 
             {/* Layer 4 (z-40): Explore by App & Category + Capabilities & 736 Automations Preview */}
-            <StackLayer zClass="z-40" bgClass="bg-[#07090F]">
+            <StackLayer zClass="z-40" bgClass="bg-[#050505]">
               <ExploreByAppSection
                 items={AUTOMATIONS}
                 categories={AUTOMATION_CATEGORIES}
@@ -107,19 +107,19 @@ export default async function HomePage() {
                   },
                 ]}
               />
-              <div className="border-b border-white/10 bg-[#030306] px-5 py-6 sm:px-6 lg:px-12">
+              <div className="border-b border-white/[0.12] bg-[#050505] px-4 py-6 sm:px-6 lg:px-10">
                 <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4">
-                  <p className="editorial-index text-[10px] text-[#F5F0E6]/75">
+                  <p className="editorial-index text-[11px] text-[#F5F0E6]/65">
                     ■ {AUTOMATION_STATS.totalWorkflows.toLocaleString()} AUTOMATION
                     SYSTEMS · {AUTOMATION_STATS.totalNodes.toLocaleString()} NODES
-                    · {AUTOMATION_STATS.categoriesCount} CATEGORIES
+                    · {AUTOMATION_STATS.categoriesCount} INTEGRATIONS
                   </p>
                   <Link
                     href="/automations"
                     data-cursor="link"
-                    className="inline-flex items-center gap-2 border border-white bg-white px-5 py-2.5 editorial-index text-[10px] font-medium text-black transition-colors hover:bg-[#F5F0E6]"
+                    className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
                   >
-                    EXPLORE AUTOMATIONS CATALOG
+                    Explore Automations Index
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -127,7 +127,7 @@ export default async function HomePage() {
             </StackLayer>
 
             {/* Layer 5 (z-50): Experience Highlight + Statement Flip + Contact */}
-            <StackLayer zClass="z-50" bgClass="bg-[#030306]">
+            <StackLayer zClass="z-50" bgClass="bg-[#050505]">
               <StatementFlip />
               <ExperienceSection experiences={data.experiences} />
               <ContactSection

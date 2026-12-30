@@ -1,112 +1,85 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import type { PortfolioExperience } from "@/lib/portfolio-data";
-import { TiltSlab3D } from "./TiltSlab3D";
 
-/**
- * Scroll-drawn glowing vertical timeline spine that fills via GPU scaleY
- * as the user scrolls down the Experience page.
- */
 export function ExperienceTimeline({
   experiences,
 }: {
   experiences: PortfolioExperience[];
 }) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const spineRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      if (spineRef.current) spineRef.current.style.transform = "scaleY(1)";
-      return;
-    }
-
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const wrap = wrapRef.current;
-      const spine = spineRef.current;
-      if (!wrap || !spine) return;
-
-      const rect = wrap.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const progress = Math.min(
-        1,
-        Math.max(0, (vh * 0.72 - rect.top) / Math.max(1, rect.height)),
-      );
-      spine.style.transform = `scaleY(${progress.toFixed(4)})`;
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
+  const primaryRoles = experiences.filter((exp) => exp.verified);
+  const collaborations = experiences.filter((exp) => !exp.verified);
 
   return (
-    <section className="border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
-      <div className="mx-auto max-w-[1160px]">
-        <div ref={wrapRef} className="relative pl-8 sm:pl-14">
-          {/* Background track */}
-          <div
-            aria-hidden="true"
-            className="absolute bottom-0 left-[7px] top-0 w-px bg-[rgba(255,255,255,0.12)] sm:left-[15px]"
-          />
-          {/* Glowing scroll-drawn spine */}
-          <div
-            ref={spineRef}
-            aria-hidden="true"
-            className="absolute bottom-0 left-[6px] top-0 w-[3px] origin-top bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.95))]  will-change-transform sm:left-[14px]"
-            style={{ transform: "scaleY(0)" }}
-          />
-
-          <div className="space-y-8">
-            {experiences.map((exp) => (
-              <div key={exp.id} className="relative">
-                {/* Node marker */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-8 top-8 block h-3.5 w-3.5 border sm:-left-[48px] ${
-                    exp.verified
-                      ? "border-[#FFFFFF] bg-white"
-                      : "border-[rgba(255,255,255,0.4)] bg-[#050505]"
-                  }`}
-                />
-                <TiltSlab3D
-                  maxTilt={3}
-                  className="border border-[rgba(255,255,255,0.14)] bg-[#080B14]/80 p-7 backdrop-blur-sm sm:p-9"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-3 editorial-index text-[10px]">
-                    <span className="text-white">
+    <div className="bg-[#050505]">
+      {/* Highlighted Primary Roles (TRUV Tech & Arabian Aroma) */}
+      <section className="border-b border-white/[0.12] px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+        <div className="mx-auto max-w-[1440px]">
+          <p className="editorial-index mb-6 text-[#F5F0E6]/65">
+            ■ PRIMARY ROLES
+          </p>
+          <div className="grid grid-cols-1 gap-px border border-white/[0.12] bg-white/[0.12] lg:grid-cols-2">
+            {primaryRoles.map((exp) => (
+              <article
+                key={exp.id}
+                className="flex flex-col justify-between gap-6 bg-[#050505] p-7 sm:p-10"
+              >
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 font-mono-label text-[11px]">
+                    <span className="text-[#FFFFFF]">
                       {exp.indexLabel} / {exp.periodLabel}
                     </span>
-                    <span className="border border-[rgba(255,255,255,0.2)] px-2.5 py-0.5 text-[#F5F5F5]">
-                      {exp.verified ? "PRIMARY ROLE" : "COLLABORATION"}
+                    <span className="rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-2.5 py-0.5 font-medium text-[#050505]">
+                      PRIMARY
                     </span>
                   </div>
-                  <h2 className="font-display mt-4 text-3xl font-bold uppercase text-[#F5F5F5] sm:text-4xl">
+                  <h2 className="font-display text-3xl font-bold tracking-[-0.04em] text-[#FFFFFF] sm:text-4xl">
                     {exp.organisation}
                   </h2>
-                  <p className="editorial-index mt-1 text-[11px] text-[#F5F5F5]/80">
+                  <p className="font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#F5F0E6]">
                     {exp.role}
                   </p>
-                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+                  <p className="text-[15px] leading-[1.65] text-[#F5F0E6]/80">
                     {exp.description}
                   </p>
-                </TiltSlab3D>
-              </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Compact Historical Collaborations Timeline */}
+      {collaborations.length > 0 && (
+        <section className="border-b border-white/[0.12] px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+          <div className="mx-auto max-w-[1440px]">
+            <p className="editorial-index mb-6 text-[#F5F0E6]/65">
+              ■ HISTORICAL COLLABORATIONS
+            </p>
+            <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
+              {collaborations.map((exp) => (
+                <article
+                  key={exp.id}
+                  className="grid grid-cols-1 gap-3 py-6 md:grid-cols-12 md:items-baseline md:gap-6"
+                >
+                  <div className="font-mono-label text-[11px] text-[#F5F0E6]/65 md:col-span-3">
+                    {exp.indexLabel} / {exp.periodLabel}
+                  </div>
+                  <div className="md:col-span-4">
+                    <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#FFFFFF]">
+                      {exp.organisation}
+                    </h3>
+                    <p className="font-mono-label mt-0.5 text-[11px] uppercase text-[#F5F0E6]/70">
+                      {exp.role}
+                    </p>
+                  </div>
+                  <p className="text-sm leading-[1.6] text-[#F5F0E6]/75 md:col-span-5">
+                    {exp.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
   );
 }
