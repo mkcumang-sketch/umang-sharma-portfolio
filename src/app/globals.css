@@ -4,8 +4,8 @@
   --bg-dark: #030306;
   --bg-elevated: #07090f;
   --bg-light: #ffffff;
-  --accent-cherry: #C41E3A;
-  --accent-cherry-bright: #E11D48;
+  --accent-cream: #FFFFFF;
+  --accent-white: #FFFFFF;
   --text-primary: #ffffff;
   --text-cream: #f5f0e6;
   --text-muted: rgba(245, 240, 230, 0.7);
@@ -18,7 +18,7 @@
   --color-foreground: var(--text-primary);
   --color-surface: var(--bg-elevated);
   --color-cream: var(--text-cream);
-  --color-cherry-accent: var(--accent-cherry-bright);
+  --color-accent-white: var(--accent-white);
   --color-muted: var(--text-muted);
   --font-display: var(--font-display), "Oswald", sans-serif;
   --font-sans: var(--font-sans), "Inter", sans-serif;
@@ -302,8 +302,8 @@ body::after {
   width: 72vw;
   background: radial-gradient(
     ellipse at center,
-    rgba(225, 29, 72, 0.14) 0%,
-    rgba(196, 30, 58, 0.06) 45%,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.06) 45%,
     transparent 75%
   );
   animation: ps5-drift-a 26s ease-in-out infinite;
@@ -316,8 +316,8 @@ body::after {
   width: 68vw;
   background: radial-gradient(
     ellipse at center,
-    rgba(196, 30, 58, 0.14) 0%,
-    rgba(225, 29, 72, 0.05) 48%,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.06) 48%,
     transparent 76%
   );
   animation: ps5-drift-b 32s ease-in-out infinite;
@@ -369,10 +369,10 @@ body::after {
   contain-intrinsic-size: 160px;
 }
 
-/* Slim dark-minimal Cherry Red scrollbar for /automations */
+/* Slim dark-minimal monochrome scrollbar for /automations */
 .automations-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) rgba(255, 255, 255, 0.03);
+  scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.03);
 }
 
 .automations-scroll::-webkit-scrollbar {
@@ -385,12 +385,12 @@ body::after {
 }
 
 .automations-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.3);
   border-radius: 999px;
 }
 
 .automations-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(225, 29, 72, 0.7);
+  background: rgba(255, 255, 255, 0.6);
 }
 
 /* Reusable card surface */

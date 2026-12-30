@@ -101,7 +101,7 @@ export function AutomationsCatalog({
   const [leadWebsite, setLeadWebsite] = useState(""); // honeypot
   const [callbackState, setCallbackState] = useState<CallbackState>({ status: "idle" });
 
-  // Top glowing Cherry Red scroll progress bar
+  // Top solid white scroll progress bar
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -109,7 +109,7 @@ export function AutomationsCatalog({
     restDelta: 0.001,
   });
 
-  // Apply slim Cherry Red scrollbar to the document while on /automations
+  // Apply slim monochrome scrollbar to the document while on /automations
   useEffect(() => {
     document.documentElement.classList.add("automations-scroll");
     return () => {
@@ -268,11 +268,11 @@ export function AutomationsCatalog({
   return (
     <MotionConfig reducedMotion="user">
       <div className="automations-scroll relative min-h-screen w-full overflow-x-clip bg-[#030306] text-white">
-        {/* Top glowing Cherry Red scroll progress bar */}
+        {/* Top solid white scroll progress bar */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
-          className="pointer-events-none fixed left-0 right-0 top-0 z-[85] h-[2px] origin-left bg-gradient-to-r from-[#C41E3A] via-[#E11D48] to-[#F5F0E6] shadow-[0_0_12px_rgba(225,29,72,0.6)] will-change-transform"
+          className="pointer-events-none fixed left-0 right-0 top-0 z-[85] h-[2px] origin-left bg-white will-change-transform"
         />
 
         {/* Sticky Minimal Header & Category Filter Bar */}
@@ -284,7 +284,7 @@ export function AutomationsCatalog({
                 <Link
                   href="/"
                   aria-label="Back to home"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/10 bg-[#07090F] text-[#F5F0E6] transition-colors duration-150 hover:border-[#C41E3A]/60 hover:text-white"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/10 bg-[#07090F] text-[#F5F0E6] transition-colors duration-150 hover:border-white/25 hover:text-white"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -313,7 +313,7 @@ export function AutomationsCatalog({
                   }}
                   placeholder="Search name, tool, trigger, or ID..."
                   aria-label="Search automations"
-                  className="w-full border border-white/10 bg-[#07090F] py-2 pl-9 pr-9 text-xs text-white placeholder:text-[#F5F0E6]/40 outline-none transition-colors duration-150 focus:border-[#E11D48] sm:text-sm"
+                  className="w-full border border-white/10 bg-[#07090F] py-2 pl-9 pr-9 text-xs text-white placeholder:text-[#F5F0E6]/40 outline-none transition-colors duration-150 focus:border-white sm:text-sm"
                 />
                 {query && (
                   <button
@@ -339,7 +339,7 @@ export function AutomationsCatalog({
                     resetPagination();
                   }}
                   aria-label="Filter by trigger"
-                  className="hidden border border-white/10 bg-[#07090F] px-2.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#F5F0E6] outline-none focus:border-[#E11D48] sm:block"
+                  className="hidden border border-white/10 bg-[#07090F] px-2.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#F5F0E6] outline-none focus:border-white sm:block"
                 >
                   <option value="ALL">All Triggers</option>
                   {triggers.map((t) => (
@@ -355,7 +355,7 @@ export function AutomationsCatalog({
                     resetPagination();
                   }}
                   aria-label="Sort automations"
-                  className="border border-white/10 bg-[#07090F] px-2.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#F5F0E6] outline-none focus:border-[#E11D48]"
+                  className="border border-white/10 bg-[#07090F] px-2.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#F5F0E6] outline-none focus:border-white"
                 >
                   <option value="nodes-desc">Most Complex</option>
                   <option value="name-asc">A–Z</option>
@@ -378,8 +378,8 @@ export function AutomationsCatalog({
                 }}
                 className={`shrink-0 cursor-pointer border px-3 py-1.5 font-mono-label text-[9px] uppercase tracking-[0.14em] transition-colors duration-150 ${
                   selectedCategory === "ALL"
-                    ? "border-[#C41E3A] bg-[#C41E3A] text-white"
-                    : "border-white/10 bg-[#07090F] text-[#F5F0E6]/70 hover:border-[#C41E3A]/60 hover:text-white"
+                    ? "border-white bg-white text-black"
+                    : "border-white/10 bg-[#07090F] text-[#F5F0E6]/70 hover:border-white/25 hover:text-white"
                 }`}
               >
                 All ({stats.totalWorkflows})
@@ -398,8 +398,8 @@ export function AutomationsCatalog({
                     }}
                     className={`shrink-0 cursor-pointer border px-3 py-1.5 font-mono-label text-[9px] uppercase tracking-[0.14em] transition-colors duration-150 ${
                       active
-                        ? "border-[#C41E3A] bg-[#C41E3A] text-white"
-                        : "border-white/10 bg-[#07090F] text-[#F5F0E6]/70 hover:border-[#C41E3A]/60 hover:text-white"
+                        ? "border-white bg-white text-black"
+                        : "border-white/10 bg-[#07090F] text-[#F5F0E6]/70 hover:border-white/25 hover:text-white"
                     }`}
                   >
                     {cat} ({count})
@@ -415,7 +415,7 @@ export function AutomationsCatalog({
           {/* Compact Hero Summary Strip */}
           <div className="mb-8 flex flex-col justify-between gap-6 border border-white/10 bg-[#07090F] p-6 sm:flex-row sm:items-end md:p-8">
             <div className="space-y-2">
-              <p className="editorial-index text-[#E11D48]">
+              <p className="editorial-index text-white">
                 ■ EDITORIAL INDEX · {stats.categoriesCount} CATEGORIES
               </p>
               <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-white sm:text-5xl">
@@ -425,7 +425,7 @@ export function AutomationsCatalog({
                 Private library —{" "}
                 <Link
                   href="/contact"
-                  className="text-white underline underline-offset-4 hover:text-[#E11D48]"
+                  className="text-white underline underline-offset-4 hover:text-white"
                 >
                   contact
                 </Link>{" "}
@@ -440,7 +440,7 @@ export function AutomationsCatalog({
               <button
                 type="button"
                 onClick={openSuggestToolPopup}
-                className="cursor-pointer border border-[#C41E3A]/60 bg-[#22060B] px-4 py-2 editorial-index text-[10px] text-[#F5F0E6] transition-colors duration-150 hover:bg-[#C41E3A] hover:text-white"
+                className="cursor-pointer border border-white/20 bg-white/[0.06] px-4 py-2 editorial-index text-[10px] text-[#F5F0E6] transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
               >
                 SUGGEST A TOOL →
               </button>
@@ -464,7 +464,7 @@ export function AutomationsCatalog({
                   setSelectedTrigger("ALL");
                   resetPagination();
                 }}
-                className="mt-6 cursor-pointer border border-[#C41E3A] bg-[#C41E3A] px-5 py-2.5 editorial-index text-[10px] text-white transition-colors duration-150 hover:bg-[#E11D48]"
+                className="mt-6 cursor-pointer border border-white bg-white px-5 py-2.5 editorial-index text-[10px] font-medium text-black transition-colors duration-150 hover:bg-[#F5F0E6]"
               >
                 RESET FILTERS
               </button>
@@ -476,14 +476,14 @@ export function AutomationsCatalog({
                   key={item.id}
                   type="button"
                   onClick={() => setActiveItem(item)}
-                  className="auto-card-cv group flex h-full cursor-pointer flex-col justify-between border border-white/10 bg-[#07090F] p-5 text-left transition-colors duration-150 hover:border-[#C41E3A]/60 hover:bg-[#0A0B0F] focus-visible:border-[#E11D48] focus-visible:outline-none"
+                  className="auto-card-cv group flex h-full cursor-pointer flex-col justify-between border border-white/10 bg-[#07090F] p-5 text-left transition-colors duration-150 hover:border-white/25 hover:bg-[#0A0B0F] focus-visible:border-white focus-visible:outline-none"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6]/60">
                         {item.category}
                       </span>
-                      <span className="font-mono-label text-[10px] tracking-[0.12em] text-[#E11D48]">
+                      <span className="font-mono-label text-[10px] tracking-[0.12em] text-white">
                         {item.id}
                       </span>
                     </div>
@@ -509,7 +509,7 @@ export function AutomationsCatalog({
                     </div>
 
                     <ArrowRight
-                      className="h-4 w-4 shrink-0 text-[#E11D48] opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
+                      className="h-4 w-4 shrink-0 text-white opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
                       aria-hidden="true"
                     />
                   </div>
@@ -524,7 +524,7 @@ export function AutomationsCatalog({
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + BATCH_SIZE)}
-                className="cursor-pointer border border-[#C41E3A]/60 bg-[#22060B] px-8 py-3.5 editorial-index text-[11px] font-medium text-white transition-colors duration-150 hover:border-[#C41E3A] hover:bg-[#C41E3A]"
+                className="cursor-pointer border border-white/25 bg-white/10 px-8 py-3.5 editorial-index text-[11px] font-medium text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
               >
                 LOAD MORE AUTOMATIONS ({remaining} REMAINING)
               </button>
@@ -562,7 +562,7 @@ export function AutomationsCatalog({
                 <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-6">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="editorial-index text-[10px] text-[#E11D48]">
+                      <span className="editorial-index text-[10px] text-white">
                         {activeItem.id}
                       </span>
                       <span className="border border-white/10 bg-[#030306] px-2.5 py-0.5 editorial-index text-[9px] text-[#F5F0E6]">
@@ -578,7 +578,7 @@ export function AutomationsCatalog({
                     type="button"
                     onClick={() => setActiveItem(null)}
                     aria-label="Close drawer"
-                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-white/15 text-white transition-colors duration-150 hover:border-[#C41E3A] hover:bg-[#C41E3A]"
+                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-white/15 text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -598,7 +598,7 @@ export function AutomationsCatalog({
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: drawerComplexityPct / 100 }}
                         transition={{ duration: 0.45, ease: "easeOut" }}
-                        className="h-full origin-left bg-gradient-to-r from-[#C41E3A] via-[#E11D48] to-[#F5F0E6]"
+                        className="h-full origin-left bg-white"
                       />
                     </div>
                   </div>
@@ -612,7 +612,7 @@ export function AutomationsCatalog({
                       {activeItem.triggers.map((trigger) => (
                         <span
                           key={trigger}
-                          className="border border-[#C41E3A]/40 bg-[#22060B] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#F5F0E6]"
+                          className="border border-white/20 bg-white/10 px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#F5F0E6]"
                         >
                           {trigger}
                         </span>
@@ -643,7 +643,7 @@ export function AutomationsCatalog({
                   {/* Private notice */}
                   <div className="flex items-start gap-3 border border-white/10 bg-[#030306] p-4">
                     <Lock
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#E11D48]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-white"
                       aria-hidden="true"
                     />
                     <p className="text-xs leading-[1.65] text-[#F5F0E6]/75">
@@ -657,7 +657,7 @@ export function AutomationsCatalog({
                   <button
                     type="button"
                     onClick={() => openCallbackForItem(activeItem)}
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-[#C41E3A] bg-[#C41E3A] px-6 py-4 editorial-index text-[11px] font-medium text-white transition-colors duration-150 hover:bg-[#E11D48]"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-white bg-white px-6 py-4 editorial-index text-[11px] font-medium text-black transition-colors duration-150 hover:bg-[#F5F0E6]"
                   >
                     DROP YOUR NUMBER FOR THIS SETUP
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -676,9 +676,9 @@ export function AutomationsCatalog({
             setCallbackOpen((prev) => !prev);
           }}
           aria-expanded={callbackOpen}
-          className="popup-pill fixed bottom-6 right-5 z-[65] inline-flex cursor-pointer items-center gap-2.5 border border-[#C41E3A]/60 bg-[#1A0509] px-5 py-3 editorial-index text-[10px] font-medium text-white transition-colors duration-150 hover:bg-[#C41E3A]"
+          className="popup-pill fixed bottom-6 right-5 z-[65] inline-flex cursor-pointer items-center gap-2.5 border border-white/20 bg-[#0A0B0F] px-5 py-3 editorial-index text-[10px] font-medium text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
         >
-          <PhoneCall className="h-3.5 w-3.5 text-[#E11D48]" aria-hidden="true" />
+          <PhoneCall className="h-3.5 w-3.5 text-white" aria-hidden="true" />
           <span>{callbackOpen ? "CLOSE" : "DROP YOUR NUMBER"}</span>
         </button>
 
@@ -697,7 +697,7 @@ export function AutomationsCatalog({
             >
               <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
                 <div>
-                  <p className="inline-flex items-center gap-1.5 editorial-index text-[9px] text-[#E11D48]">
+                  <p className="inline-flex items-center gap-1.5 editorial-index text-[9px] text-white">
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     QUICK CALLBACK
                   </p>
@@ -709,14 +709,14 @@ export function AutomationsCatalog({
                   type="button"
                   onClick={() => setCallbackOpen(false)}
                   aria-label="Close callback popup"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-white/15 text-white/80 hover:border-[#C41E3A] hover:bg-[#C41E3A] hover:text-white"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-white/15 text-white/80 hover:border-white hover:bg-white hover:text-black"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
 
               {suggestMode && !callbackWorkflow && (
-                <div className="mt-3 flex items-start justify-between gap-2 border border-[#C41E3A]/40 bg-[#22060B] px-3 py-2">
+                <div className="mt-3 flex items-start justify-between gap-2 border border-white/20 bg-white/10 px-3 py-2">
                   <p className="font-mono-label text-[10px] leading-snug text-[#F5F0E6]">
                     Suggesting a custom tool or platform
                   </p>
@@ -732,7 +732,7 @@ export function AutomationsCatalog({
               )}
 
               {callbackWorkflow && (
-                <div className="mt-3 flex items-start justify-between gap-2 border border-[#C41E3A]/40 bg-[#22060B] px-3 py-2">
+                <div className="mt-3 flex items-start justify-between gap-2 border border-white/20 bg-white/10 px-3 py-2">
                   <p className="font-mono-label text-[10px] leading-snug text-[#F5F0E6]">
                     Interested in: {callbackWorkflow.id} — {callbackWorkflow.name}
                   </p>
@@ -749,7 +749,7 @@ export function AutomationsCatalog({
 
               {callbackState.status === "success" ? (
                 <div className="flex flex-col items-center gap-3 py-8 text-center">
-                  <div className="popup-pill flex h-12 w-12 items-center justify-center border border-[#C41E3A] bg-[#22060B] text-[#E11D48]">
+                  <div className="popup-pill flex h-12 w-12 items-center justify-center border border-white bg-white/10 text-white">
                     <Check className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <p className="font-display text-xl uppercase text-white">
@@ -794,7 +794,7 @@ export function AutomationsCatalog({
                       placeholder="Full name"
                       value={leadName}
                       onChange={(e) => setLeadName(e.target.value)}
-                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-[#E11D48]"
+                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
                     />
                   </div>
 
@@ -813,7 +813,7 @@ export function AutomationsCatalog({
                       placeholder="+91 98XXX XXXXX"
                       value={leadPhone}
                       onChange={(e) => setLeadPhone(e.target.value)}
-                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-[#E11D48]"
+                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
                     />
                   </div>
 
@@ -832,7 +832,7 @@ export function AutomationsCatalog({
                       placeholder="you@company.com"
                       value={leadEmail}
                       onChange={(e) => setLeadEmail(e.target.value)}
-                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-[#E11D48]"
+                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
                     />
                   </div>
 
@@ -850,14 +850,14 @@ export function AutomationsCatalog({
                       placeholder="Tool, timeline, or stack details..."
                       value={leadNote}
                       onChange={(e) => setLeadNote(e.target.value)}
-                      className="w-full border border-white/15 bg-[#030306] px-3 py-2 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-[#E11D48]"
+                      className="w-full border border-white/15 bg-[#030306] px-3 py-2 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
                     />
                   </div>
 
                   {callbackState.status === "error" && (
                     <p
                       role="alert"
-                      className="border border-[#C41E3A]/60 bg-[#22060B] px-3 py-2 font-mono-label text-[10px] text-[#F5F0E6]"
+                      className="border border-white/25 bg-white/10 px-3 py-2 font-mono-label text-[10px] text-[#F5F0E6]"
                     >
                       {callbackState.message}
                     </p>
@@ -866,7 +866,7 @@ export function AutomationsCatalog({
                   <button
                     type="submit"
                     disabled={callbackState.status === "submitting"}
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-[#C41E3A] bg-[#C41E3A] px-4 py-3 editorial-index text-[10px] font-medium text-white transition-colors duration-150 hover:bg-[#E11D48] disabled:opacity-60"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-white bg-white px-4 py-3 editorial-index text-[10px] font-medium text-black transition-colors duration-150 hover:bg-[#F5F0E6] disabled:opacity-60"
                   >
                     {callbackState.status === "submitting"
                       ? "SENDING..."

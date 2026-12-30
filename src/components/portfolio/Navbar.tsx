@@ -69,7 +69,7 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={`editorial-index text-[10px] transition-colors ${
                   active
-                    ? "border-b border-[#E11D48] pb-0.5 text-white"
+                    ? "border-b border-white pb-0.5 text-white"
                     : "text-[#F5F0E6]/70 hover:text-white"
                 }`}
               >
@@ -81,7 +81,7 @@ export function Navbar() {
             href="/contact"
             data-cursor="link"
             aria-current={pathname === "/contact" ? "page" : undefined}
-            className="inline-flex items-center gap-1.5 border border-[#E11D48] bg-[#C41E3A] px-4 py-2 editorial-index text-[10px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-[#030306]"
+            className="inline-flex items-center gap-1.5 border border-white bg-white px-4 py-2 editorial-index text-[10px] font-medium text-black transition-colors hover:bg-[#F5F0E6]"
           >
             START A PROJECT
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

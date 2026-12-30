@@ -64,7 +64,7 @@ export function ExperienceTimeline({
           <div
             ref={spineRef}
             aria-hidden="true"
-            className="absolute bottom-0 left-[6px] top-0 w-[3px] origin-top bg-[linear-gradient(180deg,rgba(225, 29, 72,0.95),rgba(255,255,255,0.95))] shadow-[0_0_16px_rgba(225, 29, 72,0.65)] will-change-transform sm:left-[14px]"
+            className="absolute bottom-0 left-[6px] top-0 w-[3px] origin-top bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.95))]  will-change-transform sm:left-[14px]"
             style={{ transform: "scaleY(0)" }}
           />
 
@@ -76,7 +76,7 @@ export function ExperienceTimeline({
                   aria-hidden="true"
                   className={`absolute -left-8 top-8 block h-3.5 w-3.5 border sm:-left-[48px] ${
                     exp.verified
-                      ? "border-[#FFFFFF] bg-[#E11D48]"
+                      ? "border-[#FFFFFF] bg-white"
                       : "border-[rgba(255,255,255,0.4)] bg-[#050505]"
                   }`}
                 />
@@ -85,7 +85,7 @@ export function ExperienceTimeline({
                   className="border border-[rgba(255,255,255,0.14)] bg-[#080B14]/80 p-7 backdrop-blur-sm sm:p-9"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 editorial-index text-[10px]">
-                    <span className="text-[#E11D48]">
+                    <span className="text-white">
                       {exp.indexLabel} / {exp.periodLabel}
                     </span>
                     <span className="border border-[rgba(255,255,255,0.2)] px-2.5 py-0.5 text-[#F5F5F5]">

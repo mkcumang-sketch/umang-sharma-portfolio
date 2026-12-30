@@ -120,7 +120,7 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
           className="grid grid-cols-1 gap-8 border-b border-[rgba(255,255,255,0.12)] pb-16 will-change-transform lg:grid-cols-12"
         >
           <div className="lg:col-span-3">
-            <span className="editorial-index text-[#E11D48]">
+            <span className="editorial-index text-white">
               ■ 01 / ABOUT
             </span>
           </div>
@@ -144,8 +144,8 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
 
         {/* Alternating split 1 */}
         <div className="grid grid-cols-1 gap-10 border-b border-[rgba(255,255,255,0.12)] py-16 lg:grid-cols-12 lg:items-center lg:py-24">
-          <div className="border-l-2 border-[#E11D48] pl-5 lg:col-span-6 lg:pl-8 lg:pr-12">
-            <p className="editorial-index mb-4 text-[#E11D48]">
+          <div className="border-l-2 border-white pl-5 lg:col-span-6 lg:pl-8 lg:pr-12">
+            <p className="editorial-index mb-4 text-white">
               01.A / PRACTICE
             </p>
             <h3 className="font-display mb-5 text-3xl font-bold uppercase leading-[1.08] text-white sm:text-4xl">
@@ -193,8 +193,8 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
               />
             </div>
           </div>
-          <div className="order-1 border-l-2 border-[#E11D48] pl-5 lg:order-2 lg:col-span-6 lg:pl-8">
-            <p className="editorial-index mb-4 text-[#E11D48]">
+          <div className="order-1 border-l-2 border-white pl-5 lg:order-2 lg:col-span-6 lg:pl-8">
+            <p className="editorial-index mb-4 text-white">
               01.B / PRINCIPLES
             </p>
             <h3 className="font-display mb-6 text-3xl font-bold uppercase leading-[1.08] text-white sm:text-4xl">
@@ -208,10 +208,10 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-2 inline-block h-2 w-2 shrink-0 bg-[#E11D48]"
+                    className="mt-2 inline-block h-2 w-2 shrink-0 bg-white"
                   />
                   <span>
-                    <span className="editorial-index mr-2 text-[#E11D48]">
+                    <span className="editorial-index mr-2 text-white">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {bullet}
@@ -224,7 +224,7 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
 
         {/* Workflow strip */}
         <div className="pt-12">
-          <p className="editorial-index mb-5 text-[#E11D48]">
+          <p className="editorial-index mb-5 text-white">
             01.C / WORKFLOW PIPELINE
           </p>
           <ol
@@ -239,11 +239,11 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
               >
                 <span
                   aria-hidden="true"
-                  className="inline-block h-1.5 w-1.5 bg-[#E11D48]"
+                  className="inline-block h-1.5 w-1.5 bg-white"
                 />
                 <span>{step}</span>
                 {index < settings.workflowSteps.length - 1 && (
-                  <span aria-hidden="true" className="ml-2 text-[#E11D48]/70">
+                  <span aria-hidden="true" className="ml-2 text-white/50">
                     →
                   </span>
                 )}

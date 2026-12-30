@@ -6,7 +6,7 @@ import type { PortfolioCapability } from "@/lib/portfolio-data";
 import { SafeMediaImage } from "./SafeMediaImage";
 
 /**
- * Interactive capabilities rows with sliding `#C41E3A` active indicator (`layoutId="home-cap-indicator"`)
+ * Interactive capabilities rows with sliding `#FFFFFF` active indicator (`layoutId="home-cap-indicator"`)
  * and smooth cross-fade visual preview — locked to Black / Blue / White / Cream White.
  */
 export function CapabilitiesSection({
@@ -25,7 +25,7 @@ export function CapabilitiesSection({
       >
         <div className="mx-auto max-w-[1440px]">
           <div className="mb-12 border-b border-white/10 pb-6">
-            <p className="editorial-index mb-3 text-[#E11D48]">
+            <p className="editorial-index mb-3 text-white">
               ■ 03 / CAPABILITIES
             </p>
             <h2 className="font-display text-4xl font-bold uppercase text-white sm:text-6xl">
@@ -46,7 +46,7 @@ export function CapabilitiesSection({
                     onFocus={() => setActiveIndex(index)}
                     onClick={() => setActiveIndex(index)}
                     className={`relative w-full cursor-pointer px-4 py-6 text-left transition-colors sm:px-6 sm:py-7 ${
-                      isActive ? "bg-[#C41E3A]/10" : "bg-transparent hover:bg-white/[0.02]"
+                      isActive ? "bg-white/10" : "bg-transparent hover:bg-white/[0.02]"
                     }`}
                   >
                     {isActive && (
@@ -54,13 +54,13 @@ export function CapabilitiesSection({
                         layoutId="home-cap-indicator"
                         transition={{ type: "spring", stiffness: 360, damping: 32 }}
                         aria-hidden="true"
-                        className="absolute bottom-0 left-0 top-0 w-[3px] bg-[#C41E3A]"
+                        className="absolute bottom-0 left-0 top-0 w-[3px] bg-white"
                       />
                     )}
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
                       <span
                         className={`editorial-index text-[10px] ${
-                          isActive ? "text-[#E11D48]" : "text-[#F5F0E6]/50"
+                          isActive ? "text-white" : "text-[#F5F0E6]/50"
                         }`}
                       >
                         {cap.indexLabel}
@@ -102,7 +102,7 @@ export function CapabilitiesSection({
                         />
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(196, 30, 58,0.22),transparent_60%)]"
+                          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(255,255,255,0.06),transparent_60%)]"
                         />
                       </motion.div>
                     )}
@@ -111,7 +111,7 @@ export function CapabilitiesSection({
 
                 {activeCapability && (
                   <div className="border-t border-white/10 p-6">
-                    <p className="editorial-index text-[10px] text-[#E11D48]">
+                    <p className="editorial-index text-[10px] text-white">
                       {activeCapability.indexLabel} / ACTIVE
                     </p>
                     <p className="font-display mt-2 text-2xl font-bold uppercase text-white">

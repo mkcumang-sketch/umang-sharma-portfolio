@@ -188,7 +188,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
                 type="button"
                 data-cursor="view"
                 onClick={() => openProject(project)}
-                className="group relative flex w-[280px] shrink-0 cursor-pointer flex-col justify-between border border-white/10 bg-[#07090F] text-left transition-all duration-300 ease-out hover:scale-[1.02] hover:border-[#E11D48] sm:w-[330px] lg:w-[360px]"
+                className="group relative flex w-[280px] shrink-0 cursor-pointer flex-col justify-between border border-white/10 bg-[#07090F] text-left transition-all duration-300 ease-out hover:scale-[1.02] hover:border-white sm:w-[330px] lg:w-[360px]"
               >
                 <div className="editorial-frame relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden border-b border-[rgba(255,255,255,0.12)]">
                   {project.coverMediaUrl && (

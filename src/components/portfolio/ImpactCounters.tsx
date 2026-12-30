@@ -61,7 +61,7 @@ export function ImpactCounters({ metrics }: { metrics: FactualMetric[] }) {
       className="border-b border-white/10 bg-[#030306] px-5 py-20 sm:px-6 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px]">
-        <p className="editorial-index mb-8 text-[#E11D48]">
+        <p className="editorial-index mb-8 text-white">
           ■ SYSTEMS INDEX
         </p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,7 +73,7 @@ export function ImpactCounters({ metrics }: { metrics: FactualMetric[] }) {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.06, ease: "easeOut" }}
               whileHover={prefersReduced ? undefined : { y: -4 }}
-              className="border border-white/10 border-l-2 border-l-[#E11D48] bg-[#07090F] p-7 transition-colors hover:border-[#E11D48]/60"
+              className="border border-white/10 border-l-2 border-l-white bg-[#07090F] p-7 transition-colors hover:border-white/40"
             >
               <p className="editorial-index text-[10px] text-[#F5F0E6]/70">
                 {String(idx + 1).padStart(2, "0")} / {metric.label}

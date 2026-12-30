@@ -176,7 +176,7 @@ export function ContactSection({
           ) : (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(196, 30, 58,0.28),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(15,23,42,0.7),#030306_75%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.06),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(15,23,42,0.7),#030306_75%)]"
             />
           )}
           {/* Atmospheric dark linear + radial scrim over the video */}
@@ -194,7 +194,7 @@ export function ContactSection({
       {/* Subtle PS5 ambient glow behind inquiry panel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/2 h-[520px] w-[520px] -translate-y-1/2 bg-[radial-gradient(circle,rgba(225, 29, 72,0.14),transparent_68%)] blur-3xl"
+        className="pointer-events-none absolute right-0 top-1/2 h-[520px] w-[520px] -translate-y-1/2 bg-[radial-gradient(circle,rgba(255,255,255,0.06),transparent_68%)] blur-3xl"
       />
       <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 border border-white/10 bg-[#07090F] lg:grid-cols-12">
         {/* Left dark macro frame + headline */}
@@ -209,7 +209,7 @@ export function ContactSection({
                   aria-hidden="true"
                   className={`h-1.5 w-1.5 shrink-0 ${
                     availabilityActive
-                      ? "availability-dot bg-[#E11D48]"
+                      ? "availability-dot bg-white"
                       : "bg-[#8A8A8A]"
                   }`}
                 />
@@ -286,7 +286,7 @@ export function ContactSection({
                     placeholder="Your full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-[#E11D48]/50"
+                    className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
                   />
                 </div>
 
@@ -306,7 +306,7 @@ export function ContactSection({
                     placeholder="you@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-[#E11D48]/50"
+                    className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
                   />
                 </div>
               </div>
@@ -326,7 +326,7 @@ export function ContactSection({
                   placeholder="Optional phone number"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-[#E11D48]/50"
+                  className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
                 />
               </div>
 
@@ -373,7 +373,7 @@ export function ContactSection({
                   placeholder="Outline your workflow, timeline, or system requirements..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-[#E11D48]/50"
+                  className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
                 />
               </div>
 

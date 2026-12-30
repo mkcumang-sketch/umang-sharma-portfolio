@@ -76,7 +76,7 @@ export function ShowcaseSlab3D({
           >
             <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-7">
               <div>
-                <p className="editorial-index mb-4 text-[#E11D48]">
+                <p className="editorial-index mb-4 text-white">
                   ■ {eyebrow}
                 </p>
                 <h2 className="font-display mb-5 text-4xl font-bold uppercase text-[#F5F5F5] sm:text-6xl">
@@ -108,7 +108,7 @@ export function ShowcaseSlab3D({
               )}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(225, 29, 72,0.18),transparent_60%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.06),transparent_60%)]"
               />
             </div>
           </TiltSlab3D>

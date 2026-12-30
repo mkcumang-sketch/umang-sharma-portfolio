@@ -5,7 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import type { PortfolioExperience } from "@/lib/portfolio-data";
 
 /**
- * Experience timeline with scroll-drawn glowing `#E11D48` vertical spine (`scaleY: 0 → 1`)
+ * Experience timeline with scroll-drawn glowing `#FFFFFF` vertical spine (`scaleY: 0 → 1`)
  * and alternating desktop slide-in role cards (clean `y: 20 → 0` on mobile).
  * Locked strictly to Black / Blue / White / Cream White — zero stacked backdrop-blur.
  */
@@ -31,7 +31,7 @@ export function ExperienceSection({
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-14 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="editorial-index mb-3 text-[#E11D48]">
+            <p className="editorial-index mb-3 text-white">
               ■ 05 / EXPERIENCE
             </p>
             <h2 className="font-display text-4xl font-bold uppercase text-white sm:text-6xl">
@@ -43,7 +43,7 @@ export function ExperienceSection({
           </p>
         </div>
 
-        {/* Scroll-drawn glowing #E11D48 vertical spine */}
+        {/* Scroll-drawn glowing #FFFFFF vertical spine */}
         <div ref={wrapRef} className="relative pl-8 lg:pl-0">
           {/* Background track */}
           <div
@@ -54,7 +54,7 @@ export function ExperienceSection({
           <motion.div
             aria-hidden="true"
             style={prefersReduced ? { scaleY: 1 } : { scaleY: spineScaleY }}
-            className="absolute bottom-0 left-[6px] top-0 w-[3px] origin-top bg-[#E11D48] shadow-[0_0_16px_rgba(225, 29, 72,0.65)] will-change-transform lg:left-1/2 lg:-translate-x-1/2"
+            className="absolute bottom-0 left-[6px] top-0 w-[3px] origin-top bg-white  will-change-transform lg:left-1/2 lg:-translate-x-1/2"
           />
 
           <div className="space-y-8">
@@ -72,7 +72,7 @@ export function ExperienceSection({
                     aria-hidden="true"
                     className={`absolute -left-8 top-8 block h-3.5 w-3.5 border lg:left-1/2 lg:-translate-x-1/2 ${
                       item.verified
-                        ? "border-white bg-[#C41E3A]"
+                        ? "border-white bg-white"
                         : "border-white/40 bg-[#07090F]"
                     }`}
                   />
@@ -93,9 +93,9 @@ export function ExperienceSection({
                       whileInView={{ opacity: 1, y: 0, x: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
                       transition={{ duration: 0.45, ease: "easeOut" }}
-                      className="border border-white/10 border-l-2 border-l-[#E11D48] bg-[#07090F] p-6 transition-colors hover:border-[#E11D48]/60 sm:p-7"
+                      className="border border-white/10 border-l-2 border-l-white bg-[#07090F] p-6 transition-colors hover:border-white/40 sm:p-7"
                     >
-                      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#E11D48]">
+                      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono-label text-[10px] uppercase tracking-[0.14em] text-white">
                         <span>{item.indexLabel}</span>
                         <span className="text-[#F5F0E6]/70">
                           {item.periodLabel}

@@ -26,7 +26,7 @@ export default async function ExperiencePage() {
       <StackLayer first zClass="z-10" bgClass="bg-transparent" centerContent>
         <div className="px-5 pt-16 pb-16 sm:px-8 lg:px-12 lg:pt-24">
           <div className="mx-auto max-w-[1440px]">
-            <p className="editorial-index mb-3 text-[#E11D48]">
+            <p className="editorial-index mb-3 text-white">
               ■ TRACK RECORD
             </p>
             <h1 className="font-display text-5xl font-bold uppercase text-[#F5F5F5] sm:text-7xl lg:text-8xl">
@@ -47,7 +47,7 @@ export default async function ExperiencePage() {
             </p>
             <Link
               href="/automations"
-              className="inline-flex items-center gap-1.5 editorial-index text-[10px] text-[#E11D48] transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 editorial-index text-[10px] text-white transition-colors hover:text-white"
             >
               EXPLORE AUTOMATIONS
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

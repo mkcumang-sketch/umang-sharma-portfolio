@@ -161,7 +161,7 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
       {/* Subtle Blue ambient halo behind cutout */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_54%,rgba(196, 30, 58,0.16),rgba(225, 29, 72,0.05)_40%,transparent_68%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_54%,rgba(255,255,255,0.06),rgba(255,255,255,0.06)_40%,transparent_68%)]"
       />
 
       {/* Subtle scroll-rotating 3D geometric ring behind marquee */}
@@ -173,7 +173,7 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
         className="pointer-events-none absolute left-1/2 top-1/2 z-[5] h-[58vw] max-h-[640px] w-[58vw] max-w-[640px] -translate-x-1/2 -translate-y-1/2 opacity-30 will-change-transform"
       >
         <circle cx="300" cy="300" r="245" stroke="rgba(255,255,255,0.35)" strokeWidth="0.8" strokeDasharray="10 14" />
-        <ellipse cx="300" cy="300" rx="280" ry="120" stroke="rgba(225, 29, 72,0.45)" strokeWidth="0.9" transform="rotate(-18 300 300)" />
+        <ellipse cx="300" cy="300" rx="280" ry="120" stroke="rgba(255,255,255,0.06)" strokeWidth="0.9" transform="rotate(-18 300 300)" />
         <ellipse cx="300" cy="300" rx="270" ry="110" stroke="rgba(255,255,255,0.18)" strokeWidth="0.7" transform="rotate(24 300 300)" />
       </svg>
 
@@ -190,7 +190,7 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
             aria-hidden="true"
             className={`inline-block h-2 w-2 rounded-full ${
               settings.availabilityActive
-                ? "availability-dot bg-[#E11D48]"
+                ? "availability-dot bg-white"
                 : "bg-[#F5F0E6]/40"
             }`}
           />
@@ -268,7 +268,7 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
         >
           <span>SCROLL ↓</span>
           <span className="relative block h-6 w-px overflow-hidden bg-white/15 sm:h-8">
-            <span className="scroll-indicator-bar absolute inset-0 block bg-[#E11D48]" />
+            <span className="scroll-indicator-bar absolute inset-0 block bg-white" />
           </span>
         </a>
 

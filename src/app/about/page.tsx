@@ -53,7 +53,7 @@ export default async function AboutPage() {
       <StackLayer first zClass="z-10" bgClass="bg-transparent" centerContent>
         <div className="px-5 pt-16 pb-16 sm:px-8 lg:px-12 lg:pt-24">
           <div className="mx-auto max-w-[1440px]">
-            <p className="editorial-index mb-3 text-[#E11D48]">
+            <p className="editorial-index mb-3 text-white">
               ■ {data.settings.location}
             </p>
             <h1 className="font-display text-5xl font-bold uppercase text-[#F5F5F5] sm:text-7xl lg:text-8xl">
@@ -87,7 +87,7 @@ export default async function AboutPage() {
                 maxTilt={6}
                 className="border border-[rgba(255,255,255,0.14)] bg-[#080B14]/80 p-7 backdrop-blur-sm"
               >
-                <p className="editorial-index mb-4 text-[10px] text-[#E11D48]">
+                <p className="editorial-index mb-4 text-[10px] text-white">
                   {p.code}
                 </p>
                 <h3 className="font-display mb-3 text-2xl font-bold uppercase text-[#F5F5F5]">
@@ -117,7 +117,7 @@ export default async function AboutPage() {
             {stackMatrix.map((tech) => (
               <span
                 key={tech}
-                className="border border-[rgba(255,255,255,0.16)] bg-[#0A0E18]/80 px-4 py-2 editorial-index text-[10px] text-[#F5F5F5] transition-colors hover:border-[#E11D48]"
+                className="border border-[rgba(255,255,255,0.16)] bg-[#0A0E18]/80 px-4 py-2 editorial-index text-[10px] text-[#F5F5F5] transition-colors hover:border-white"
               >
                 {tech}
               </span>

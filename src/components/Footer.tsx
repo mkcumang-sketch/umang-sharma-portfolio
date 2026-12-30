@@ -66,12 +66,12 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
         <motion.div
           {...fadeAnim}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="footer-cta-card relative overflow-hidden border border-[#E11D48]/25 bg-gradient-to-b from-[#22060B]/90 to-[#05070d]/95 p-7 md:p-10"
+          className="footer-cta-card relative overflow-hidden border border-white/15 bg-gradient-to-b from-[#0A0B0F] to-[#050608] p-7 md:p-10"
         >
           {/* Subtle top-edge blue glow highlight line */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-10 right-10 top-0 h-px bg-gradient-to-r from-transparent via-[#E11D48] to-transparent"
+            className="pointer-events-none absolute left-10 right-10 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
           />
 
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
@@ -89,7 +89,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
               <Link
                 href="/contact"
                 data-cursor="link"
-                className="popup-pill inline-flex items-center gap-2 bg-[#C41E3A] px-6 py-3 editorial-index text-[10px] font-medium text-white shadow-[0_0_24px_rgba(196, 30, 58,0.45)] transition-colors hover:bg-[#E11D48]"
+                className="popup-pill inline-flex items-center gap-2 bg-white px-6 py-3 editorial-index text-[10px] font-medium text-black transition-colors hover:bg-[#F5F0E6]"
               >
                 START A PROJECT
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -97,9 +97,9 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
               <Link
                 href="/contact"
                 data-cursor="link"
-                className="popup-pill inline-flex items-center gap-2 border border-[#E11D48]/40 bg-[#1A0509]/60 px-6 py-3 editorial-index text-[10px] font-medium text-[#F5F0E6] transition-colors hover:border-[#E11D48] hover:text-white"
+                className="popup-pill inline-flex items-center gap-2 border border-white/20 bg-white/[0.06] px-6 py-3 editorial-index text-[10px] font-medium text-[#F5F0E6] transition-colors hover:border-white hover:text-white"
               >
-                <PhoneCall className="h-3.5 w-3.5 text-[#E11D48]" aria-hidden="true" />
+                <PhoneCall className="h-3.5 w-3.5 text-white" aria-hidden="true" />
                 DROP YOUR NUMBER
               </Link>
             </div>
@@ -127,7 +127,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
                 aria-hidden="true"
                 className={`h-2 w-2 rounded-full ${
                   availabilityActive
-                    ? "availability-dot bg-[#E11D48]"
+                    ? "availability-dot bg-white"
                     : "bg-[#F5F0E6]/40"
                 }`}
               />
@@ -206,9 +206,9 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
             <Link
               href="/contact"
               data-cursor="link"
-              className="popup-pill mt-6 inline-flex items-center gap-2 border border-[#E11D48]/40 bg-[#1A0509]/60 px-4 py-2 editorial-index text-[10px] text-[#F5F0E6] transition-colors hover:border-[#E11D48] hover:text-white"
+              className="popup-pill mt-6 inline-flex items-center gap-2 border border-white/20 bg-white/[0.06] px-4 py-2 editorial-index text-[10px] text-[#F5F0E6] transition-colors hover:border-white hover:text-white"
             >
-              <PhoneCall className="h-3.5 w-3.5 text-[#E11D48]" aria-hidden="true" />
+              <PhoneCall className="h-3.5 w-3.5 text-white" aria-hidden="true" />
               DROP YOUR NUMBER
             </Link>
           </motion.div>
@@ -219,7 +219,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
           aria-hidden="true"
           className="relative select-none px-2 py-8 text-center"
         >
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-40 max-w-4xl -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(196, 30, 58,0.16),transparent_70%)]" />
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-40 max-w-4xl -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06),transparent_70%)]" />
           <p className="font-display relative z-10 whitespace-nowrap text-center text-[clamp(2.5rem,11.6vw,11.5rem)] font-black leading-[0.9] tracking-[0.02em] text-[#F5F0E6]/[0.07]">
             UMANG SHARMA
           </p>
@@ -235,7 +235,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
             type="button"
             onClick={scrollToTop}
             data-cursor="link"
-            className="popup-pill inline-flex cursor-pointer items-center gap-2 border border-[#E11D48]/40 bg-[#1A0509]/60 px-4 py-2 editorial-index text-[10px] text-[#F5F0E6] transition-colors hover:border-[#E11D48] hover:bg-[#C41E3A] hover:text-white"
+            className="popup-pill inline-flex cursor-pointer items-center gap-2 border border-white/20 bg-white/[0.06] px-4 py-2 editorial-index text-[10px] text-[#F5F0E6] transition-colors hover:border-white hover:bg-white hover:text-black"
           >
             BACK TO TOP
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

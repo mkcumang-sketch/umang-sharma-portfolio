@@ -37,7 +37,7 @@ export function TiltSlab3D({
 
     if (glareRef.current) {
       glareRef.current.style.opacity = "1";
-      glareRef.current.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.14), rgba(225, 29, 72,0.06) 35%, transparent 65%)`;
+      glareRef.current.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255,255,255,0.14), rgba(255,255,255,0.06) 35%, transparent 65%)`;
     }
   }
 

@@ -50,7 +50,7 @@ export function WorkGridClient({ projects }: { projects: PortfolioProject[] }) {
         <div className="mx-auto max-w-[1440px]">
           <div className="flex flex-col justify-between gap-6 border-b border-[rgba(255,255,255,0.12)] pb-8 lg:flex-row lg:items-end">
             <div>
-              <p className="editorial-index mb-3 text-[#E11D48]">
+              <p className="editorial-index mb-3 text-white">
                 ■ WORK / ARCHIVE
               </p>
               <h1 className="font-display text-5xl font-bold uppercase text-[#F5F5F5] sm:text-7xl lg:text-8xl">
@@ -74,7 +74,7 @@ export function WorkGridClient({ projects }: { projects: PortfolioProject[] }) {
                     className={`cursor-pointer border px-4 py-2 editorial-index text-[10px] transition-all duration-200 ${
                       active
                         ? "border-[#FFFFFF] bg-[#FFFFFF] text-[#050505]"
-                        : "border-[rgba(255,255,255,0.18)] bg-[#080B14]/70 text-[#8A8A8A] hover:border-[#E11D48] hover:text-[#F5F5F5]"
+                        : "border-[rgba(255,255,255,0.18)] bg-[#080B14]/70 text-[#8A8A8A] hover:border-white hover:text-[#F5F5F5]"
                     }`}
                   >
                     {f.label}
@@ -151,7 +151,7 @@ export function WorkGridClient({ projects }: { projects: PortfolioProject[] }) {
 
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <p className="editorial-index mb-2 text-[10px] text-[#E11D48]">
+                      <p className="editorial-index mb-2 text-[10px] text-white">
                         {project.category}
                       </p>
                       <h2 className="font-display mb-3 text-2xl font-bold uppercase text-[#F5F5F5]">
