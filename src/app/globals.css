@@ -363,6 +363,22 @@ body::after {
   border-radius: 1rem;
 }
 
+/* Pure CSS bounce cue for Explore by App scroll indicator */
+@keyframes scroll-cue-bounce {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+.scroll-bounce-cue {
+  animation: scroll-cue-bounce 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Off-screen paint skipping for fast 60fps /automations cards */
 .auto-card-cv {
   content-visibility: auto;
@@ -437,6 +453,7 @@ body::after {
 
   .availability-dot,
   .scroll-indicator-bar,
+  .scroll-bounce-cue,
   .hero-marquee-track {
     animation: none;
   }

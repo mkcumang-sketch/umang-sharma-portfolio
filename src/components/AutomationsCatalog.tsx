@@ -21,10 +21,12 @@ import {
   X,
 } from "lucide-react";
 import type { AutomationItem, AutomationStats } from "@/data/automations";
-
-type SortOption = "nodes-desc" | "name-asc" | "id-asc";
-
-const BATCH_SIZE = 36;
+import {
+  getCategoryIcon,
+  getCategoryMeta,
+  orderCategories,
+  slugifyAppCategory,
+} from "@/lib/automation-categories";
 
 type CallbackState =
   | { status: "idle" }
@@ -32,72 +34,69 @@ type CallbackState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
-const CATEGORY_PURPOSE = new Map<string, string>([
-  ["Email Automation", "Inbox triage, classification, draft generation, and approval-gated replies."],
-  ["WhatsApp", "Lead capture, qualification bots, automated replies, and follow-up flows."],
-  ["OpenAI & LLMs", "Prompt orchestration, structured output parsing, memory, and agent routing."],
-  ["AI Research & RAG", "Vector retrieval, scraping, semantic ranking, and citation-backed assistants."],
-  ["Telegram", "Bot commands, voice/image assistants, real-time alerts, and RAG chat."],
-  ["Google Drive & Sheets", "Spreadsheet sync, lead logs, reporting pipelines, and document automation."],
-  ["PDF & Document Processing", "OCR extraction, invoice parsing, PII scrubbing, and branded PDF generation."],
-  ["DevOps", "Uptime monitoring, disk watchdogs, Docker control, and execution diagnostics."],
-  ["Security & AI Guardrails", "HMAC webhook guards, read-only SQL checks, invoice math, and PII scrubbing."],
-  ["Integrations & Ops", "Cross-platform API sync, approvals, CRM routing, and back-office automation."],
-  ["Slack", "Slash-command bots, security alerts, ticketing triage, and team KB chat."],
-  ["Notion", "Knowledge-base assistants, page syncing, research logs, and vector indexing."],
-  ["Airtable", "AI base chat, job intake, meeting summaries, and HubSpot/Obsidian bridges."],
-  ["Database & Storage", "Conversational SQL, schema-only querying, Supabase, and MongoDB agents."],
-  ["Social Media", "Multi-platform repurposing, trend digests, DM agents, and banner automation."],
-  ["WordPress", "Automated drafting, tagging, categorization, and RAG content chatbots."],
-  ["Forms & Surveys", "Interactive intake interviews, lead qualification, and automated routing."],
-  ["HR & Recruitment", "CV screening, helpdesk assistants, policy Q&A, and hiring evaluations."],
-  ["Discord", "AI bots, scheduled feeds, video summaries, and community notifications."],
-  ["AI & Media", "Automated image generation, visual enrichment, and creative media pipelines."],
-]);
+const DEFAULT_VISIBLE_PER_SECTION = 9;
 
 function buildOverviewText(item: AutomationItem): string {
   const cleanTitle = item.name.replace(/^TRUV\s*—\s*/i, "").trim();
-  const purpose =
-    CATEGORY_PURPOSE.get(item.category) ??
-    "Connects triggers, transformation logic, and downstream integrations into a repeatable flow.";
+  const meta = getCategoryMeta(item.category);
   const tier =
     item.nodes >= 40
       ? "multi-branch enterprise orchestration"
       : item.nodes >= 18
         ? "multi-step production workflow"
         : "focused modular pipeline";
-  return `${cleanTitle} is a ${tier} (${item.nodes} nodes) triggered via ${item.triggers.join(", ")}. ${purpose}`;
+  return `${cleanTitle} is a ${tier} (${item.nodes} nodes) triggered via ${item.triggers.join(", ")}. ${meta.tagline}`;
+}
+
+function buildOneLineSummary(item: AutomationItem): string {
+  const triggerText = item.triggers.slice(0, 2).join(" · ");
+  return `${item.nodes} nodes · ${triggerText}`;
 }
 
 export function AutomationsCatalog({
   items,
   categories,
-  triggers,
   stats,
+  initialAppSlug = "",
+  initialQuery = "",
+  initialSuggest = false,
 }: {
   items: readonly AutomationItem[];
   categories: readonly string[];
   triggers: readonly string[];
   stats: AutomationStats;
+  initialAppSlug?: string;
+  initialQuery?: string;
+  initialSuggest?: boolean;
 }) {
-  const [query, setQuery] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
-  const [selectedTrigger, setSelectedTrigger] = useState<string>("ALL");
-  const [sortBy, setSortBy] = useState<SortOption>("nodes-desc");
-  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+  const orderedCategories = useMemo(() => orderCategories(categories), [categories]);
+
+  const initialCategory = useMemo(() => {
+    if (!initialAppSlug) return "ALL";
+    const matched = orderedCategories.find(
+      (cat) => slugifyAppCategory(cat) === initialAppSlug.toLowerCase(),
+    );
+    return matched ?? "ALL";
+  }, [initialAppSlug, orderedCategories]);
+
+  const [query, setQuery] = useState(initialQuery);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialQuery);
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(() => new Set());
 
   // Slide-over Detail Drawer
   const [activeItem, setActiveItem] = useState<AutomationItem | null>(null);
 
-  // Floating "Drop Your Number" Popup state
-  const [callbackOpen, setCallbackOpen] = useState(false);
+  // Floating "Drop Your Number" / Suggest Popup state
+  const [callbackOpen, setCallbackOpen] = useState(initialSuggest);
   const [callbackWorkflow, setCallbackWorkflow] = useState<AutomationItem | null>(null);
-  const [suggestMode, setSuggestMode] = useState(false);
+  const [suggestMode, setSuggestMode] = useState(initialSuggest);
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
   const [leadEmail, setLeadEmail] = useState("");
-  const [leadNote, setLeadNote] = useState("");
+  const [leadNote, setLeadNote] = useState(
+    initialSuggest && initialQuery ? `Custom automation request: ${initialQuery}` : "",
+  );
   const [leadWebsite, setLeadWebsite] = useState(""); // honeypot
   const [callbackState, setCallbackState] = useState<CallbackState>({ status: "idle" });
 
@@ -109,7 +108,7 @@ export function AutomationsCatalog({
     restDelta: 0.001,
   });
 
-  // Apply slim monochrome scrollbar to the document while on /automations
+  // Apply slim monochrome scrollbar to the viewport while on /automations
   useEffect(() => {
     document.documentElement.classList.add("automations-scroll");
     return () => {
@@ -126,9 +125,7 @@ export function AutomationsCatalog({
   // Close drawer/popup on Escape
   useEffect(() => {
     if (!activeItem && !callbackOpen) return;
-    if (activeItem) {
-      document.body.style.overflow = "hidden";
-    }
+    if (activeItem) document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (callbackOpen) setCallbackOpen(false);
@@ -155,34 +152,51 @@ export function AutomationsCatalog({
     return map;
   }, [items]);
 
-  const filtered = useMemo(() => {
+  // Group filtered items section-wise in clean canonical order
+  const sections = useMemo(() => {
     const q = debouncedQuery.trim().toLowerCase();
-    const matched = items.filter((item) => {
-      if (selectedCategory !== "ALL" && item.category !== selectedCategory) return false;
-      if (selectedTrigger !== "ALL" && !item.triggers.includes(selectedTrigger)) return false;
-      if (!q) return true;
-      return (
-        item.name.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q) ||
-        item.id.toLowerCase().includes(q) ||
-        item.triggers.some((t) => t.toLowerCase().includes(q))
-      );
+    const buckets = new Map<string, AutomationItem[]>();
+
+    for (const item of items) {
+      if (selectedCategory !== "ALL" && item.category !== selectedCategory) continue;
+      if (q) {
+        const hit =
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.id.toLowerCase().includes(q) ||
+          item.triggers.some((t) => t.toLowerCase().includes(q));
+        if (!hit) continue;
+      }
+      const list = buckets.get(item.category);
+      if (list) list.push(item);
+      else buckets.set(item.category, [item]);
+    }
+
+    return orderedCategories
+      .filter((cat) => buckets.has(cat))
+      .map((category, idx) => ({
+        indexLabel: String(idx + 1).padStart(2, "0"),
+        category,
+        slug: slugifyAppCategory(category),
+        meta: getCategoryMeta(category),
+        items: (buckets.get(category) ?? []).sort(
+          (a, b) => b.nodes - a.nodes || a.name.localeCompare(b.name),
+        ),
+      }));
+  }, [items, orderedCategories, debouncedQuery, selectedCategory]);
+
+  const totalMatches = useMemo(
+    () => sections.reduce((sum, s) => sum + s.items.length, 0),
+    [sections],
+  );
+
+  function toggleExpandSection(slug: string) {
+    setExpandedSections((prev) => {
+      const next = new Set(prev);
+      if (next.has(slug)) next.delete(slug);
+      else next.add(slug);
+      return next;
     });
-
-    const sorted = [...matched];
-    sorted.sort((a, b) => {
-      if (sortBy === "nodes-desc") return b.nodes - a.nodes || a.name.localeCompare(b.name);
-      if (sortBy === "name-asc") return a.name.localeCompare(b.name);
-      return a.id.localeCompare(b.id);
-    });
-    return sorted;
-  }, [items, debouncedQuery, selectedCategory, selectedTrigger, sortBy]);
-
-  const displayed = filtered.slice(0, visibleCount);
-  const remaining = Math.max(0, filtered.length - displayed.length);
-
-  function resetPagination() {
-    setVisibleCount(BATCH_SIZE);
   }
 
   function openCallbackForItem(item: AutomationItem) {
@@ -193,10 +207,14 @@ export function AutomationsCatalog({
     setCallbackOpen(true);
   }
 
-  function openSuggestToolPopup() {
+  function openSuggestPopup(prefill?: string) {
     setCallbackWorkflow(null);
     setSuggestMode(true);
-    setLeadNote((prev) => (prev.trim() ? prev : "Tool Suggestion: "));
+    setLeadNote(
+      prefill?.trim()
+        ? `Custom automation request: ${prefill.trim()}`
+        : "Custom automation request: ",
+    );
     setCallbackState({ status: "idle" });
     setCallbackOpen(true);
   }
@@ -211,10 +229,10 @@ export function AutomationsCatalog({
       : suggestMode
         ? trimmedNote.length >= 10
           ? trimmedNote
-          : `Tool Suggestion: ${trimmedNote || "Custom automation requested from /automations."}`
+          : `Custom automation request: ${trimmedNote || "Requested from /automations."}`
         : trimmedNote.length >= 10
-          ? `Callback request from Automations catalog. Note: ${trimmedNote}`
-          : "Callback request from the Automations catalog for custom deployment.";
+          ? `Callback request from Automations index. Note: ${trimmedNote}`
+          : "Callback request from the Automations index for custom deployment.";
 
     try {
       const response = await fetch("/api/inquiries", {
@@ -246,7 +264,7 @@ export function AutomationsCatalog({
 
       setCallbackState({
         status: "success",
-        message: "Callback requested! Umang will reach out shortly.",
+        message: "Request received! Umang will reach out shortly.",
       });
       setLeadName("");
       setLeadPhone("");
@@ -267,7 +285,7 @@ export function AutomationsCatalog({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="automations-scroll relative min-h-screen w-full overflow-x-clip bg-[#030306] text-white">
+      <div className="automations-scroll relative min-h-screen w-full overflow-x-clip bg-[#000000] text-white">
         {/* Top solid white scroll progress bar */}
         <motion.div
           aria-hidden="true"
@@ -275,16 +293,16 @@ export function AutomationsCatalog({
           className="pointer-events-none fixed left-0 right-0 top-0 z-[85] h-[2px] origin-left bg-white will-change-transform"
         />
 
-        {/* Sticky Minimal Header & Category Filter Bar */}
-        <header className="sticky top-0 z-[70] border-b border-white/10 bg-[#030306]/92 px-5 py-3.5 backdrop-blur-md sm:px-6 lg:px-10">
+        {/* Sticky Minimal Header & Category Filter Bar (solid dark — zero heavy blur) */}
+        <header className="sticky top-0 z-[70] border-b border-white/15 bg-[#030306] px-5 py-3.5 sm:px-6 lg:px-10">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              {/* Left: Back + Title + Compact Counter */}
+              {/* Left: Back + Title + Counter */}
               <div className="flex items-center gap-3">
                 <Link
                   href="/"
                   aria-label="Back to home"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/10 bg-[#07090F] text-[#F5F0E6] transition-colors duration-150 hover:border-white/25 hover:text-white"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-[#0A0B0F] text-[#F5F0E6] transition-colors duration-150 hover:border-white hover:text-white"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -292,13 +310,13 @@ export function AutomationsCatalog({
                   <h1 className="font-display text-xl font-bold uppercase tracking-[0.03em] text-white sm:text-2xl">
                     AUTOMATIONS
                   </h1>
-                  <span className="hidden border border-white/10 bg-[#07090F] px-2.5 py-1 font-mono-label text-[9px] uppercase tracking-[0.14em] text-[#F5F0E6]/75 sm:inline-flex">
+                  <span className="hidden border border-white/15 bg-[#0A0B0F] px-2.5 py-1 font-mono-label text-[9px] uppercase tracking-[0.14em] text-[#F5F0E6]/75 sm:inline-flex">
                     {stats.totalWorkflows} Systems · {stats.totalNodes.toLocaleString()} Nodes
                   </span>
                 </div>
               </div>
 
-              {/* Center: Lightweight Instant Search */}
+              {/* Center: Instant Search Input */}
               <div className="relative order-3 w-full md:order-2 md:max-w-md">
                 <Search
                   className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#F5F0E6]/50"
@@ -307,21 +325,15 @@ export function AutomationsCatalog({
                 <input
                   type="search"
                   value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    resetPagination();
-                  }}
-                  placeholder="Search name, tool, trigger, or ID..."
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search an app, tool, trigger, or workflow..."
                   aria-label="Search automations"
-                  className="w-full border border-white/10 bg-[#07090F] py-2 pl-9 pr-9 text-xs text-white placeholder:text-[#F5F0E6]/40 outline-none transition-colors duration-150 focus:border-white sm:text-sm"
+                  className="w-full border border-white/15 bg-[#0A0B0F] py-2 pl-9 pr-9 text-xs text-white placeholder:text-[#F5F0E6]/40 outline-none transition-colors duration-150 focus:border-white sm:text-sm"
                 />
                 {query && (
                   <button
                     type="button"
-                    onClick={() => {
-                      setQuery("");
-                      resetPagination();
-                    }}
+                    onClick={() => setQuery("")}
                     aria-label="Clear search"
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer text-[#F5F0E6]/60 hover:text-white"
                   >
@@ -330,37 +342,18 @@ export function AutomationsCatalog({
                 )}
               </div>
 
-              {/* Right: Trigger + Sort */}
+              {/* Right: Live count + Suggest CTA */}
               <div className="order-2 flex items-center gap-2 md:order-3">
-                <select
-                  value={selectedTrigger}
-                  onChange={(e) => {
-                    setSelectedTrigger(e.target.value);
-                    resetPagination();
-                  }}
-                  aria-label="Filter by trigger"
-                  className="hidden border border-white/10 bg-[#07090F] px-2.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#F5F0E6] outline-none focus:border-white sm:block"
+                <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#F5F0E6]/70">
+                  {totalMatches} shown
+                </span>
+                <button
+                  type="button"
+                  onClick={() => openSuggestPopup(query)}
+                  className="hidden cursor-pointer border border-white/20 bg-white/[0.06] px-3 py-1.5 editorial-index text-[9px] text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-black sm:inline-flex"
                 >
-                  <option value="ALL">All Triggers</option>
-                  {triggers.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  value={sortBy}
-                  onChange={(e) => {
-                    setSortBy(e.target.value as SortOption);
-                    resetPagination();
-                  }}
-                  aria-label="Sort automations"
-                  className="border border-white/10 bg-[#07090F] px-2.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#F5F0E6] outline-none focus:border-white"
-                >
-                  <option value="nodes-desc">Most Complex</option>
-                  <option value="name-asc">A–Z</option>
-                  <option value="id-asc">ID</option>
-                </select>
+                  SUGGEST
+                </button>
               </div>
             </div>
 
@@ -372,19 +365,16 @@ export function AutomationsCatalog({
               <button
                 type="button"
                 aria-pressed={selectedCategory === "ALL"}
-                onClick={() => {
-                  setSelectedCategory("ALL");
-                  resetPagination();
-                }}
+                onClick={() => setSelectedCategory("ALL")}
                 className={`shrink-0 cursor-pointer border px-3 py-1.5 font-mono-label text-[9px] uppercase tracking-[0.14em] transition-colors duration-150 ${
                   selectedCategory === "ALL"
                     ? "border-white bg-white text-black"
-                    : "border-white/10 bg-[#07090F] text-[#F5F0E6]/70 hover:border-white/25 hover:text-white"
+                    : "border-white/15 bg-transparent text-[#F5F0E6]/75 hover:border-white/50 hover:text-white"
                 }`}
               >
                 All ({stats.totalWorkflows})
               </button>
-              {categories.map((cat) => {
+              {orderedCategories.map((cat) => {
                 const active = selectedCategory === cat;
                 const count = categoryCounts.get(cat) ?? 0;
                 return (
@@ -392,14 +382,11 @@ export function AutomationsCatalog({
                     key={cat}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => {
-                      setSelectedCategory(cat);
-                      resetPagination();
-                    }}
+                    onClick={() => setSelectedCategory(cat)}
                     className={`shrink-0 cursor-pointer border px-3 py-1.5 font-mono-label text-[9px] uppercase tracking-[0.14em] transition-colors duration-150 ${
                       active
                         ? "border-white bg-white text-black"
-                        : "border-white/10 bg-[#07090F] text-[#F5F0E6]/70 hover:border-white/25 hover:text-white"
+                        : "border-white/15 bg-transparent text-[#F5F0E6]/75 hover:border-white/50 hover:text-white"
                     }`}
                   >
                     {cat} ({count})
@@ -410,124 +397,188 @@ export function AutomationsCatalog({
           </div>
         </header>
 
-        {/* Main Content */}
-        <main className="mx-auto max-w-[1440px] px-5 pt-10 pb-20 sm:px-6 lg:px-10">
-          {/* Compact Hero Summary Strip */}
-          <div className="mb-8 flex flex-col justify-between gap-6 border border-white/10 bg-[#07090F] p-6 sm:flex-row sm:items-end md:p-8">
-            <div className="space-y-2">
-              <p className="editorial-index text-white">
-                ■ EDITORIAL INDEX · {stats.categoriesCount} CATEGORIES
-              </p>
-              <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-white sm:text-5xl">
-                {stats.totalWorkflows} SYSTEMS · {stats.totalNodes.toLocaleString()} NODES
-              </h2>
-              <p className="text-sm text-[#F5F0E6]/70">
-                Private library —{" "}
-                <Link
-                  href="/contact"
-                  className="text-white underline underline-offset-4 hover:text-white"
-                >
-                  contact
-                </Link>{" "}
-                for custom deployment.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#F5F0E6]/60">
-                {displayed.length} of {filtered.length} shown
-              </span>
-              <button
-                type="button"
-                onClick={openSuggestToolPopup}
-                className="cursor-pointer border border-white/20 bg-white/[0.06] px-4 py-2 editorial-index text-[10px] text-[#F5F0E6] transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
+        {/* Main Section-by-Section Overlapping Sticky Deck */}
+        <main className="mx-auto max-w-[1440px] px-5 pt-8 pb-20 sm:px-6 lg:px-10">
+          {/* Compact Intro Notice */}
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border border-white/15 bg-[#050507] px-6 py-4">
+            <p className="text-sm text-[#F5F0E6]/75">
+              Private library —{" "}
+              <Link
+                href="/contact"
+                className="text-white underline underline-offset-4 hover:text-[#F5F0E6]"
               >
-                SUGGEST A TOOL →
-              </button>
-            </div>
+                contact
+              </Link>{" "}
+              for custom deployment.
+            </p>
+            <button
+              type="button"
+              onClick={() => openSuggestPopup(query)}
+              className="cursor-pointer border border-white bg-white px-4 py-2 editorial-index text-[10px] font-medium text-black transition-colors duration-150 hover:bg-[#F5F0E6]"
+            >
+              SUGGEST CUSTOM AUTOMATION →
+            </button>
           </div>
 
-          {/* Fast 3-Column Editorial Bento Grid (36 cards per batch) */}
-          {displayed.length === 0 ? (
-            <div className="border border-white/10 bg-[#07090F] p-12 text-center">
-              <p className="font-display text-2xl uppercase text-white">
+          {sections.length === 0 ? (
+            <div className="border border-white/15 bg-[#0A0B0F] p-12 text-center">
+              <p className="font-display text-3xl uppercase text-white">
                 NO MATCHING AUTOMATIONS
               </p>
               <p className="mt-2 text-sm text-[#F5F0E6]/70">
-                Try another keyword or clear your category/trigger filter.
+                Nothing matched &ldquo;{debouncedQuery.trim()}&rdquo;. Suggest it and we can build it custom.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery("");
-                  setSelectedCategory("ALL");
-                  setSelectedTrigger("ALL");
-                  resetPagination();
-                }}
-                className="mt-6 cursor-pointer border border-white bg-white px-5 py-2.5 editorial-index text-[10px] font-medium text-black transition-colors duration-150 hover:bg-[#F5F0E6]"
-              >
-                RESET FILTERS
-              </button>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openSuggestPopup(query)}
+                  className="cursor-pointer border border-white bg-white px-6 py-3 editorial-index text-[10px] font-medium text-black transition-colors duration-150 hover:bg-[#F5F0E6]"
+                >
+                  SUGGEST CUSTOM AUTOMATION →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedCategory("ALL");
+                  }}
+                  className="cursor-pointer border border-white/20 bg-transparent px-6 py-3 editorial-index text-[10px] text-[#F5F0E6] transition-colors duration-150 hover:border-white hover:text-white"
+                >
+                  RESET FILTERS
+                </button>
+              </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {displayed.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveItem(item)}
-                  className="auto-card-cv group flex h-full cursor-pointer flex-col justify-between border border-white/10 bg-[#07090F] p-5 text-left transition-colors duration-150 hover:border-white/25 hover:bg-[#0A0B0F] focus-visible:border-white focus-visible:outline-none"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6]/60">
-                        {item.category}
-                      </span>
-                      <span className="font-mono-label text-[10px] tracking-[0.12em] text-white">
-                        {item.id}
-                      </span>
+            <div className="space-y-6">
+              {sections.map((section, sectionIdx) => {
+                const Icon = getCategoryIcon(section.category);
+                const isExpanded =
+                  expandedSections.has(section.slug) ||
+                  Boolean(debouncedQuery.trim()) ||
+                  selectedCategory !== "ALL";
+                const visibleItems = isExpanded
+                  ? section.items
+                  : section.items.slice(0, DEFAULT_VISIBLE_PER_SECTION);
+                const hiddenCount = Math.max(
+                  0,
+                  section.items.length - visibleItems.length,
+                );
+                const bgClass =
+                  sectionIdx % 2 === 0 ? "bg-[#050507]" : "bg-[#0A0B0F]";
+
+                return (
+                  <section
+                    key={section.slug}
+                    id={`app-${section.slug}`}
+                    style={{ zIndex: 10 + sectionIdx }}
+                    className={`relative border border-t border-white/15 ${bgClass} p-6 sm:p-8 lg:p-10`}
+                  >
+                    {/* Pure CSS sticky header bar inside each category block */}
+                    <div className="sticky top-[116px] z-10 -mx-6 -mt-6 mb-6 flex items-start justify-between gap-4 border-b border-white/15 px-6 py-5 sm:-mx-8 sm:-mt-8 sm:px-8 lg:-mx-10 lg:-mt-10 lg:px-10" style={{ backgroundColor: sectionIdx % 2 === 0 ? "#050507" : "#0A0B0F" }}>
+                      <div className="min-w-0 space-y-2">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="font-mono-label text-[10px] tracking-[0.16em] text-white">
+                            {section.indexLabel}
+                          </span>
+                          <span className="text-[#F5F0E6]/35">—</span>
+                          <span className="border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono-label text-[9px] uppercase tracking-[0.14em] text-[#F5F0E6]/75">
+                            {section.items.length} Workflows
+                          </span>
+                        </div>
+                        <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] text-white sm:text-4xl">
+                          {section.category}
+                        </h2>
+                        <p className="max-w-2xl text-sm text-[#F5F0E6]/70">
+                          {section.meta.tagline}
+                        </p>
+                      </div>
+
+                      {/* Right: Crisp Prominent Monochrome App Icon */}
+                      <div
+                        aria-hidden="true"
+                        className="flex h-12 w-12 shrink-0 items-center justify-center border border-white/15 bg-white/5 text-white sm:h-14 sm:w-14"
+                      >
+                        <Icon className="h-6 w-6" />
+                      </div>
                     </div>
 
-                    <h3 className="font-display mt-3 line-clamp-2 text-xl font-bold uppercase leading-[1.15] tracking-[0.02em] text-white">
-                      {item.name}
-                    </h3>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="border border-white/10 bg-[#030306] px-2 py-0.5 font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#F5F0E6]">
-                        {item.nodes}n
-                      </span>
-                      {item.triggers.slice(0, 2).map((trigger) => (
-                        <span
-                          key={trigger}
-                          className="border border-white/10 bg-[#030306] px-2 py-0.5 font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#F5F0E6]/70"
+                    {/* Sharp-Edged Responsive Grid */}
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                      {visibleItems.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setActiveItem(item)}
+                          className="auto-card-cv group flex h-full cursor-pointer flex-col justify-between border border-white/10 bg-[#000000] p-5 text-left transition-colors duration-150 hover:border-white/50 focus-visible:border-white focus-visible:outline-none"
                         >
-                          {trigger}
-                        </span>
+                          <div>
+                            <div className="mb-2 flex items-center justify-between gap-2">
+                              <span className="font-mono-label text-[10px] tracking-[0.12em] text-[#F5F0E6]/60">
+                                {item.id}
+                              </span>
+                              <span className="font-mono-label text-[10px] text-[#F5F0E6]/50">
+                                {item.nodes} nodes
+                              </span>
+                            </div>
+                            <h3 className="font-display line-clamp-2 text-lg font-bold uppercase leading-[1.18] tracking-[0.02em] text-white">
+                              {item.name}
+                            </h3>
+                          </div>
+
+                          <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                            <p className="truncate font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#F5F0E6]/65">
+                              {buildOneLineSummary(item)}
+                            </p>
+                            <ArrowRight
+                              className="h-4 w-4 shrink-0 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                              aria-hidden="true"
+                            />
+                          </div>
+                        </button>
                       ))}
                     </div>
 
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-white opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
+                    {/* Expand / Collapse button when section exceeds default batch */}
+                    {section.items.length > DEFAULT_VISIBLE_PER_SECTION &&
+                      !debouncedQuery.trim() &&
+                      selectedCategory === "ALL" && (
+                        <div className="mt-6 flex justify-center">
+                          <button
+                            type="button"
+                            onClick={() => toggleExpandSection(section.slug)}
+                            className="cursor-pointer border border-white/20 bg-white/[0.04] px-6 py-2.5 editorial-index text-[10px] text-[#F5F0E6] transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
+                          >
+                            {isExpanded
+                              ? `SHOW LESS`
+                              : `SHOW ALL ${section.items.length} (+${hiddenCount} MORE)`}
+                          </button>
+                        </div>
+                      )}
+                  </section>
+                );
+              })}
 
-          {/* Load More Pagination */}
-          {remaining > 0 && (
-            <div className="mt-10 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((prev) => prev + BATCH_SIZE)}
-                className="cursor-pointer border border-white/25 bg-white/10 px-8 py-3.5 editorial-index text-[11px] font-medium text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
-              >
-                LOAD MORE AUTOMATIONS ({remaining} REMAINING)
-              </button>
+              {/* Bottom Suggest Custom Automation CTA */}
+              <div className="flex flex-col items-start justify-between gap-4 border border-white/15 bg-[#050507] p-8 sm:flex-row sm:items-center">
+                <div>
+                  <p className="editorial-index mb-2 text-[#F5F0E6]/65">
+                    ■ CUSTOM BUILD
+                  </p>
+                  <h2 className="font-display text-3xl font-bold uppercase text-white">
+                    DON&apos;T SEE YOUR WORKFLOW?
+                  </h2>
+                  <p className="mt-1 text-sm text-[#F5F0E6]/70">
+                    Describe your stack and we&apos;ll scope a custom automation.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openSuggestPopup(query)}
+                  className="shrink-0 cursor-pointer border border-white bg-white px-6 py-3.5 editorial-index text-[10px] font-medium text-black transition-colors duration-150 hover:bg-[#F5F0E6]"
+                >
+                  SUGGEST CUSTOM AUTOMATION →
+                </button>
+              </div>
             </div>
           )}
         </main>
@@ -547,9 +598,9 @@ export function AutomationsCatalog({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
+                transition={{ duration: 0.16 }}
                 onClick={() => setActiveItem(null)}
-                className="absolute inset-0 cursor-pointer bg-black/75 backdrop-blur-sm"
+                className="absolute inset-0 cursor-pointer bg-black/80"
               />
 
               <motion.aside
@@ -557,7 +608,7 @@ export function AutomationsCatalog({
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
                 transition={{ type: "spring", stiffness: 300, damping: 32 }}
-                className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-white/15 bg-[#07090F] p-6 sm:p-10"
+                className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-white/15 bg-[#050507] p-6 sm:p-10"
               >
                 <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-6">
                   <div>
@@ -565,7 +616,7 @@ export function AutomationsCatalog({
                       <span className="editorial-index text-[10px] text-white">
                         {activeItem.id}
                       </span>
-                      <span className="border border-white/10 bg-[#030306] px-2.5 py-0.5 editorial-index text-[9px] text-[#F5F0E6]">
+                      <span className="border border-white/15 bg-[#0A0B0F] px-2.5 py-0.5 editorial-index text-[9px] text-[#F5F0E6]">
                         {activeItem.category}
                       </span>
                     </div>
@@ -585,25 +636,19 @@ export function AutomationsCatalog({
                 </div>
 
                 <div className="flex-1 space-y-8 py-8">
-                  {/* Nodes count + Complexity bar */}
                   <div>
                     <div className="mb-2 flex items-center justify-between editorial-index text-[10px]">
-                      <span className="text-[#F5F0E6]/65">
-                        ENGINEERED COMPLEXITY
-                      </span>
+                      <span className="text-[#F5F0E6]/65">COMPLEXITY</span>
                       <span className="text-white">{activeItem.nodes} NODES</span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden border border-white/10 bg-[#030306]">
-                      <motion.div
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: drawerComplexityPct / 100 }}
-                        transition={{ duration: 0.45, ease: "easeOut" }}
-                        className="h-full origin-left bg-white"
+                    <div className="h-2 w-full overflow-hidden border border-white/10 bg-[#0A0B0F]">
+                      <div
+                        className="h-full bg-white"
+                        style={{ width: `${drawerComplexityPct}%` }}
                       />
                     </div>
                   </div>
 
-                  {/* Trigger Flow */}
                   <div>
                     <p className="editorial-index mb-3 text-[10px] text-[#F5F0E6]/65">
                       ■ TRIGGER FLOW
@@ -612,7 +657,7 @@ export function AutomationsCatalog({
                       {activeItem.triggers.map((trigger) => (
                         <span
                           key={trigger}
-                          className="border border-white/20 bg-white/10 px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#F5F0E6]"
+                          className="border border-white/20 bg-white/5 px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#F5F0E6]"
                         >
                           {trigger}
                         </span>
@@ -620,7 +665,6 @@ export function AutomationsCatalog({
                     </div>
                   </div>
 
-                  {/* Overview */}
                   <div>
                     <p className="editorial-index mb-3 text-[10px] text-[#F5F0E6]/65">
                       ■ OVERVIEW
@@ -630,7 +674,6 @@ export function AutomationsCatalog({
                     </p>
                   </div>
 
-                  {/* Attribution */}
                   <div className="border-t border-white/10 pt-5">
                     <p className="editorial-index text-[10px] text-[#F5F0E6]/60">
                       ATTRIBUTION
@@ -640,19 +683,14 @@ export function AutomationsCatalog({
                     </p>
                   </div>
 
-                  {/* Private notice */}
-                  <div className="flex items-start gap-3 border border-white/10 bg-[#030306] p-4">
-                    <Lock
-                      className="mt-0.5 h-4 w-4 shrink-0 text-white"
-                      aria-hidden="true"
-                    />
+                  <div className="flex items-start gap-3 border border-white/10 bg-[#0A0B0F] p-4">
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
                     <p className="text-xs leading-[1.65] text-[#F5F0E6]/75">
                       Private library — contact for custom deployment.
                     </p>
                   </div>
                 </div>
 
-                {/* Drawer CTA */}
                 <div className="border-t border-white/10 pt-5">
                   <button
                     type="button"
@@ -676,9 +714,9 @@ export function AutomationsCatalog({
             setCallbackOpen((prev) => !prev);
           }}
           aria-expanded={callbackOpen}
-          className="popup-pill fixed bottom-6 right-5 z-[65] inline-flex cursor-pointer items-center gap-2.5 border border-white/20 bg-[#0A0B0F] px-5 py-3 editorial-index text-[10px] font-medium text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
+          className="popup-pill fixed bottom-6 right-5 z-[65] inline-flex cursor-pointer items-center gap-2.5 border border-white/25 bg-[#0A0B0F] px-5 py-3 editorial-index text-[10px] font-medium text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-black"
         >
-          <PhoneCall className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+          <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{callbackOpen ? "CLOSE" : "DROP YOUR NUMBER"}</span>
         </button>
 
@@ -692,17 +730,17 @@ export function AutomationsCatalog({
               initial={{ opacity: 0, y: 16, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              className="popup-glass-card fixed bottom-20 right-5 z-[90] w-[92vw] max-w-sm border border-white/15 bg-[#07090F]/95 p-5 shadow-2xl backdrop-blur-xl"
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="popup-glass-card fixed bottom-20 right-5 z-[90] w-[92vw] max-w-sm border border-white/20 bg-[#050507] p-5 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
                 <div>
-                  <p className="inline-flex items-center gap-1.5 editorial-index text-[9px] text-white">
-                    <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    QUICK CALLBACK
+                  <p className="inline-flex items-center gap-1.5 editorial-index text-[9px] text-[#F5F0E6]/70">
+                    <Sparkles className="h-3 w-3 text-white" aria-hidden="true" />
+                    {suggestMode ? "CUSTOM REQUEST" : "QUICK CALLBACK"}
                   </p>
                   <h3 className="font-display mt-1 text-2xl font-bold uppercase text-white">
-                    DROP YOUR NUMBER
+                    {suggestMode ? "SUGGEST AUTOMATION" : "DROP YOUR NUMBER"}
                   </h3>
                 </div>
                 <button
@@ -715,24 +753,8 @@ export function AutomationsCatalog({
                 </button>
               </div>
 
-              {suggestMode && !callbackWorkflow && (
-                <div className="mt-3 flex items-start justify-between gap-2 border border-white/20 bg-white/10 px-3 py-2">
-                  <p className="font-mono-label text-[10px] leading-snug text-[#F5F0E6]">
-                    Suggesting a custom tool or platform
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSuggestMode(false)}
-                    aria-label="Clear tool suggestion mode"
-                    className="cursor-pointer text-[#F5F0E6]/70 hover:text-white"
-                  >
-                    <X className="h-3 w-3" aria-hidden="true" />
-                  </button>
-                </div>
-              )}
-
               {callbackWorkflow && (
-                <div className="mt-3 flex items-start justify-between gap-2 border border-white/20 bg-white/10 px-3 py-2">
+                <div className="mt-3 flex items-start justify-between gap-2 border border-white/20 bg-white/5 px-3 py-2">
                   <p className="font-mono-label text-[10px] leading-snug text-[#F5F0E6]">
                     Interested in: {callbackWorkflow.id} — {callbackWorkflow.name}
                   </p>
@@ -749,7 +771,7 @@ export function AutomationsCatalog({
 
               {callbackState.status === "success" ? (
                 <div className="flex flex-col items-center gap-3 py-8 text-center">
-                  <div className="popup-pill flex h-12 w-12 items-center justify-center border border-white bg-white/10 text-white">
+                  <div className="popup-pill flex h-12 w-12 items-center justify-center border border-white bg-white text-black">
                     <Check className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <p className="font-display text-xl uppercase text-white">
@@ -794,7 +816,7 @@ export function AutomationsCatalog({
                       placeholder="Full name"
                       value={leadName}
                       onChange={(e) => setLeadName(e.target.value)}
-                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
+                      className="w-full border border-white/15 bg-[#000000] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
                     />
                   </div>
 
@@ -813,7 +835,7 @@ export function AutomationsCatalog({
                       placeholder="+91 98XXX XXXXX"
                       value={leadPhone}
                       onChange={(e) => setLeadPhone(e.target.value)}
-                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
+                      className="w-full border border-white/15 bg-[#000000] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
                     />
                   </div>
 
@@ -832,7 +854,7 @@ export function AutomationsCatalog({
                       placeholder="you@company.com"
                       value={leadEmail}
                       onChange={(e) => setLeadEmail(e.target.value)}
-                      className="w-full border border-white/15 bg-[#030306] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
+                      className="w-full border border-white/15 bg-[#000000] px-3 py-2.5 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
                     />
                   </div>
 
@@ -847,17 +869,17 @@ export function AutomationsCatalog({
                       id="cb-note"
                       rows={2}
                       maxLength={1000}
-                      placeholder="Tool, timeline, or stack details..."
+                      placeholder="Describe the automation or tool..."
                       value={leadNote}
                       onChange={(e) => setLeadNote(e.target.value)}
-                      className="w-full border border-white/15 bg-[#030306] px-3 py-2 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
+                      className="w-full border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white placeholder:text-[#F5F0E6]/35 outline-none focus:border-white"
                     />
                   </div>
 
                   {callbackState.status === "error" && (
                     <p
                       role="alert"
-                      className="border border-white/25 bg-white/10 px-3 py-2 font-mono-label text-[10px] text-[#F5F0E6]"
+                      className="border border-white/30 bg-white/5 px-3 py-2 font-mono-label text-[10px] text-[#F5F0E6]"
                     >
                       {callbackState.message}
                     </p>
@@ -870,7 +892,7 @@ export function AutomationsCatalog({
                   >
                     {callbackState.status === "submitting"
                       ? "SENDING..."
-                      : "REQUEST CALLBACK"}
+                      : "SEND REQUEST"}
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </form>

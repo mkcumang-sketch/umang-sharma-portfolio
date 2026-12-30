@@ -1,7 +1,11 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { AUTOMATION_STATS } from "@/data/automations";
+import {
+  AUTOMATION_CATEGORIES,
+  AUTOMATION_STATS,
+  AUTOMATIONS,
+} from "@/data/automations";
 import { getPortfolioData } from "@/lib/portfolio-data";
 import { StackDeck, StackLayer } from "@/components/StackDeck";
 import { AboutSection } from "@/components/portfolio/AboutSection";
@@ -9,6 +13,7 @@ import { CapabilitiesSection } from "@/components/portfolio/CapabilitiesSection"
 import { ContactSection } from "@/components/portfolio/ContactSection";
 import { CustomCursor } from "@/components/portfolio/CustomCursor";
 import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
+import { ExploreByAppSection } from "@/components/portfolio/ExploreByAppSection";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/portfolio/HeroSection";
 import { ImpactCounters } from "@/components/portfolio/ImpactCounters";
@@ -69,8 +74,12 @@ export default async function HomePage() {
               />
             </StackLayer>
 
-            {/* Layer 4 (z-40): Capabilities & 736 Automations Preview slides up over Work */}
+            {/* Layer 4 (z-40): Explore by App & Category + Capabilities & 736 Automations Preview */}
             <StackLayer zClass="z-40" bgClass="bg-[#07090F]">
+              <ExploreByAppSection
+                items={AUTOMATIONS}
+                categories={AUTOMATION_CATEGORIES}
+              />
               <CapabilitiesSection capabilities={data.capabilities} />
               <ImpactCounters
                 metrics={[
