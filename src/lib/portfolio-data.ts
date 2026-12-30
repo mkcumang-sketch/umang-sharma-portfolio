@@ -81,21 +81,12 @@ export interface PortfolioExperience {
   verified: boolean;
 }
 
-export interface PortfolioEducation {
-  id: string;
-  label: string;
-  institution: string;
-  period: string;
-  details: string;
-}
-
 export interface PortfolioData {
   source: "database" | "fallback";
   settings: PortfolioSettings;
   projects: PortfolioProject[];
   capabilities: PortfolioCapability[];
   experiences: PortfolioExperience[];
-  education: PortfolioEducation[];
 }
 
 /**
@@ -734,23 +725,6 @@ const FALLBACK_EXPERIENCES: PortfolioExperience[] = [
   },
 ];
 
-const FALLBACK_EDUCATION: PortfolioEducation[] = [
-  {
-    id: "edu-10",
-    label: "CLASS 10",
-    institution: "Tagore Academy, Kanpur",
-    period: "2023",
-    details: "77%",
-  },
-  {
-    id: "edu-12",
-    label: "CLASS 12",
-    institution: "NIOS Stream 1",
-    period: "SENIOR SECONDARY",
-    details: "Hindi · English · Mathematics · Introduction to Law · Computer Science",
-  },
-];
-
 /**
  * Typed server-side data loader.
  * Queries Prisma ONLY when DATABASE_URL is configured; gracefully falls back
@@ -772,7 +746,6 @@ export async function getPortfolioData(): Promise<PortfolioData> {
       projects: FALLBACK_PROJECTS,
       capabilities: FALLBACK_CAPABILITIES,
       experiences: FALLBACK_EXPERIENCES,
-      education: FALLBACK_EDUCATION,
     };
   }
 
@@ -1012,7 +985,6 @@ export async function getPortfolioData(): Promise<PortfolioData> {
       projects,
       capabilities,
       experiences,
-      education: FALLBACK_EDUCATION,
     };
   } catch {
     return {
@@ -1021,7 +993,6 @@ export async function getPortfolioData(): Promise<PortfolioData> {
       projects: FALLBACK_PROJECTS,
       capabilities: FALLBACK_CAPABILITIES,
       experiences: FALLBACK_EXPERIENCES,
-      education: FALLBACK_EDUCATION,
     };
   }
 }

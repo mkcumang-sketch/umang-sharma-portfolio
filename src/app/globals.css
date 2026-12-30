@@ -363,56 +363,13 @@ body::after {
   border-radius: 1rem;
 }
 
-/* Distinct GPU-only multi-mode floating animations for /automations orbs */
-@keyframes orb-orbital {
-  0%,
-  100% {
-    transform: translate3d(0px, -4px, 0);
-  }
-  25% {
-    transform: translate3d(4px, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0px, 4px, 0);
-  }
-  75% {
-    transform: translate3d(-4px, 0px, 0);
-  }
-}
-
-@keyframes orb-wave {
-  0%,
-  100% {
-    transform: translate3d(-3px, -5px, 0);
-  }
-  50% {
-    transform: translate3d(3px, 5px, 0);
-  }
-}
-
-@keyframes orb-breathe {
-  0%,
-  100% {
-    transform: translateZ(0) scale3d(0.96, 0.96, 1);
-  }
-  50% {
-    transform: translateZ(0) scale3d(1.04, 1.04, 1);
-  }
-}
-
-/* Pause off-screen category layout/paint and yield idle orb motion while scrolling */
-.cat-content-cv {
+/* Off-screen paint skipping for fast 60fps /automations cards */
+.auto-card-cv {
   content-visibility: auto;
-  contain-intrinsic-size: 0 700px;
+  contain-intrinsic-size: 160px;
 }
 
-[data-scrolling="true"] .orb-motion-orbital,
-[data-scrolling="true"] .orb-motion-wave,
-[data-scrolling="true"] .orb-motion-breathe {
-  animation-play-state: paused;
-}
-
-/* Slim dark-minimal PS5 scrollbar for /automations */
+/* Slim dark-minimal Cherry Red scrollbar for /automations */
 .automations-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.18) rgba(255, 255, 255, 0.03);
@@ -436,37 +393,7 @@ body::after {
   background: rgba(225, 29, 72, 0.7);
 }
 
-@keyframes orb-ring-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.orb-motion-orbital {
-  animation: orb-orbital var(--orb-dur, 7.5s) ease-in-out var(--orb-delay, 0s) infinite;
-  will-change: transform;
-}
-
-.orb-motion-wave {
-  animation: orb-wave var(--orb-dur, 4.8s) ease-in-out var(--orb-delay, 0s) infinite;
-  will-change: transform;
-}
-
-.orb-motion-breathe {
-  animation: orb-breathe var(--orb-dur, 5.4s) ease-in-out var(--orb-delay, 0s) infinite;
-  will-change: transform;
-}
-
-.orb-halo-spin {
-  animation: orb-ring-spin 3.2s linear infinite;
-}
-
-.orb-circle {
-  border-radius: 9999px;
-}
+/* Reusable card surface */
 
 /* Sticky-curtain overlapping sheet top corners on the Home page stack */
 .curtain-sheet {
@@ -510,11 +437,7 @@ body::after {
 
   .availability-dot,
   .scroll-indicator-bar,
-  .hero-marquee-track,
-  .orb-motion-orbital,
-  .orb-motion-wave,
-  .orb-motion-breathe,
-  .orb-halo-spin {
+  .hero-marquee-track {
     animation: none;
   }
 

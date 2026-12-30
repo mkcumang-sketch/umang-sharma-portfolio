@@ -10,7 +10,7 @@ import { getPortfolioData } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
   title: "Experience — Umang Sharma",
-  description: "Roles, organisations, collaborations, and education timeline.",
+  description: "Roles, organisations, and technical collaborations timeline.",
 };
 
 export const instant = false;
@@ -55,10 +55,7 @@ export default async function ExperiencePage() {
           </div>
         </div>
 
-        <ExperienceTimeline
-          experiences={data.experiences}
-          education={data.education}
-        />
+        <ExperienceTimeline experiences={data.experiences} />
       </StackLayer>
       </StackDeck>
     </PageShell>

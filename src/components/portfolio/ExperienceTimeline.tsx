@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type {
-  PortfolioEducation,
-  PortfolioExperience,
-} from "@/lib/portfolio-data";
+import type { PortfolioExperience } from "@/lib/portfolio-data";
 import { TiltSlab3D } from "./TiltSlab3D";
 
 /**
@@ -13,10 +10,8 @@ import { TiltSlab3D } from "./TiltSlab3D";
  */
 export function ExperienceTimeline({
   experiences,
-  education,
 }: {
   experiences: PortfolioExperience[];
-  education: PortfolioEducation[];
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const spineRef = useRef<HTMLDivElement>(null);
@@ -57,7 +52,7 @@ export function ExperienceTimeline({
   }, []);
 
   return (
-    <section className="border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+    <section className="border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
       <div className="mx-auto max-w-[1160px]">
         <div ref={wrapRef} className="relative pl-8 sm:pl-14">
           {/* Background track */}
@@ -107,31 +102,6 @@ export function ExperienceTimeline({
                     {exp.description}
                   </p>
                 </TiltSlab3D>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Education Strip */}
-        <div className="mt-16 border border-[rgba(255,255,255,0.14)] bg-[#080B14]/80 backdrop-blur-sm">
-          <div className="border-b border-[rgba(255,255,255,0.12)] px-6 py-4">
-            <span className="editorial-index text-[10px] text-[#E11D48]">
-              ■ EDUCATION
-            </span>
-          </div>
-          <div className="grid grid-cols-1 divide-y divide-[rgba(255,255,255,0.12)] md:grid-cols-2 md:divide-x md:divide-y-0">
-            {education.map((edu) => (
-              <div key={edu.id} className="space-y-2 p-6 sm:p-8">
-                <div className="flex items-center justify-between editorial-index text-[10px] text-[#8A8A8A]">
-                  <span>{edu.label}</span>
-                  <span>{edu.period}</span>
-                </div>
-                <p className="font-display text-2xl font-bold uppercase text-[#F5F5F5]">
-                  {edu.institution}
-                </p>
-                <p className="editorial-index text-[10px] text-[#A1A1AA]">
-                  {edu.details}
-                </p>
               </div>
             ))}
           </div>

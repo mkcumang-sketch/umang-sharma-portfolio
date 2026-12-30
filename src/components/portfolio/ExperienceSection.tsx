@@ -2,10 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import type {
-  PortfolioEducation,
-  PortfolioExperience,
-} from "@/lib/portfolio-data";
+import type { PortfolioExperience } from "@/lib/portfolio-data";
 
 /**
  * Experience timeline with scroll-drawn glowing `#E11D48` vertical spine (`scaleY: 0 → 1`)
@@ -14,10 +11,8 @@ import type {
  */
 export function ExperienceSection({
   experiences,
-  education,
 }: {
   experiences: PortfolioExperience[];
-  education: PortfolioEducation[];
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
@@ -31,7 +26,7 @@ export function ExperienceSection({
   return (
     <section
       id="experience"
-      className="border-b border-white/10 bg-[#030306] px-5 py-20 sm:px-6 lg:px-12 lg:py-28"
+      className="border-b border-white/10 bg-[#030306] px-5 py-16 sm:px-6 lg:px-12 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-14 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
@@ -120,34 +115,6 @@ export function ExperienceSection({
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        {/* Compact Education Strip */}
-        <div className="mt-14 border border-white/10 bg-[#07090F]">
-          <div className="border-b border-white/10 px-6 py-4">
-            <span className="editorial-index text-[10px] text-[#E11D48]">
-              ■ EDUCATION
-            </span>
-          </div>
-          <div className="grid grid-cols-1 divide-y divide-white/10 md:grid-cols-2 md:divide-x md:divide-y-0">
-            {education.map((edu) => (
-              <div
-                key={edu.id}
-                className="flex flex-col justify-between gap-2 p-6"
-              >
-                <div className="flex items-center justify-between font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#F5F0E6]/65">
-                  <span>{edu.label}</span>
-                  <span>{edu.period}</span>
-                </div>
-                <p className="font-display text-2xl font-bold uppercase text-white">
-                  {edu.institution}
-                </p>
-                <p className="font-mono-label text-[11px] uppercase tracking-[0.12em] text-[#F5F0E6]/75">
-                  {edu.details}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </div>

@@ -120,10 +120,7 @@ export default async function HomePage() {
             {/* Layer 5 (z-50): Experience Highlight + Statement Flip + Contact */}
             <StackLayer zClass="z-50" bgClass="bg-[#030306]">
               <StatementFlip />
-              <ExperienceSection
-                experiences={data.experiences}
-                education={data.education}
-              />
+              <ExperienceSection experiences={data.experiences} />
               <ContactSection
                 location={data.settings.location}
                 contactMedia={data.settings.contactMedia}
