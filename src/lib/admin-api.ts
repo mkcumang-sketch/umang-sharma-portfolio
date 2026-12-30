@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 import { AuthGuardError } from "@/lib/auth-guards";
 import { hashIp } from "@/lib/security/crypto";
@@ -82,6 +83,9 @@ export function maskSessionId(id: string): string {
 }
 
 export function handleAdminApiError(error: unknown): NextResponse {
+  // Never swallow Next.js internal dynamic/prerender bailout errors under cacheComponents.
+  unstable_rethrow(error);
+
   if (error instanceof AuthGuardError) {
     return NextResponse.json(
       { error: error.code, message: error.message },
@@ -112,9 +116,6 @@ export function handleAdminApiError(error: unknown): NextResponse {
     );
 
   if (isConfigUnavailable) {
-    // TEMPORARY DEBUG — remove after fixing the 503
-    console.error("[admin-api] DEBUG 503:", errorName, errorMessage);
-
     return NextResponse.json(
       {
         error: "SERVICE_UNAVAILABLE",

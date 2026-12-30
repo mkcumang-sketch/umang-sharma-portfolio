@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -208,6 +209,8 @@ export function verifyCsrfOrigin(
  * Converts an `AuthGuardError` into a minimal JSON NextResponse without leaking internals.
  */
 export function authErrorToResponse(error: unknown): NextResponse {
+  unstable_rethrow(error);
+
   if (error instanceof AuthGuardError) {
     return NextResponse.json(
       { error: error.code, message: error.message },
