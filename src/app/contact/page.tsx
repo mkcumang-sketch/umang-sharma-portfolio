@@ -32,8 +32,8 @@ export default async function ContactPage({
 
   return (
     <PageShell settings={data.settings}>
-      <section className="border-b border-white/[0.12] bg-[#050505] px-4 pt-14 pb-12 sm:px-6 lg:px-10 lg:pt-20">
-        <div className="mx-auto max-w-[1440px]">
+      <section className="border-b border-white/12 bg-[#050505] px-4 pt-14 pb-12 sm:px-6 lg:px-10 lg:pt-20">
+        <div className="mx-auto max-w-360">
           <p className="editorial-index mb-3 text-[#F5F0E6]/65">
             ■ DIRECT INQUIRY
           </p>

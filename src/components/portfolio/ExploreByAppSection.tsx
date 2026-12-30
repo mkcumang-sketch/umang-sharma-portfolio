@@ -88,9 +88,9 @@ export function ExploreByAppSection({
   return (
     <section
       id="explore-apps"
-      className="scroll-mt-16 border-b border-white/[0.12] bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
+      className="scroll-mt-16 border-b border-white/12 bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
             <div className="space-y-5">
@@ -105,7 +105,7 @@ export function ExploreByAppSection({
               </p>
             </div>
 
-            <div className="space-y-5 border-t border-white/[0.12] pt-6">
+            <div className="space-y-5 border-t border-white/12 pt-6">
               <form onSubmit={handleSearchSubmit} className="space-y-3">
                 <div className="relative">
                   <Search
@@ -118,14 +118,14 @@ export function ExploreByAppSection({
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search integration, trigger, or workflow..."
                     aria-label="Search an app or automation"
-                    className="w-full rounded-[2px] border border-white/[0.12] bg-white/[0.04] py-3 pl-10 pr-4 font-sans text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/45 outline-none transition-colors duration-150 focus:border-[#FFFFFF]"
+                    className="w-full rounded-xs border border-white/12 bg-white/4 py-3 pl-10 pr-4 font-sans text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/45 outline-none transition-colors duration-150 focus:border-[#FFFFFF]"
                   />
                 </div>
 
                 {query.trim() && liveQueryMatchCount === 0 ? (
                   <Link
                     href={`/automations?q=${encodeURIComponent(query.trim())}&suggest=1`}
-                    className="inline-flex w-full items-center justify-between rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
+                    className="inline-flex w-full items-center justify-between rounded-xs border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
                   >
                     <span>Suggest This Automation</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -133,7 +133,7 @@ export function ExploreByAppSection({
                 ) : (
                   <button
                     type="submit"
-                    className="inline-flex w-full cursor-pointer items-center justify-between rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
+                    className="inline-flex w-full cursor-pointer items-center justify-between rounded-xs border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
                   >
                     <span>
                       {query.trim()
@@ -159,10 +159,10 @@ export function ExploreByAppSection({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveGroup(group)}
-                      className={`cursor-pointer rounded-[2px] border px-3 py-1.5 font-mono-label text-[11px] uppercase tracking-[0.06em] transition-colors duration-150 ${
+                      className={`cursor-pointer rounded-xs border px-3 py-1.5 font-mono-label text-[11px] uppercase tracking-[0.06em] transition-colors duration-150 ${
                         active
                           ? "border-[#FFFFFF] bg-[#FFFFFF] text-[#050505]"
-                          : "border-white/[0.12] bg-transparent text-[#F5F0E6]/65 hover:border-white/[0.24] hover:text-[#FFFFFF]"
+                          : "border-white/12 bg-transparent text-[#F5F0E6]/65 hover:border-white/24 hover:text-[#FFFFFF]"
                       }`}
                     >
                       {group}
@@ -171,7 +171,7 @@ export function ExploreByAppSection({
                 })}
               </div>
 
-              <div className="flex items-center justify-between border-t border-white/[0.12] pt-4 font-mono-label text-[11px] text-[#F5F0E6]/65">
+              <div className="flex items-center justify-between border-t border-white/12 pt-4 font-mono-label text-[11px] text-[#F5F0E6]/65">
                 <span>{visibleApps.length} / {appEntries.length} Surfaces</span>
                 <a
                   href="#capabilities"
@@ -190,15 +190,15 @@ export function ExploreByAppSection({
 
           {/* Right 7 columns: hairline-divided 2-col integration ledger */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 gap-px border border-white/[0.12] bg-white/[0.12] sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-px border border-white/12 bg-white/12 sm:grid-cols-2">
               {visibleApps.map((app) => (
                 <Link
                   key={app.slug}
                   href={`/automations?app=${encodeURIComponent(app.slug)}`}
-                  className="group flex items-center justify-between gap-4 bg-[#050505] px-4 py-3.5 transition-colors duration-150 hover:bg-white/[0.06]"
+                  className="group flex items-center justify-between gap-4 bg-[#050505] px-4 py-3.5 transition-colors duration-150 hover:bg-white/6"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-white/[0.12] bg-white/[0.04] text-[#FFFFFF]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xs border border-white/12 bg-white/4 text-[#FFFFFF]">
                       <BrandIcon
                         slug={getCategoryBrandSlug(app.category)}
                         className="h-4 w-4"

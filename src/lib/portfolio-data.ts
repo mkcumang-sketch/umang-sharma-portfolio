@@ -205,7 +205,7 @@ const FALLBACK_SETTINGS: PortfolioSettings = {
       label: "LINKEDIN",
       href: "https://www.linkedin.com/in/umang-sharma-4a21a5350/",
     },
-    { label: "INSTAGRAM", href: "https://www.instagram.com/truvofficial_/" },
+    { label: "INSTAGRAM", href: "https://www.instagram.com/_imumang25_/" },
   ],
 };
 
@@ -725,10 +725,26 @@ const FALLBACK_EXPERIENCES: PortfolioExperience[] = [
   },
 ];
 
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function getMediaApiUrl(storageKey: string): string {
+  return `/api/media/${encodeURIComponent(storageKey)}`;
+}
+
+function getOptionalString(
+  record: Record<string, unknown>,
+  key: string,
+): string | null {
+  const val: unknown = Object.getOwnPropertyDescriptor(record, key)?.value;
+  return typeof val === "string" && val.trim() ? val.trim() : null;
+}
+
 /**
  * Typed server-side data loader.
  * Queries Prisma ONLY when DATABASE_URL is configured; gracefully falls back
- * to verified static seed data so Phase 3 renders cleanly without a live DB.
+ * to verified static seed data so pages render cleanly without a live DB.
  */
 export async function getPortfolioData(): Promise<PortfolioData> {
   const defaultLocalContactVideo = existsSync("public/videos/coding-bg.mp4")
@@ -774,46 +790,29 @@ export async function getPortfolioData(): Promise<PortfolioData> {
         }),
       ]);
 
-    // Resolve backward-compatible optional media slot IDs from SiteSettings.aboutJson
-    // and ordered galleryMediaIds across projects in a single batched query.
-    const aboutObj =
-      dbSettings?.aboutJson &&
-      typeof dbSettings.aboutJson === "object" &&
-      !Array.isArray(dbSettings.aboutJson)
-        ? (dbSettings.aboutJson as Record<string, unknown>)
-        : {};
+    // Resolve optional media slot IDs from SiteSettings.aboutJson and ordered
+    // galleryMediaIds across projects in a single batched MediaAsset query.
+    const aboutObj: Record<string, unknown> = isPlainRecord(dbSettings?.aboutJson)
+      ? dbSettings.aboutJson
+      : {};
 
-    const heroPortraitId =
-      typeof aboutObj.heroPortraitMediaId === "string"
-        ? aboutObj.heroPortraitMediaId
-        : null;
-    const aboutFrame1Id =
-      typeof aboutObj.aboutFrame1MediaId === "string"
-        ? aboutObj.aboutFrame1MediaId
-        : null;
-    const aboutFrame2Id =
-      typeof aboutObj.aboutFrame2MediaId === "string"
-        ? aboutObj.aboutFrame2MediaId
-        : null;
-    const contactMediaId =
-      typeof aboutObj.contactMediaId === "string"
-        ? aboutObj.contactMediaId
-        : null;
+    const heroPortraitId = getOptionalString(aboutObj, "heroPortraitMediaId");
+    const aboutFrame1Id = getOptionalString(aboutObj, "aboutFrame1MediaId");
+    const aboutFrame2Id = getOptionalString(aboutObj, "aboutFrame2MediaId");
+    const contactMediaId = getOptionalString(aboutObj, "contactMediaId");
     const dbContactVideoUrl = getSafeVideoUrl(
-      typeof aboutObj.contactVideoUrl === "string"
-        ? aboutObj.contactVideoUrl
-        : null,
+      getOptionalString(aboutObj, "contactVideoUrl"),
     );
 
-    const lookupIds = Array.from(
+    const lookupIds: string[] = Array.from(
       new Set(
         [
           heroPortraitId,
           aboutFrame1Id,
           aboutFrame2Id,
           contactMediaId,
-          ...dbProjects.flatMap((p) => p.galleryMediaIds ?? []),
-        ].filter((id): id is string => Boolean(id)),
+          ...dbProjects.flatMap((p) => p.galleryMediaIds),
+        ].filter((id: string | null): id is string => typeof id === "string" && id.length > 0),
       ),
     );
 
@@ -825,21 +824,22 @@ export async function getPortfolioData(): Promise<PortfolioData> {
       });
       for (const asset of assets) {
         mediaMap.set(asset.id, {
-          url: `/api/media/${encodeURIComponent(asset.storageKey)}`,
+          url: getMediaApiUrl(asset.storageKey),
           alt: asset.altText || "Monochrome editorial photograph",
         });
       }
     }
 
-    const socialLinks = Array.isArray(dbSettings?.socialLinksJson)
-      ? (dbSettings.socialLinksJson as Array<{ label?: unknown; href?: unknown }>)
-          .map((item) => {
-            const label = typeof item?.label === "string" ? item.label : "";
+    const socialLinks: SocialLink[] = Array.isArray(dbSettings?.socialLinksJson)
+      ? dbSettings.socialLinksJson
+          .map((item: unknown): SocialLink | null => {
+            if (!isPlainRecord(item)) return null;
+            const label = typeof item.label === "string" ? item.label : "";
             const href =
-              typeof item?.href === "string" ? getSafeExternalUrl(item.href) : null;
+              typeof item.href === "string" ? getSafeExternalUrl(item.href) : null;
             return label && href ? { label, href } : null;
           })
-          .filter((item): item is SocialLink => item !== null)
+          .filter((item: SocialLink | null): item is SocialLink => item !== null)
       : FALLBACK_SETTINGS.socialLinks;
 
     const resolveSlot = (
@@ -890,29 +890,30 @@ export async function getPortfolioData(): Promise<PortfolioData> {
           socialLinks:
             socialLinks.length > 0 ? socialLinks : FALLBACK_SETTINGS.socialLinks,
         }
-      : FALLBACK_SETTINGS;
+      : fallbackSettingsWithVideo;
 
     const projects: PortfolioProject[] =
       dbProjects.length > 0
-        ? dbProjects.map((p, idx) => {
+        ? dbProjects.map((p, idx: number): PortfolioProject => {
             const directCover = getSafeImageUrl(p.coverImageUrl);
             const resolvedCoverUrl =
               directCover ??
-              (p.coverMedia
-                ? `/api/media/${encodeURIComponent(p.coverMedia.storageKey)}`
-                : null);
+              (p.coverMedia ? getMediaApiUrl(p.coverMedia.storageKey) : null);
 
-            const directGallery = (p.galleryUrls ?? [])
-              .map((u) => getSafeImageUrl(u))
-              .filter((u): u is string => u !== null)
-              .map((url, gi) => ({
+            const directGallery: PortfolioMediaRef[] = p.galleryUrls
+              .map((u: string): string | null => getSafeImageUrl(u))
+              .filter((u: string | null): u is string => u !== null)
+              .map((url: string, gi: number): PortfolioMediaRef => ({
                 url,
                 alt: `${p.title} gallery image ${gi + 1}`,
               }));
 
-            const relationGallery = (p.galleryMediaIds ?? [])
-              .map((gid) => mediaMap.get(gid))
-              .filter((item): item is PortfolioMediaRef => item !== undefined);
+            const relationGallery: PortfolioMediaRef[] = p.galleryMediaIds
+              .map((gid: string): PortfolioMediaRef | undefined => mediaMap.get(gid))
+              .filter(
+                (item: PortfolioMediaRef | undefined): item is PortfolioMediaRef =>
+                  item !== undefined,
+              );
 
             return {
               id: p.id,
@@ -945,13 +946,11 @@ export async function getPortfolioData(): Promise<PortfolioData> {
 
     const capabilities: PortfolioCapability[] =
       dbCapabilities.length > 0
-        ? dbCapabilities.map((c, idx) => {
+        ? dbCapabilities.map((c, idx: number): PortfolioCapability => {
             const directVisual = getSafeImageUrl(c.visualUrl);
             const resolvedUrl =
               directVisual ??
-              (c.previewMedia
-                ? `/api/media/${encodeURIComponent(c.previewMedia.storageKey)}`
-                : null);
+              (c.previewMedia ? getMediaApiUrl(c.previewMedia.storageKey) : null);
             return {
               id: c.id,
               indexLabel: String(idx + 1).padStart(2, "0"),
@@ -968,7 +967,7 @@ export async function getPortfolioData(): Promise<PortfolioData> {
 
     const experiences: PortfolioExperience[] =
       dbExperiences.length > 0
-        ? dbExperiences.map((e, idx) => ({
+        ? dbExperiences.map((e, idx: number): PortfolioExperience => ({
             id: e.id,
             indexLabel: String(idx + 1).padStart(2, "0"),
             organisation: e.organisation,

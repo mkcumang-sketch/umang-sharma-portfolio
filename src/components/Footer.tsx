@@ -32,7 +32,7 @@ const DEFAULT_SOCIALS = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/umang-sharma-4a21a5350/",
   },
-  { label: "Instagram", href: "https://www.instagram.com/truvofficial_/" },
+  { label: "Instagram", href: "https://www.instagram.com/_imumang25_/" },
 ] as const;
 
 export function Footer({ settings }: { settings?: PortfolioSettings }) {
@@ -61,13 +61,13 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
       };
 
   return (
-    <footer className="curtain-sheet relative z-[60] w-full overflow-x-clip border-t border-white/[0.12] bg-[#050505] text-[#FFFFFF]">
-      <div className="mx-auto max-w-[1440px] px-4 pt-16 pb-10 sm:px-6 lg:px-10 lg:pt-20">
+    <footer className="curtain-sheet relative z-60 w-full overflow-x-clip border-t border-white/12 bg-[#050505] text-[#FFFFFF]">
+      <div className="mx-auto max-w-360 px-4 pt-16 pb-10 sm:px-6 lg:px-10 lg:pt-20">
         {/* Sharp Monochrome Command CTA Block */}
         <motion.div
           {...fadeAnim}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-[4px] border border-white/[0.12] bg-white/[0.03] p-7 md:p-10"
+          className="rounded-sm border border-white/12 bg-white/3 p-7 md:p-10"
         >
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-2.5">
@@ -86,7 +86,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
               <Link
                 href="/contact"
                 data-cursor="link"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
+                className="inline-flex items-center gap-2 rounded-xs border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
               >
                 Start a Project
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
               <Link
                 href="/contact"
                 data-cursor="link"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-white/[0.24] bg-white/[0.04] px-5 py-3 font-display text-xs font-medium uppercase tracking-[0.03em] text-[#F5F0E6] transition-colors duration-150 hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
+                className="inline-flex items-center gap-2 rounded-xs border border-white/24 bg-white/4 px-5 py-3 font-display text-xs font-medium uppercase tracking-[0.03em] text-[#F5F0E6] transition-colors duration-150 hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
               >
                 <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
                 Drop Your Number
@@ -104,7 +104,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
         </motion.div>
 
         {/* Asymmetric 12-col Swiss Footer Grid */}
-        <div className="grid grid-cols-1 gap-10 border-b border-white/[0.12] py-14 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/12 py-14 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column (5 cols) */}
           <motion.div
             {...fadeAnim}
@@ -209,13 +209,13 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
 
         {/* Restrained Architectural Wordmark */}
         <div aria-hidden="true" className="select-none overflow-hidden py-8">
-          <p className="font-display whitespace-nowrap text-center text-[clamp(2.4rem,11.2vw,11rem)] font-bold leading-[0.9] tracking-[-0.045em] text-[#F5F0E6]/[0.06]">
+          <p className="font-display whitespace-nowrap text-center text-[clamp(2.4rem,11.2vw,11rem)] font-bold leading-[0.9] tracking-[-0.045em] text-[#F5F0E6]/6">
             UMANG SHARMA
           </p>
         </div>
 
         {/* Bottom Legal & Return Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/[0.12] pt-6 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/12 pt-6 sm:flex-row">
           <p className="font-mono-label text-[11px] text-[#A39F96]">
             © {COPYRIGHT_YEAR} UMANG SHARMA · TRUV TECH &amp; CONSULTANCY
           </p>
@@ -223,7 +223,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
             type="button"
             onClick={scrollToTop}
             data-cursor="link"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-white/[0.12] bg-white/[0.04] px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xs border border-white/12 bg-white/4 px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505]"
           >
             Back to Top
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

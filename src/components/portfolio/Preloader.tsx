@@ -121,7 +121,7 @@ export function Preloader() {
       role="status"
       aria-label="Loading Umang Sharma portfolio"
       onClick={handleSkip}
-      className="fixed inset-0 z-[90] flex cursor-pointer items-center justify-center overflow-hidden"
+      className="fixed inset-0 z-90 flex cursor-pointer items-center justify-center overflow-hidden"
     >
       {/* Top & bottom graphite curtains */}
       <div

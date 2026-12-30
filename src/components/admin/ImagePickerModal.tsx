@@ -128,7 +128,7 @@ export function ImagePickerModal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-[95] flex items-center justify-center bg-black/85 p-4 sm:p-6"
+      className="fixed inset-0 z-95 flex items-center justify-center bg-black/85 p-4 sm:p-6"
       onClick={onClose}
     >
       <div

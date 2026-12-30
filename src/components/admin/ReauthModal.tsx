@@ -53,7 +53,7 @@ export function ReauthModal({ open, onClose, onVerified }: ReauthModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="reauth-modal-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-5"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-black/85 p-5"
     >
       <div className="w-full max-w-md border border-[#FFFFFF] bg-[#0E0E0E] p-6 sm:p-8">
         <div className="mb-6 flex items-start justify-between border-b border-[rgba(255,255,255,0.14)] pb-4">

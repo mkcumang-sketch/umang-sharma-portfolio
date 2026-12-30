@@ -17,7 +17,7 @@ export function ScrollProgressRail() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 right-0 top-0 z-[80] h-[2px] bg-transparent"
+      className="pointer-events-none fixed left-0 right-0 top-0 z-80 h-0.5 bg-transparent"
     >
       <motion.div
         style={{ scaleX }}

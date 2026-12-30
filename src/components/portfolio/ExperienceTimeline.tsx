@@ -11,12 +11,12 @@ export function ExperienceTimeline({
   return (
     <div className="bg-[#050505]">
       {/* Highlighted Primary Roles (TRUV Tech & Arabian Aroma) */}
-      <section className="border-b border-white/[0.12] px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
-        <div className="mx-auto max-w-[1440px]">
+      <section className="border-b border-white/12 px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+        <div className="mx-auto max-w-360">
           <p className="editorial-index mb-6 text-[#F5F0E6]/65">
             ■ PRIMARY ROLES
           </p>
-          <div className="grid grid-cols-1 gap-px border border-white/[0.12] bg-white/[0.12] lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-px border border-white/12 bg-white/12 lg:grid-cols-2">
             {primaryRoles.map((exp) => (
               <article
                 key={exp.id}
@@ -27,7 +27,7 @@ export function ExperienceTimeline({
                     <span className="text-[#FFFFFF]">
                       {exp.indexLabel} / {exp.periodLabel}
                     </span>
-                    <span className="rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-2.5 py-0.5 font-medium text-[#050505]">
+                    <span className="rounded-xs border border-[#FFFFFF] bg-[#FFFFFF] px-2.5 py-0.5 font-medium text-[#050505]">
                       PRIMARY
                     </span>
                   </div>
@@ -49,12 +49,12 @@ export function ExperienceTimeline({
 
       {/* Compact Historical Collaborations Timeline */}
       {collaborations.length > 0 && (
-        <section className="border-b border-white/[0.12] px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
-          <div className="mx-auto max-w-[1440px]">
+        <section className="border-b border-white/12 px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+          <div className="mx-auto max-w-360">
             <p className="editorial-index mb-6 text-[#F5F0E6]/65">
               ■ HISTORICAL COLLABORATIONS
             </p>
-            <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
+            <div className="divide-y divide-white/12 border-y border-white/12">
               {collaborations.map((exp) => (
                 <article
                   key={exp.id}

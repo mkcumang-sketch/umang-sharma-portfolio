@@ -40,13 +40,13 @@ export function Navbar() {
       initial={prefersReduced ? false : { opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className={`sticky top-0 z-[70] border-b transition-colors duration-200 ${
+      className={`sticky top-0 z-70 border-b transition-colors duration-200 ${
         scrolled || open
-          ? "border-white/[0.12] bg-[#050505]"
-          : "border-white/[0.08] bg-[#050505]"
+          ? "border-white/12 bg-[#050505]"
+          : "border-white/8 bg-[#050505]"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-360 items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link
           href="/"
           data-cursor="link"
@@ -59,7 +59,7 @@ export function Navbar() {
           <span className="font-display text-base font-semibold uppercase tracking-[-0.03em] sm:text-lg">
             UMANG SHARMA
           </span>
-          <span className="hidden border-l border-white/[0.12] pl-3 font-mono-label text-[11px] text-[#F5F0E6]/60 xl:inline">
+          <span className="hidden border-l border-white/12 pl-3 font-mono-label text-[11px] text-[#F5F0E6]/60 xl:inline">
             SYS.CMD
           </span>
         </Link>
@@ -84,7 +84,7 @@ export function Navbar() {
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[2px] h-px bg-[#FFFFFF]"
+                    className="absolute inset-x-0 -bottom-0.5 h-px bg-[#FFFFFF]"
                   />
                 )}
               </Link>
@@ -94,7 +94,7 @@ export function Navbar() {
             href="/contact"
             data-cursor="link"
             aria-current={pathname === "/contact" ? "page" : undefined}
-            className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
+            className="inline-flex items-center gap-1.5 rounded-xs border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
           >
             START PROJECT
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -106,7 +106,7 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] border border-white/[0.12] bg-white/[0.04] text-[#FFFFFF] transition-colors duration-150 hover:border-white/[0.24] lg:hidden"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xs border border-white/12 bg-white/4 text-[#FFFFFF] transition-colors duration-150 hover:border-white/24 lg:hidden"
         >
           {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
@@ -122,9 +122,9 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="border-t border-white/[0.12] bg-[#050505] px-4 py-5 sm:px-6 lg:hidden"
+            className="border-t border-white/12 bg-[#050505] px-4 py-5 sm:px-6 lg:hidden"
           >
-            <div className="divide-y divide-white/[0.08]">
+            <div className="divide-y divide-white/8">
               {NAV_LINKS.map((link, idx) => {
                 const active = isRouteActive(pathname, link.href);
                 return (
@@ -148,7 +148,7 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505]"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xs border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505]"
             >
               START PROJECT
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

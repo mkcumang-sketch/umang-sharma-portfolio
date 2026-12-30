@@ -21,8 +21,8 @@ export default async function ExperiencePage() {
 
   return (
     <PageShell settings={data.settings}>
-      <section className="border-b border-white/[0.12] bg-[#050505] px-4 pt-14 pb-16 sm:px-6 lg:px-10 lg:pt-24">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+      <section className="border-b border-white/12 bg-[#050505] px-4 pt-14 pb-16 sm:px-6 lg:px-10 lg:pt-24">
+        <div className="mx-auto grid max-w-360 grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-7">
             <p className="editorial-index text-[#F5F0E6]/65">
               ■ TRACK RECORD
@@ -31,7 +31,7 @@ export default async function ExperiencePage() {
               Experience
             </h1>
           </div>
-          <div className="space-y-3 border-t border-white/[0.12] pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div className="space-y-3 border-t border-white/12 pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
             <p className="text-[15px] leading-[1.6] text-[#F5F0E6]/75">
               Founder roles, DevOps execution, and technical collaborations.
             </p>

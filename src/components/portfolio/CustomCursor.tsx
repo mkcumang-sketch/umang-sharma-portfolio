@@ -85,7 +85,7 @@ export function CustomCursor() {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[100] hidden h-[12px] w-[12px] -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-[#FFFFFF] opacity-0 mix-blend-difference will-change-transform md:flex"
+      className="pointer-events-none fixed left-0 top-0 z-100 hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-[#FFFFFF] opacity-0 mix-blend-difference will-change-transform md:flex"
     >
       <span
         ref={labelRef}

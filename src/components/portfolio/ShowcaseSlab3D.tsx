@@ -68,7 +68,7 @@ export function ShowcaseSlab3D({
       ref={outerRef}
       className="border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <div ref={innerRef} className="will-change-transform">
           <TiltSlab3D
             maxTilt={4}

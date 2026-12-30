@@ -113,7 +113,7 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
       ref={sectionRef}
       className="min-h-screen w-full bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         {/* Top manifesto split with progressive word opacity scrub */}
         <div
           ref={curtainHeaderRef}
@@ -229,7 +229,7 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
           </p>
             <ol
             ref={workflowRef}
-            className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[3px] border border-white/[0.12] bg-[#050505] p-6"
+            className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[3px] border border-white/12 bg-[#050505] p-6"
           >
             {settings.workflowSteps.map((step, index) => (
               <li

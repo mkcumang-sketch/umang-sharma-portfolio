@@ -72,13 +72,13 @@ export function CapabilitiesChapters({
 
   return (
     <div className="bg-[#050505]">
-      <section className="border-b border-white/[0.12] px-4 py-12 sm:px-6 lg:px-10 lg:py-20">
-        <div className="mx-auto max-w-[1440px]">
+      <section className="border-b border-white/12 px-4 py-12 sm:px-6 lg:px-10 lg:py-20">
+        <div className="mx-auto max-w-360">
           <p className="editorial-index mb-6 text-[#F5F0E6]/65">
             {String(capabilities.length).padStart(2, "0")} Numbered Disciplines
           </p>
 
-          <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
+          <div className="divide-y divide-white/12 border-y border-white/12">
             {capabilities.map((cap, idx) => {
               const isOpen = idx === openIndex;
               const evidence = findRelatedProject(cap, projects);
@@ -88,7 +88,7 @@ export function CapabilitiesChapters({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                    className="group flex w-full cursor-pointer items-center justify-between gap-6 py-7 text-left transition-colors duration-150 hover:bg-white/[0.03] focus-visible:bg-white/[0.04] focus-visible:outline-none sm:px-3"
+                    className="group flex w-full cursor-pointer items-center justify-between gap-6 py-7 text-left transition-colors duration-150 hover:bg-white/3 focus-visible:bg-white/4 focus-visible:outline-none sm:px-3"
                   >
                     <div className="flex min-w-0 items-baseline gap-5 sm:gap-8">
                       <span className="font-mono-label text-[12px] text-[#F5F0E6]/65">
@@ -107,7 +107,7 @@ export function CapabilitiesChapters({
                   </button>
 
                   {isOpen && (
-                    <div className="grid grid-cols-1 gap-8 border-t border-white/[0.08] pb-8 pt-6 sm:px-3 lg:grid-cols-12">
+                    <div className="grid grid-cols-1 gap-8 border-t border-white/8 pb-8 pt-6 sm:px-3 lg:grid-cols-12">
                       <div className="space-y-4 lg:col-span-7">
                         <p className="editorial-index text-[#F5F0E6]/55">
                           Description
@@ -117,7 +117,7 @@ export function CapabilitiesChapters({
                         </p>
                       </div>
 
-                      <div className="space-y-4 border-t border-white/[0.12] pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                      <div className="space-y-4 border-t border-white/12 pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                         <p className="editorial-index text-[#F5F0E6]/55">
                           Project Evidence &amp; Stack
                         </p>
@@ -131,7 +131,7 @@ export function CapabilitiesChapters({
                             </p>
                             <Link
                               href={`/work/${encodeURIComponent(evidence.slug)}`}
-                              className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/[0.24] px-3.5 py-2 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505]"
+                              className="inline-flex items-center gap-1.5 rounded-xs border border-white/24 px-3.5 py-2 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505]"
                             >
                               View Relevant Build
                               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -152,15 +152,15 @@ export function CapabilitiesChapters({
         </div>
       </section>
 
-      <section className="border-b border-white/[0.12] px-4 py-20 sm:px-6 lg:px-10">
-        <div className="mx-auto max-w-[1440px]">
+      <section className="border-b border-white/12 px-4 py-20 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-360">
           <p className="editorial-index mb-3 text-[#F5F0E6]/65">
             ■ DELIVERY CADENCE
           </p>
           <h2 className="font-display mb-10 text-3xl font-bold tracking-[-0.04em] text-[#FFFFFF] sm:text-5xl">
             Discovery → Scale
           </h2>
-          <div className="grid grid-cols-1 gap-px border border-white/[0.12] bg-white/[0.12] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-px border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((p) => (
               <div key={p.step} className="bg-[#050505] p-6">
                 <p className="editorial-index text-[#F5F0E6]/65">{p.step}</p>

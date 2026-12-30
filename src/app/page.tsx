@@ -107,8 +107,8 @@ export default async function HomePage() {
                   },
                 ]}
               />
-              <div className="border-b border-white/[0.12] bg-[#050505] px-4 py-6 sm:px-6 lg:px-10">
-                <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4">
+              <div className="border-b border-white/12 bg-[#050505] px-4 py-6 sm:px-6 lg:px-10">
+                <div className="mx-auto flex max-w-360 flex-wrap items-center justify-between gap-4">
                   <p className="editorial-index text-[11px] text-[#F5F0E6]/65">
                     ■ {AUTOMATION_STATS.totalWorkflows.toLocaleString()} AUTOMATION
                     SYSTEMS · {AUTOMATION_STATS.totalNodes.toLocaleString()} NODES
@@ -117,7 +117,7 @@ export default async function HomePage() {
                   <Link
                     href="/automations"
                     data-cursor="link"
-                    className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
+                    className="inline-flex items-center gap-2 rounded-xs border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
                   >
                     Explore Automations Index
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -139,7 +139,7 @@ export default async function HomePage() {
               />
             </StackLayer>
 
-            {/* Layer 6 (z-[60]): Cinematic Footer final overlapping sheet */}
+            {/* Layer 6 (z-60): Cinematic Footer final overlapping sheet */}
             <Footer settings={data.settings} />
           </StackDeck>
         </main>

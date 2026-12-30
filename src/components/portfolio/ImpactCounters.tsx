@@ -58,13 +58,13 @@ export function ImpactCounters({ metrics }: { metrics: FactualMetric[] }) {
   return (
     <section
       ref={sectionRef}
-      className="border-b border-white/[0.12] bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-24"
+      className="border-b border-white/12 bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <p className="editorial-index mb-8 text-[#A39F96]">
           ■ SYSTEMS TELEMETRY
         </p>
-        <div className="grid grid-cols-1 gap-px border border-white/[0.12] bg-white/[0.12] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-4">
           {metrics.map((metric, idx) => (
             <motion.div
               key={metric.label}

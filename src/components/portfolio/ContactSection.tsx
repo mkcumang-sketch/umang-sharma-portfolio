@@ -214,7 +214,7 @@ export function ContactSection({
         </>
       )}
 
-      <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 rounded-[4px] border border-white/[0.12] bg-[#0C0C0C] lg:grid-cols-12">
+      <div className="relative z-10 mx-auto grid max-w-360 grid-cols-1 rounded-sm border border-white/12 bg-[#0C0C0C] lg:grid-cols-12">
         {/* Left dark macro frame + headline */}
         <div className="editorial-frame flex flex-col justify-between border-b border-[rgba(255,255,255,0.14)] bg-[#05070E]/55 p-8 sm:p-12 lg:col-span-5 lg:border-b-0 lg:border-r">
           <div>
@@ -265,7 +265,7 @@ export function ContactSection({
         {/* Right frosted glass inquiry form card (blur ONLY over video background) */}
         <div className="flex items-center p-5 sm:p-8 lg:col-span-7 lg:p-12">
           <div
-            className={`contact-glass-card relative z-10 w-full rounded-[4px] border border-white/[0.12] p-6 md:p-8 ${
+            className={`contact-glass-card relative z-10 w-full rounded-sm border border-white/12 p-6 md:p-8 ${
               showBackgroundVideo
                 ? "bg-[#050505]/85"
                 : "bg-[#050505]"
@@ -304,7 +304,7 @@ export function ContactSection({
                     placeholder="Your full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
+                    className="w-full border border-white/10 bg-white/4 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
                   />
                 </div>
 
@@ -324,7 +324,7 @@ export function ContactSection({
                     placeholder="you@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
+                    className="w-full border border-white/10 bg-white/4 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
                   />
                 </div>
               </div>
@@ -344,7 +344,7 @@ export function ContactSection({
                   placeholder="Optional phone number"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
+                  className="w-full border border-white/10 bg-white/4 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
                 />
               </div>
 
@@ -364,7 +364,7 @@ export function ContactSection({
                         className={`cursor-pointer border px-3.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.14em] transition-colors ${
                           selected
                             ? "border-white bg-white text-[#050505]"
-                            : "border-white/15 bg-white/[0.04] text-white hover:border-white"
+                            : "border-white/15 bg-white/4 text-white hover:border-white"
                         }`}
                       >
                         {scope}
@@ -390,7 +390,7 @@ export function ContactSection({
                     placeholder="e.g. 2–4 weeks"
                     value={timeline}
                     onChange={(e) => setTimeline(e.target.value)}
-                    className="w-full rounded-[2px] border border-white/[0.12] bg-white/[0.04] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/40 outline-none transition-colors focus:border-[#FFFFFF]"
+                    className="w-full rounded-xs border border-white/12 bg-white/4 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/40 outline-none transition-colors focus:border-[#FFFFFF]"
                   />
                 </div>
                 <div>
@@ -408,7 +408,7 @@ export function ContactSection({
                     placeholder="e.g. n8n, Shopify, Next.js"
                     value={stack}
                     onChange={(e) => setStack(e.target.value)}
-                    className="w-full rounded-[2px] border border-white/[0.12] bg-white/[0.04] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/40 outline-none transition-colors focus:border-[#FFFFFF]"
+                    className="w-full rounded-xs border border-white/12 bg-white/4 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/40 outline-none transition-colors focus:border-[#FFFFFF]"
                   />
                 </div>
               </div>
@@ -430,7 +430,7 @@ export function ContactSection({
                   placeholder="Outline your workflow, timeline, or system requirements..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
+                  className="w-full border border-white/10 bg-white/4 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
                 />
               </div>
 

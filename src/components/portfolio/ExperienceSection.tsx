@@ -26,10 +26,10 @@ export function ExperienceSection({
   return (
     <section
       id="experience"
-      className="border-b border-white/[0.12] bg-[#050505] px-4 py-16 sm:px-6 lg:px-10 lg:py-24"
+      className="border-b border-white/12 bg-[#050505] px-4 py-16 sm:px-6 lg:px-10 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px]">
-        <div className="mb-14 flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-6 sm:flex-row sm:items-end">
+      <div className="mx-auto max-w-360">
+        <div className="mb-14 flex flex-col justify-between gap-4 border-b border-white/12 pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="editorial-index mb-3 text-[#A39F96]">
               ■ 05 / EXPERIENCE
@@ -47,12 +47,12 @@ export function ExperienceSection({
         <div ref={wrapRef} className="relative pl-8 lg:pl-0">
           <div
             aria-hidden="true"
-            className="absolute bottom-0 left-[7px] top-0 w-px bg-white/[0.12] lg:left-1/2 lg:-translate-x-1/2"
+            className="absolute bottom-0 left-[7px] top-0 w-px bg-white/12 lg:left-1/2 lg:-translate-x-1/2"
           />
           <motion.div
             aria-hidden="true"
             style={prefersReduced ? { scaleY: 1 } : { scaleY: spineScaleY }}
-            className="absolute bottom-0 left-[6px] top-0 w-[2px] origin-top bg-[#F5F0E6] will-change-transform lg:left-1/2 lg:-translate-x-1/2"
+            className="absolute bottom-0 left-[6px] top-0 w-0.5 origin-top bg-[#F5F0E6] will-change-transform lg:left-1/2 lg:-translate-x-1/2"
           />
 
           <div className="space-y-6">
@@ -68,7 +68,7 @@ export function ExperienceSection({
                     className={`absolute -left-8 top-8 block h-3 w-3 rounded-[1px] border lg:left-1/2 lg:-translate-x-1/2 ${
                       item.verified
                         ? "border-[#F5F0E6] bg-[#F5F0E6]"
-                        : "border-white/[0.22] bg-[#0C0C0C]"
+                        : "border-white/22 bg-[#0C0C0C]"
                     }`}
                   />
 
@@ -88,7 +88,7 @@ export function ExperienceSection({
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
                       transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="rounded-[3px] border border-white/[0.12] bg-[#0C0C0C] p-6 transition-colors duration-150 hover:border-white/[0.22] hover:bg-[#121212] sm:p-7"
+                      className="rounded-[3px] border border-white/12 bg-[#0C0C0C] p-6 transition-colors duration-150 hover:border-white/22 hover:bg-[#121212] sm:p-7"
                     >
                       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono-label text-[11px] text-[#A39F96]">
                         <span className="text-[#F5F0E6]">{item.indexLabel}</span>

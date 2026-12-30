@@ -21,10 +21,10 @@ export function CapabilitiesSection({
     <MotionConfig reducedMotion="user">
       <section
         id="capabilities"
-        className="border-b border-white/[0.12] bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
+        className="border-b border-white/12 bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
       >
-        <div className="mx-auto max-w-[1440px]">
-          <div className="mb-12 border-b border-white/[0.12] pb-6">
+        <div className="mx-auto max-w-360">
+          <div className="mb-12 border-b border-white/12 pb-6">
             <p className="editorial-index mb-3 text-[#A39F96]">
               ■ 03 / CAPABILITIES
             </p>
@@ -34,7 +34,7 @@ export function CapabilitiesSection({
           </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="divide-y divide-white/[0.12] border-y border-white/[0.12] lg:col-span-7">
+            <div className="divide-y divide-white/12 border-y border-white/12 lg:col-span-7">
               {capabilities.map((cap, index) => {
                 const isActive = index === activeIndex;
                 return (
@@ -55,7 +55,7 @@ export function CapabilitiesSection({
                         layoutId="home-cap-indicator"
                         transition={{ type: "spring", stiffness: 360, damping: 32 }}
                         aria-hidden="true"
-                        className="absolute bottom-0 left-0 top-0 w-[2px] bg-[#F5F0E6]"
+                        className="absolute bottom-0 left-0 top-0 w-0.5 bg-[#F5F0E6]"
                       />
                     )}
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
@@ -81,7 +81,7 @@ export function CapabilitiesSection({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[4px] border border-white/[0.12] bg-[#0C0C0C]">
+              <div className="overflow-hidden rounded-sm border border-white/12 bg-[#0C0C0C]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <AnimatePresence mode="wait">
                     {activeCapability && (
@@ -106,7 +106,7 @@ export function CapabilitiesSection({
                 </div>
 
                 {activeCapability && (
-                  <div className="border-t border-white/[0.12] p-6">
+                  <div className="border-t border-white/12 p-6">
                     <p className="editorial-index text-[11px] text-[#A39F96]">
                       {activeCapability.indexLabel} / ACTIVE
                     </p>

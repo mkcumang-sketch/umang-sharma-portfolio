@@ -154,7 +154,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
       id="work"
       className="w-full border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <div
           data-reveal
           className="mb-12 flex flex-col justify-between gap-4 border-b border-[rgba(255,255,255,0.12)] pb-6 sm:flex-row sm:items-end"
@@ -355,7 +355,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-title"
-          className="fixed inset-0 z-[80] flex justify-end bg-black/80"
+          className="fixed inset-0 z-80 flex justify-end bg-black/80"
           onClick={() => setSelected(null)}
         >
           <div
