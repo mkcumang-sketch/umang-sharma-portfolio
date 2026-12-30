@@ -379,10 +379,15 @@ body::after {
   will-change: transform;
 }
 
-/* Off-screen paint skipping for fast 60fps /automations cards */
+/* Off-screen paint skipping for fast 60fps /automations cards & sections */
 .auto-card-cv {
   content-visibility: auto;
   contain-intrinsic-size: 160px;
+}
+
+.auto-section-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }
 
 /* Slim dark-minimal monochrome scrollbar for /automations */

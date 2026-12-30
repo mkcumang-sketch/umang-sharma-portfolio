@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ChevronDown } from "lucide-react";
 import type { PortfolioSettings } from "@/lib/portfolio-data";
-
-gsap.registerPlugin(ScrollTrigger);
 
 function isValidHeroPortraitUrl(raw: string): boolean {
   if (!raw || raw.includes("..") || raw.includes("\\") || raw.includes("\0")) {
@@ -249,7 +247,7 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
         </div>
       )}
 
-      {/* Bottom metadata bar + minimal scroll indicator */}
+      {/* Bottom metadata bar + minimal scroll down trigger */}
       <div
         ref={(el) => {
           metaRefs.current[1] = el;
@@ -261,14 +259,23 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
         </p>
 
         <a
-          href="#about"
+          href="#explore-apps"
+          onClick={(e) => {
+            const target = document.getElementById("explore-apps");
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
           data-cursor="link"
-          aria-label="Scroll to About section"
-          className="inline-flex items-center gap-2.5 editorial-index text-[10px] tracking-[0.16em] text-[#F5F0E6]/75 transition-colors hover:text-white"
+          aria-label="Scroll to App Automations section"
+          className="group inline-flex flex-col items-center gap-1.5 self-start editorial-index text-[10px] tracking-[0.16em] text-white/80 transition-colors duration-150 hover:text-white md:self-auto"
         >
-          <span>SCROLL ↓</span>
-          <span className="relative block h-6 w-px overflow-hidden bg-white/15 sm:h-8">
-            <span className="scroll-indicator-bar absolute inset-0 block bg-white" />
+          <span>SCROLL</span>
+          <span className="flex h-8 w-8 items-center justify-center border border-white/20 bg-white/[0.04] transition-colors duration-150 group-hover:border-white group-hover:bg-white group-hover:text-black">
+            <ChevronDown
+              className="scroll-bounce-cue h-4 w-4"
+              aria-hidden="true"
+            />
           </span>
         </a>
 

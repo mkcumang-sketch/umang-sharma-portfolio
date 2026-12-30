@@ -86,7 +86,7 @@ export function ExploreByAppSection({
   return (
     <section
       id="explore-apps"
-      className="border-b border-white/10 bg-[#050507] px-5 py-20 sm:px-6 lg:px-12 lg:py-24"
+      className="scroll-mt-16 border-b border-white/10 bg-[#050507] px-5 py-20 sm:px-6 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-10 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
