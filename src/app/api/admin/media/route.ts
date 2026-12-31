@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { handleAdminApiError, safeRequestMeta } from "@/lib/admin-api";
 import { requireAdminSession, verifyCsrfOrigin } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
+import { revalidatePortfolio } from "@/lib/revalidate-portfolio";
 import { logAuditEvent } from "@/lib/security/audit";
 import {
   getStorageAdapter,
@@ -179,6 +180,7 @@ export async function POST(request: Request) {
       throw dbError;
     }
 
+    revalidatePortfolio();
     return NextResponse.json(
       { asset: { ...asset, url: saved.url } },
       { status: 201 },

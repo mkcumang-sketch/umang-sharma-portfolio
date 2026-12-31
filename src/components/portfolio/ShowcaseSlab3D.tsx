@@ -66,23 +66,23 @@ export function ShowcaseSlab3D({
   return (
     <section
       ref={outerRef}
-      className="border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="border-b border-[var(--border)] bg-transparent px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-12 lg:py-28"
     >
       <div className="mx-auto max-w-360">
         <div ref={innerRef} className="will-change-transform">
           <TiltSlab3D
             maxTilt={4}
-            className="grid grid-cols-1 overflow-hidden border border-[rgba(255,255,255,0.16)] bg-[#080B14]/75 backdrop-blur-md lg:grid-cols-12"
+            className="grid grid-cols-1 overflow-hidden border border-[var(--border-medium)] bg-[var(--surface)]/95 lg:grid-cols-12"
           >
-            <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-7">
+            <div className="flex min-w-0 flex-col justify-between p-5 sm:p-8 md:p-12 lg:col-span-7">
               <div>
-                <p className="editorial-index mb-4 text-white">
+                <p className="editorial-index mb-4 text-[var(--fg)]">
                   ■ {eyebrow}
                 </p>
-                <h2 className="font-display mb-5 text-4xl font-bold uppercase text-[#F5F5F5] sm:text-6xl">
+                <h2 className="font-display mb-5 text-[clamp(1.9rem,6vw,3.75rem)] font-bold uppercase text-[var(--fg)]">
                   {title}
                 </h2>
-                <p className="max-w-xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+                <p className="max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
                   {description}
                 </p>
               </div>
@@ -97,7 +97,7 @@ export function ShowcaseSlab3D({
                 </Link>
               </div>
             </div>
-            <div className="relative aspect-[16/10] w-full overflow-hidden border-t border-[rgba(255,255,255,0.12)] bg-[#030306] lg:col-span-5 lg:aspect-auto lg:border-l lg:border-t-0">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] lg:col-span-5 lg:aspect-auto lg:border-l lg:border-t-0">
               {imageUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

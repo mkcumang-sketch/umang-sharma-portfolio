@@ -21,7 +21,7 @@ export function ScrollProgressRail() {
     >
       <motion.div
         style={{ scaleX }}
-        className="h-full w-full origin-left bg-white will-change-transform"
+        className="h-full w-full origin-left bg-[var(--fg)] will-change-transform"
       />
     </div>
   );

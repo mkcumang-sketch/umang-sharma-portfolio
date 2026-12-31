@@ -35,39 +35,39 @@ export default async function ProjectDetailPage({
 
   return (
     <PageShell settings={data.settings}>
-      <article className="border-b border-[rgba(255,255,255,0.12)] bg-[#050505] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+      <article className="border-b border-[var(--border)] bg-[var(--bg)] px-4 py-14 sm:px-6 sm:py-16 md:px-10 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-[1200px]">
           <Link
             href="/work"
             data-cursor="link"
-            className="mb-10 inline-flex items-center gap-2 editorial-index text-[10px] text-[#8A8A8A] transition-colors hover:text-[#F5F5F5]"
+            className="mb-10 inline-flex items-center gap-2 editorial-index text-[10px] text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             BACK TO ALL WORK
           </Link>
 
-          <div className="mb-10 border-b border-[rgba(255,255,255,0.12)] pb-8">
-            <p className="editorial-index mb-3 text-[10px] text-[#8A8A8A]">
+          <div className="mb-10 border-b border-[var(--border)] pb-8">
+            <p className="editorial-index mb-3 text-[10px] text-[var(--muted)]">
               {project.indexLabel} / {String(data.projects.length).padStart(2, "0")} ·{" "}
               {project.category} · {project.status.replace("_", " ")}
             </p>
-            <h1 className="font-display text-4xl font-bold uppercase text-[#F5F5F5] sm:text-6xl lg:text-7xl">
+            <h1 className="font-display text-[clamp(2rem,8vw,4.5rem)] font-bold uppercase text-[var(--fg)]">
               {project.title}
             </h1>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#8A8A8A] sm:text-lg">
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
               {project.summary}
             </p>
           </div>
 
           {project.note && (
-            <div className="mb-8 border border-[rgba(255,255,255,0.2)] bg-[#0E0E0E] p-4 editorial-index text-[10px] text-[#F5F5F5]">
+            <div className="mb-8 border border-[var(--border-medium)] bg-[var(--surface)] p-4 editorial-index text-[10px] text-[var(--fg-cream)]">
               NOTE: {project.note}
             </div>
           )}
 
           {/* Cover Media */}
           {project.coverMediaUrl && (
-            <div className="relative mb-12 aspect-[16/10] w-full overflow-hidden border border-[rgba(255,255,255,0.14)] bg-[#0A0A0A]">
+            <div className="relative mb-12 aspect-[16/10] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={project.coverMediaUrl}
@@ -78,7 +78,7 @@ export default async function ProjectDetailPage({
           )}
 
           {/* Case Study Sections */}
-          <div className="divide-y divide-[rgba(255,255,255,0.12)] border-y border-[rgba(255,255,255,0.12)]">
+          <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {[
               { label: "PROBLEM", body: project.problem },
               { label: "SOLUTION", body: project.solution },
@@ -90,13 +90,13 @@ export default async function ProjectDetailPage({
                 className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12"
               >
                 <div className="lg:col-span-3">
-                  <h2 className="editorial-index text-[10px] text-[#8A8A8A]">
+                  <h2 className="editorial-index text-[10px] text-[var(--muted)]">
                     ■ {String(idx + 1).padStart(2, "0")} / {block.label}
                   </h2>
                 </div>
                 <div className="lg:col-span-9">
                   <p
-                    className={`whitespace-pre-line leading-relaxed text-[#F5F5F5] ${
+                    className={`whitespace-pre-line leading-relaxed text-[var(--fg-soft)] ${
                       block.label === "SOLUTION" && block.body.includes("\n")
                         ? "font-mono-label text-xs sm:text-sm"
                         : "text-sm sm:text-base"
@@ -110,7 +110,7 @@ export default async function ProjectDetailPage({
 
             <div className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12">
               <div className="lg:col-span-3">
-                <h2 className="editorial-index text-[10px] text-[#8A8A8A]">
+                <h2 className="editorial-index text-[10px] text-[var(--muted)]">
                   ■ 05 / STACK
                 </h2>
               </div>
@@ -118,7 +118,7 @@ export default async function ProjectDetailPage({
                 {project.stackTags.map((tag) => (
                   <span
                     key={tag}
-                    className="border border-[rgba(255,255,255,0.2)] bg-[#0E0E0E] px-3 py-1.5 editorial-index text-[10px] text-[#F5F5F5]"
+                    className="border border-[var(--border-medium)] bg-[var(--surface)] px-3 py-1.5 editorial-index text-[10px] text-[var(--fg-cream)]"
                   >
                     {tag}
                   </span>
@@ -133,7 +133,7 @@ export default async function ProjectDetailPage({
               {project.galleryMedia.map((img, i) => (
                 <div
                   key={`${img.url}-${i}`}
-                  className="aspect-[16/10] w-full overflow-hidden border border-[rgba(255,255,255,0.12)] bg-[#0A0A0A]"
+                  className="aspect-[16/10] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface)]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -192,14 +192,14 @@ export default async function ProjectDetailPage({
           </div>
 
           {nextProject && nextProject.slug !== project.slug && (
-            <div className="mt-16 border-t border-[rgba(255,255,255,0.12)] pt-10">
-              <p className="editorial-index mb-3 text-[10px] text-[#8A8A8A]">
+            <div className="mt-16 border-t border-[var(--border)] pt-10">
+              <p className="editorial-index mb-3 text-[10px] text-[var(--muted)]">
                 NEXT CASE STUDY
               </p>
               <Link
                 href={`/work/${encodeURIComponent(nextProject.slug)}`}
                 data-cursor="link"
-                className="group inline-flex items-center gap-3 font-display text-3xl font-bold uppercase text-[#F5F5F5] hover:text-white sm:text-5xl"
+                className="group inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.75rem,7vw,3rem)] font-bold uppercase text-[var(--fg-cream)] hover:text-[var(--fg)]"
               >
                 {nextProject.title}
                 <ArrowUpRight className="h-7 w-7 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />

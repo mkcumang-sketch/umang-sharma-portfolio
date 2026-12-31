@@ -26,7 +26,7 @@ function isAllowedClientImageUrl(raw: string): boolean {
   if (!trimmed || trimmed.includes("..") || trimmed.includes("\\")) {
     return false;
   }
-  if (/^\/api\/media\/[a-zA-Z0-9][a-zA-Z0-9._%-]{0,160}$/.test(trimmed)) {
+  if (/^\/(?:api\/media|images\/defaults)\/[a-zA-Z0-9][a-zA-Z0-9._%-]{0,160}$/.test(trimmed)) {
     return true;
   }
   try {
@@ -72,9 +72,9 @@ export function ImageSlotPicker({
   }
 
   return (
-    <div className="flex flex-col border border-[rgba(255,255,255,0.14)] bg-[#050505]">
+    <div className="flex flex-col border border-[var(--border)] bg-[var(--bg)]">
       <div
-        className={`${aspectClass} relative w-full overflow-hidden border-b border-[rgba(255,255,255,0.14)] bg-[#0E0E0E]`}
+        className={`${aspectClass} relative w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]`}
       >
         {previewUrl && !brokenPreview ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -86,14 +86,14 @@ export function ImageSlotPicker({
           />
         ) : (
           <div className="editorial-frame flex h-full w-full flex-col items-center justify-center gap-1 p-3 text-center">
-            <span className="editorial-index text-[9px] text-[#F5F5F5]">
+            <span className="editorial-index text-[9px] text-[var(--fg)]">
               {label}
             </span>
-            <span className="editorial-index text-[8px] text-[#8A8A8A]">
+            <span className="editorial-index text-[8px] text-[var(--muted)]">
               {aspectRatio.replace("/", ":")} ({recommendedSize})
             </span>
             {brokenPreview && (
-              <span className="editorial-index text-[8px] text-[#F5F5F5]">
+              <span className="editorial-index text-[8px] text-[var(--fg)]">
                 PREVIEW UNAVAILABLE
               </span>
             )}
@@ -103,8 +103,8 @@ export function ImageSlotPicker({
 
       <div className="space-y-2 p-3">
         <div>
-          <p className="editorial-index text-[10px] text-[#F5F5F5]">{label}</p>
-          <p className="editorial-index text-[8px] text-[#8A8A8A]">
+          <p className="editorial-index text-[10px] text-[var(--fg)]">{label}</p>
+          <p className="editorial-index text-[8px] text-[var(--muted)]">
             {aspectRatio.replace("/", ":")} · {recommendedSize}
           </p>
         </div>
@@ -113,7 +113,7 @@ export function ImageSlotPicker({
           <button
             type="button"
             onClick={onChooseLibrary}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 bg-[#FFFFFF] px-2.5 py-1.5 editorial-index text-[9px] font-medium text-[#050505] hover:bg-[#E5E5E5]"
+            className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-1.5 bg-[var(--cta-bg)] px-2.5 py-1.5 editorial-index text-[9px] font-medium text-[var(--cta-fg)] hover:opacity-85"
           >
             <ImagePlus className="h-3 w-3" />
             CHOOSE FROM MEDIA LIBRARY
@@ -127,7 +127,7 @@ export function ImageSlotPicker({
                 setUrlError(null);
                 setPasteOpen((v) => !v);
               }}
-              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 border border-[rgba(255,255,255,0.2)] px-2 py-1.5 editorial-index text-[9px] text-[#F5F5F5] hover:bg-[#FFFFFF] hover:text-[#050505]"
+              className="inline-flex min-h-[36px] flex-1 cursor-pointer items-center justify-center gap-1 border border-[var(--border-strong)] px-2 py-1.5 editorial-index text-[9px] text-[var(--fg)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)]"
             >
               <Link2 className="h-3 w-3" />
               PASTE URL
@@ -141,7 +141,7 @@ export function ImageSlotPicker({
                 onClear();
               }}
               title="Reset to placeholder"
-              className="inline-flex cursor-pointer items-center justify-center gap-1 border border-[rgba(255,255,255,0.2)] px-2 py-1.5 editorial-index text-[9px] text-[#8A8A8A] hover:bg-[#FFFFFF] hover:text-[#050505]"
+              className="inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1 border border-[var(--border-strong)] px-2 py-1.5 editorial-index text-[9px] text-[var(--muted)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)]"
             >
               <RotateCcw className="h-3 w-3" />
               CLEAR
@@ -150,23 +150,23 @@ export function ImageSlotPicker({
         </div>
 
         {pasteOpen && (
-          <div className="space-y-1.5 border-t border-[rgba(255,255,255,0.12)] pt-2">
+          <div className="space-y-1.5 border-t border-[var(--border)] pt-2">
             <input
               type="text"
               value={draftUrl}
               onChange={(e) => setDraftUrl(e.target.value)}
               placeholder="https://... or /api/media/..."
-              className="w-full border border-[rgba(255,255,255,0.14)] bg-[#0E0E0E] px-2 py-1.5 text-xs text-[#F5F5F5] outline-none focus:border-[#FFFFFF]"
+              className="w-full border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
             />
             {urlError && (
-              <p className="editorial-index text-[8px] text-[#F5F5F5]">
+              <p className="editorial-index text-[8px] text-[var(--fg)]">
                 {urlError}
               </p>
             )}
             <button
               type="button"
               onClick={applyUrl}
-              className="w-full cursor-pointer bg-[#FFFFFF] px-2 py-1 editorial-index text-[9px] font-medium text-[#050505]"
+              className="min-h-[36px] w-full cursor-pointer bg-[var(--cta-bg)] px-2 py-1 editorial-index text-[9px] font-medium text-[var(--cta-fg)]"
             >
               APPLY URL
             </button>

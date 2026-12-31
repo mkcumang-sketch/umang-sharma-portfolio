@@ -32,15 +32,15 @@ export default async function ContactPage({
 
   return (
     <PageShell settings={data.settings}>
-      <section className="border-b border-white/12 bg-[#050505] px-4 pt-14 pb-12 sm:px-6 lg:px-10 lg:pt-20">
+      <section className="border-b border-[var(--border)] bg-[var(--bg)] px-4 pt-12 pb-10 sm:px-6 md:px-10 lg:px-12 lg:pt-20">
         <div className="mx-auto max-w-360">
-          <p className="editorial-index mb-3 text-[#F5F0E6]/65">
+          <p className="editorial-index mb-3 text-[var(--muted)]">
             ■ DIRECT INQUIRY
           </p>
-          <h1 className="display-heading font-bold uppercase text-[#FFFFFF]">
+          <h1 className="display-heading font-bold uppercase text-[var(--fg)]">
             Start a Project
           </h1>
-          <p className="mt-4 max-w-xl text-[15px] leading-[1.6] text-[#F5F0E6]/70">
+          <p className="mt-4 max-w-xl text-[15px] leading-[1.6] text-[var(--muted)]">
             Scope your next automation system, storefront, or custom engineering build.
           </p>
         </div>

@@ -21,20 +21,20 @@ export function CapabilitiesSection({
     <MotionConfig reducedMotion="user">
       <section
         id="capabilities"
-        className="border-b border-white/12 bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
+        className="border-b border-[var(--border)] bg-[var(--bg)] px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-12 lg:py-28"
       >
         <div className="mx-auto max-w-360">
-          <div className="mb-12 border-b border-white/12 pb-6">
-            <p className="editorial-index mb-3 text-[#A39F96]">
+          <div className="mb-12 border-b border-[var(--border)] pb-6">
+            <p className="editorial-index mb-3 text-[var(--muted)]">
               ■ 03 / CAPABILITIES
             </p>
-            <h2 className="display-heading font-bold uppercase text-[#F5F0E6]">
+            <h2 className="display-heading font-bold uppercase text-[var(--fg-cream)]">
               Disciplines &amp; Execution
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="divide-y divide-white/12 border-y border-white/12 lg:col-span-7">
+            <div className="divide-y divide-[var(--border)] border-y border-[var(--border)] lg:col-span-7">
               {capabilities.map((cap, index) => {
                 const isActive = index === activeIndex;
                 return (
@@ -46,8 +46,8 @@ export function CapabilitiesSection({
                     onClick={() => setActiveIndex(index)}
                     className={`relative w-full cursor-pointer px-4 py-6 text-left transition-colors duration-150 sm:px-6 sm:py-7 ${
                       isActive
-                        ? "bg-[#0C0C0C]"
-                        : "bg-transparent hover:bg-[#0C0C0C]/60"
+                        ? "bg-[var(--surface)]"
+                        : "bg-transparent hover:bg-[var(--surface)]/70"
                     }`}
                   >
                     {isActive && (
@@ -55,22 +55,22 @@ export function CapabilitiesSection({
                         layoutId="home-cap-indicator"
                         transition={{ type: "spring", stiffness: 360, damping: 32 }}
                         aria-hidden="true"
-                        className="absolute bottom-0 left-0 top-0 w-0.5 bg-[#F5F0E6]"
+                        className="absolute bottom-0 left-0 top-0 w-0.5 bg-[var(--fg)]"
                       />
                     )}
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
                       <span
                         className={`editorial-index text-[11px] ${
-                          isActive ? "text-[#F5F0E6]" : "text-[#A39F96]"
+                          isActive ? "text-[var(--fg)]" : "text-[var(--muted)]"
                         }`}
                       >
                         {cap.indexLabel}
                       </span>
                       <div className="flex-1">
-                        <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#F5F0E6] sm:text-3xl">
+                        <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--fg-cream)] sm:text-3xl">
                           {cap.title}
                         </h3>
-                        <p className="mt-2 text-sm leading-[1.6] text-[#A39F96]">
+                        <p className="mt-2 text-sm leading-[1.6] text-[var(--muted)]">
                           {cap.description}
                         </p>
                       </div>
@@ -81,7 +81,7 @@ export function CapabilitiesSection({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-sm border border-white/12 bg-[#0C0C0C]">
+              <div className="overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface)]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <AnimatePresence mode="wait">
                     {activeCapability && (
@@ -106,11 +106,11 @@ export function CapabilitiesSection({
                 </div>
 
                 {activeCapability && (
-                  <div className="border-t border-white/12 p-6">
-                    <p className="editorial-index text-[11px] text-[#A39F96]">
+                  <div className="border-t border-[var(--border)] p-6">
+                    <p className="editorial-index text-[11px] text-[var(--muted)]">
                       {activeCapability.indexLabel} / ACTIVE
                     </p>
-                    <p className="font-display mt-2 text-2xl font-bold tracking-[-0.03em] text-[#F5F0E6]">
+                    <p className="font-display mt-2 text-2xl font-bold tracking-[-0.03em] text-[var(--fg-cream)]">
                       {activeCapability.title}
                     </p>
                   </div>

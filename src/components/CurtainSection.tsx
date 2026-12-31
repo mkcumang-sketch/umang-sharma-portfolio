@@ -16,7 +16,7 @@ export function CurtainSection({
   children,
   variant = "sheet",
   zClass = "z-20",
-  bgClass = "bg-[#050508]",
+  bgClass = "bg-[var(--bg)]",
   className = "",
   fullHeight = false,
   recede = true,
@@ -52,7 +52,7 @@ export function CurtainSection({
     return (
       <div
         ref={ref}
-        className={`sticky top-0 w-full overflow-x-clip ${fullHeight ? "min-h-screen" : ""} ${zClass} ${bgClass} ${className}`}
+        className={`sticky top-0 w-full overflow-x-clip ${fullHeight ? "min-h-[100dvh]" : ""} ${zClass} ${bgClass} ${className}`}
       >
         {!prefersReduced && recede ? (
           <motion.div
@@ -71,7 +71,7 @@ export function CurtainSection({
   return (
     <div
       ref={ref}
-      className={`curtain-sheet relative w-full overflow-x-clip rounded-t-[28px] border-t border-white/10 shadow-[0_-12px_32px_rgba(0,0,0,0.6)] md:rounded-t-[44px] ${zClass} ${bgClass} ${className}`}
+      className={`curtain-sheet relative w-full overflow-x-clip rounded-t-[28px] border-t border-[var(--border)] shadow-[var(--sheet-shadow)] md:rounded-t-[44px] ${zClass} ${bgClass} ${className}`}
     >
       {!prefersReduced && recede ? (
         <motion.div

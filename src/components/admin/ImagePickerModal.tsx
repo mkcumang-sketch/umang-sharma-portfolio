@@ -128,20 +128,20 @@ export function ImagePickerModal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-95 flex items-center justify-center bg-black/85 p-4 sm:p-6"
+      className="fixed inset-0 z-95 flex items-center justify-center bg-[var(--overlay-scrim)] p-3 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden border border-[#FFFFFF] bg-[#0E0E0E]"
+        className="flex max-h-[88dvh] w-full max-w-4xl flex-col overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.14)] px-6 py-4">
-          <div>
-            <p className="editorial-index text-[9px] text-[#8A8A8A]">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3.5 sm:px-6 sm:py-4">
+          <div className="min-w-0">
+            <p className="editorial-index text-[9px] text-[var(--muted)]">
               MEDIA PICKER · TARGET RATIO {aspectRatio.replace("/", ":")}
             </p>
-            <h2 className="font-display text-2xl font-bold uppercase text-[#F5F5F5]">
+            <h2 className="font-display truncate text-xl font-bold uppercase text-[var(--fg)] sm:text-2xl">
               {title}
             </h2>
           </div>
@@ -149,7 +149,7 @@ export function ImagePickerModal({
             type="button"
             onClick={onClose}
             aria-label="Close image picker"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center border border-[rgba(255,255,255,0.2)] text-[#F5F5F5] hover:bg-[#FFFFFF] hover:text-[#050505]"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-[var(--border-strong)] text-[var(--fg)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] sm:h-9 sm:w-9"
           >
             <X className="h-4 w-4" />
           </button>
@@ -167,17 +167,17 @@ export function ImagePickerModal({
             setDragging(false);
             void handleFile(e.dataTransfer.files?.[0]);
           }}
-          className={`flex flex-wrap items-center gap-3 border-b border-[rgba(255,255,255,0.14)] px-6 py-4 transition-colors ${
-            dragging ? "bg-[#1A1A1A]" : "bg-[#050505]"
+          className={`flex flex-wrap items-center gap-3 border-b border-[var(--border)] px-4 py-4 transition-colors sm:px-6 ${
+            dragging ? "bg-[var(--surface-hover)]" : "bg-[var(--bg)]"
           }`}
         >
           <input
             value={altText}
             onChange={(e) => setAltText(e.target.value)}
             placeholder="Alt text for new upload"
-            className="min-w-[180px] flex-1 border border-[rgba(255,255,255,0.14)] bg-[#0E0E0E] px-3 py-2 text-xs text-[#F5F5F5] outline-none focus:border-[#FFFFFF]"
+            className="min-h-[40px] min-w-[180px] flex-1 border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
           />
-          <label className="inline-flex cursor-pointer items-center gap-2 bg-[#FFFFFF] px-4 py-2 editorial-index text-[10px] font-medium text-[#050505] hover:bg-[#E5E5E5]">
+          <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 bg-[var(--cta-bg)] px-4 py-2 editorial-index text-[10px] font-medium text-[var(--cta-fg)] hover:opacity-85">
             <Upload className="h-3.5 w-3.5" />
             {uploading ? `UPLOADING ${progress}%` : "UPLOAD & SELECT"}
             <input
@@ -191,13 +191,13 @@ export function ImagePickerModal({
               className="hidden"
             />
           </label>
-          <span className="editorial-index w-full text-[9px] text-[#8A8A8A]">
+          <span className="editorial-index w-full text-[9px] text-[var(--muted)]">
             SANITIZED WEBP · EXIF STRIPPED · MAX 5 MIB (DRAG & DROP OR BROWSE)
           </span>
           {uploading && (
-            <div className="h-1 w-full bg-[rgba(255,255,255,0.14)]">
+            <div className="h-1 w-full bg-[var(--tint-strong)]">
               <div
-                className="h-full bg-[#FFFFFF] transition-all duration-150"
+                className="h-full bg-[var(--fg)] transition-all duration-150"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -205,7 +205,7 @@ export function ImagePickerModal({
           {error && (
             <p
               role="alert"
-              className="w-full border border-[#FFFFFF] bg-[#0E0E0E] px-3 py-2 editorial-index text-[10px] text-[#F5F5F5]"
+              className="w-full border border-[var(--fg)] bg-[var(--surface)] px-3 py-2 editorial-index text-[10px] text-[var(--fg)]"
             >
               {error}
             </p>
@@ -213,9 +213,9 @@ export function ImagePickerModal({
         </div>
 
         {/* Grid of existing assets with exact target aspect ratio preview */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           {assets.length === 0 ? (
-            <p className="editorial-index text-center text-xs text-[#8A8A8A]">
+            <p className="editorial-index text-center text-xs text-[var(--muted)]">
               No uploaded images yet. Drop a file above to upload &amp; assign.
             </p>
           ) : (
@@ -232,12 +232,12 @@ export function ImagePickerModal({
                     }}
                     className={`group cursor-pointer border text-left transition-colors ${
                       isSelected
-                        ? "border-[#FFFFFF] bg-[#1A1A1A]"
-                        : "border-[rgba(255,255,255,0.14)] bg-[#050505] hover:border-[#FFFFFF]"
+                        ? "border-[var(--fg)] bg-[var(--surface-hover)]"
+                        : "border-[var(--border)] bg-[var(--bg)] hover:border-[var(--fg)]"
                     }`}
                   >
                     <div
-                      className={`${previewAspectClass} w-full overflow-hidden border-b border-[rgba(255,255,255,0.12)] bg-[#050505]`}
+                      className={`${previewAspectClass} w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -247,10 +247,10 @@ export function ImagePickerModal({
                       />
                     </div>
                     <div className="p-2.5">
-                      <p className="truncate editorial-index text-[9px] text-[#F5F5F5]">
+                      <p className="truncate editorial-index text-[9px] text-[var(--fg)]">
                         {asset.altText || asset.storageKey}
                       </p>
-                      <p className="mt-1 editorial-index text-[8px] text-[#8A8A8A]">
+                      <p className="mt-1 editorial-index text-[8px] text-[var(--muted)]">
                         {asset.width}×{asset.height} · {Math.round(asset.sizeBytes / 1024)} KB
                       </p>
                     </div>

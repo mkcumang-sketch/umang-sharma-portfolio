@@ -176,7 +176,7 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="relative overflow-hidden border-b border-[var(--border)] bg-transparent px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-12 lg:py-28"
     >
       {/* Background coding video layer (only on /contact when enabled) */}
       {showBackgroundVideo && (
@@ -199,54 +199,54 @@ export function ContactSection({
           ) : (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.06),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(15,23,42,0.7),#030306_75%)]"
+              className="pointer-events-none absolute inset-0 bg-[var(--bg)]"
             />
           )}
-          {/* Atmospheric dark linear + radial scrim over the video */}
+          {/* Atmospheric monochrome scrim over the video */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/90"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--bg)]/85 via-[var(--bg)]/65 to-[var(--bg)]/92"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_12%,rgba(0,0,0,0.72)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[var(--tint-subtle)]"
           />
         </>
       )}
 
-      <div className="relative z-10 mx-auto grid max-w-360 grid-cols-1 rounded-sm border border-white/12 bg-[#0C0C0C] lg:grid-cols-12">
-        {/* Left dark macro frame + headline */}
-        <div className="editorial-frame flex flex-col justify-between border-b border-[rgba(255,255,255,0.14)] bg-[#05070E]/55 p-8 sm:p-12 lg:col-span-5 lg:border-b-0 lg:border-r">
+      <div className="relative z-10 mx-auto grid max-w-360 grid-cols-1 rounded-sm border border-[var(--border)] bg-[var(--surface)] lg:grid-cols-12">
+        {/* Left macro frame + headline */}
+        <div className="editorial-frame flex min-w-0 flex-col justify-between border-b border-[var(--border)] p-5 sm:p-8 md:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
           <div>
-            <p className="editorial-index mb-6 text-[#8A8A8A]">
+            <p className="editorial-index mb-6 text-[var(--muted)]">
               ■ 06 / START A PROJECT
             </p>
             {availabilityText && (
-              <div className="mb-6 inline-flex items-center gap-2.5 border border-[rgba(255,255,255,0.16)] bg-[#050505]/70 px-3.5 py-2">
+              <div className="mb-6 inline-flex items-center gap-2.5 border border-[var(--border-medium)] bg-[var(--bg)]/80 px-3.5 py-2">
                 <span
                   aria-hidden="true"
                   className={`h-1.5 w-1.5 shrink-0 ${
                     availabilityActive
-                      ? "availability-dot bg-white"
-                      : "bg-[#8A8A8A]"
+                      ? "availability-dot bg-[var(--fg)]"
+                      : "bg-[var(--muted)]"
                   }`}
                 />
-                <span className="editorial-index text-[10px] text-[#F5F5F5]">
+                <span className="editorial-index text-[10px] text-[var(--fg)]">
                   {availabilityText}
                 </span>
               </div>
             )}
-            <h2 className="font-display text-4xl font-bold uppercase leading-[0.95] text-[#F5F5F5] sm:text-6xl">
+            <h2 className="font-display text-4xl font-bold uppercase leading-[0.95] text-[var(--fg)] sm:text-6xl">
               LET&apos;S SCOPE
               <br />
               YOUR SYSTEM.
             </h2>
-            <p className="mt-5 max-w-sm text-[15px] leading-[1.65] tracking-[0.01em] text-[#F5F0E6]/75 md:text-base">
+            <p className="mt-5 max-w-sm text-[15px] leading-[1.65] tracking-[0.01em] text-[var(--muted)] md:text-base">
               Share your build, timeline, and stack.
             </p>
           </div>
 
-          <div className="mt-8 aspect-[4/5] w-full max-w-[320px] overflow-hidden border border-[rgba(255,255,255,0.14)] bg-[#050505]">
+          <div className="mt-8 aspect-[4/5] w-full max-w-[320px] overflow-hidden border border-[var(--border)] bg-[var(--bg)]">
             <SafeMediaImage
               src={contactMedia?.url}
               alt={contactMedia?.alt ?? "Contact visual"}
@@ -256,19 +256,19 @@ export function ContactSection({
             />
           </div>
 
-          <div className="mt-8 border-t border-[rgba(255,255,255,0.14)] pt-5 font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#8A8A8A]">
+          <div className="mt-8 border-t border-[var(--border)] pt-5 font-mono-label text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
             <p>{location}</p>
-            <p className="mt-1 text-[#F5F5F5]">FRAME / CONTACT-00</p>
+            <p className="mt-1 text-[var(--fg)]">FRAME / CONTACT-00</p>
           </div>
         </div>
 
-        {/* Right frosted glass inquiry form card (blur ONLY over video background) */}
-        <div className="flex items-center p-5 sm:p-8 lg:col-span-7 lg:p-12">
+        {/* Right inquiry form card */}
+        <div className="flex min-w-0 items-center p-4 sm:p-8 lg:col-span-7 lg:p-12">
           <div
-            className={`contact-glass-card relative z-10 w-full rounded-sm border border-white/12 p-6 md:p-8 ${
+            className={`contact-glass-card relative z-10 w-full rounded-sm border border-[var(--border)] p-4 sm:p-6 md:p-8 ${
               showBackgroundVideo
-                ? "bg-[#050505]/85"
-                : "bg-[#050505]"
+                ? "bg-[var(--bg)]/90"
+                : "bg-[var(--bg)]"
             }`}
           >
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -290,7 +290,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="font-mono-label mb-2 block text-[10px] uppercase tracking-[0.2em] text-white/80"
+                    className="font-mono-label mb-2 block text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]"
                   >
                     FULL NAME *
                   </label>
@@ -304,14 +304,14 @@ export function ContactSection({
                     placeholder="Your full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full border border-white/10 bg-white/4 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
+                    className="w-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] outline-none transition-colors focus:border-[var(--fg)]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="font-mono-label mb-2 block text-[10px] uppercase tracking-[0.2em] text-white/80"
+                    className="font-mono-label mb-2 block text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]"
                   >
                     EMAIL *
                   </label>
@@ -324,7 +324,7 @@ export function ContactSection({
                     placeholder="you@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full border border-white/10 bg-white/4 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
+                    className="w-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] outline-none transition-colors focus:border-[var(--fg)]"
                   />
                 </div>
               </div>
@@ -332,7 +332,7 @@ export function ContactSection({
               <div>
                 <label
                   htmlFor="contact-phone"
-                  className="font-mono-label mb-2 block text-[10px] uppercase tracking-[0.2em] text-white/80"
+                  className="font-mono-label mb-2 block text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]"
                 >
                   PHONE (OPTIONAL)
                 </label>
@@ -344,12 +344,12 @@ export function ContactSection({
                   placeholder="Optional phone number"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full border border-white/10 bg-white/4 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
+                  className="w-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] outline-none transition-colors focus:border-[var(--fg)]"
                 />
               </div>
 
               <div>
-                <p className="font-mono-label mb-3 text-[10px] uppercase tracking-[0.2em] text-white/80">
+                <p className="font-mono-label mb-3 text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
                   PROJECT SCOPE (SELECT 1–6) *
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -361,10 +361,10 @@ export function ContactSection({
                         type="button"
                         aria-pressed={selected}
                         onClick={() => toggleScope(scope)}
-                        className={`cursor-pointer border px-3.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                        className={`min-h-[44px] cursor-pointer border px-3.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.14em] transition-colors ${
                           selected
-                            ? "border-white bg-white text-[#050505]"
-                            : "border-white/15 bg-white/4 text-white hover:border-white"
+                            ? "border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-fg)]"
+                            : "border-[var(--border-medium)] bg-[var(--surface)] text-[var(--fg)] hover:border-[var(--fg)]"
                         }`}
                       >
                         {scope}
@@ -378,7 +378,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="contact-timeline"
-                    className="font-mono-label mb-2 block text-[11px] uppercase tracking-[0.12em] text-[#F5F0E6]/75"
+                    className="font-mono-label mb-2 block text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]"
                   >
                     TIMELINE (OPTIONAL)
                   </label>
@@ -390,13 +390,13 @@ export function ContactSection({
                     placeholder="e.g. 2–4 weeks"
                     value={timeline}
                     onChange={(e) => setTimeline(e.target.value)}
-                    className="w-full rounded-xs border border-white/12 bg-white/4 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/40 outline-none transition-colors focus:border-[#FFFFFF]"
+                    className="w-full rounded-xs border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] outline-none transition-colors focus:border-[var(--fg)]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-stack"
-                    className="font-mono-label mb-2 block text-[11px] uppercase tracking-[0.12em] text-[#F5F0E6]/75"
+                    className="font-mono-label mb-2 block text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]"
                   >
                     STACK / TOOLS (OPTIONAL)
                   </label>
@@ -408,7 +408,7 @@ export function ContactSection({
                     placeholder="e.g. n8n, Shopify, Next.js"
                     value={stack}
                     onChange={(e) => setStack(e.target.value)}
-                    className="w-full rounded-xs border border-white/12 bg-white/4 px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#F5F0E6]/40 outline-none transition-colors focus:border-[#FFFFFF]"
+                    className="w-full rounded-xs border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] outline-none transition-colors focus:border-[var(--fg)]"
                   />
                 </div>
               </div>
@@ -416,7 +416,7 @@ export function ContactSection({
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="font-mono-label mb-2 block text-[10px] uppercase tracking-[0.2em] text-white/80"
+                  className="font-mono-label mb-2 block text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]"
                 >
                   PROJECT DETAILS *
                 </label>
@@ -430,14 +430,14 @@ export function ContactSection({
                   placeholder="Outline your workflow, timeline, or system requirements..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full border border-white/10 bg-white/4 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/40"
+                  className="w-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] outline-none transition-colors focus:border-[var(--fg)]"
                 />
               </div>
 
               {submitState.status === "error" && (
                 <div
                   role="alert"
-                  className="border border-white bg-black/70 px-4 py-3 font-mono-label text-[11px] uppercase tracking-[0.1em] text-white"
+                  className="border border-[var(--fg)] bg-[var(--surface)] px-4 py-3 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[var(--fg)]"
                 >
                   {submitState.message}
                 </div>
@@ -446,7 +446,7 @@ export function ContactSection({
               {submitState.status === "success" && (
                 <div
                   role="status"
-                  className="border border-white bg-white px-4 py-3 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[#050505]"
+                  className="border border-[var(--cta-bg)] bg-[var(--cta-bg)] px-4 py-3 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[var(--cta-fg)]"
                 >
                   {submitState.message}
                 </div>

@@ -58,13 +58,13 @@ export function ImpactCounters({ metrics }: { metrics: FactualMetric[] }) {
   return (
     <section
       ref={sectionRef}
-      className="border-b border-white/12 bg-[#050505] px-4 py-20 sm:px-6 lg:px-10 lg:py-24"
+      className="border-b border-[var(--border)] bg-[var(--bg)] px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-360">
-        <p className="editorial-index mb-8 text-[#A39F96]">
+        <p className="editorial-index mb-8 text-[var(--muted)]">
           ■ SYSTEMS TELEMETRY
         </p>
-        <div className="grid grid-cols-1 gap-px border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
           {metrics.map((metric, idx) => (
             <motion.div
               key={metric.label}
@@ -72,16 +72,16 @@ export function ImpactCounters({ metrics }: { metrics: FactualMetric[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.35, delay: idx * 0.05, ease: "easeOut" }}
-              className="bg-[#0C0C0C] p-7 transition-colors duration-150 hover:bg-[#121212]"
+              className="bg-[var(--surface)] p-7 transition-colors duration-150 hover:bg-[var(--surface-hover)]"
             >
-              <p className="editorial-index text-[11px] text-[#A39F96]">
+              <p className="editorial-index text-[11px] text-[var(--muted)]">
                 {String(idx + 1).padStart(2, "0")} / {metric.label}
               </p>
-              <p className="font-display font-mono-label mt-4 text-5xl font-bold tracking-[-0.04em] text-[#F5F0E6] tabular-nums sm:text-6xl">
+              <p className="font-display font-mono-label mt-4 text-5xl font-bold tracking-[-0.04em] text-[var(--fg-cream)] tabular-nums sm:text-6xl">
                 {(counts.at(idx) ?? 0).toLocaleString()}
                 {metric.suffix ?? ""}
               </p>
-              <p className="mt-3 text-sm leading-[1.55] text-[#A39F96]">
+              <p className="mt-3 text-sm leading-[1.55] text-[var(--muted)]">
                 {metric.detail}
               </p>
             </motion.div>

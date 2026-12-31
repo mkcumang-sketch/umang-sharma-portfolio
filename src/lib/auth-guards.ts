@@ -161,8 +161,32 @@ export async function requireRecentReauth(
   return requireAdminSession(options);
 }
 
+function getAllowedOrigins(expectedBaseUrl: string | undefined): Set<string> {
+  const allowed = new Set<string>();
+  const addUrl = (raw: string | undefined) => {
+    if (!raw?.trim()) return;
+    try {
+      const candidate = /^https?:\/\//i.test(raw.trim())
+        ? raw.trim()
+        : `https://${raw.trim()}`;
+      allowed.add(new URL(candidate).origin);
+    } catch {
+      // Ignore malformed env values
+    }
+  };
+
+  addUrl(expectedBaseUrl);
+  // Only expand trusted platform origins when using default env config
+  if (expectedBaseUrl === process.env.BETTER_AUTH_URL) {
+    addUrl(process.env.VERCEL_URL);
+    addUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+  }
+  return allowed;
+}
+
 /**
  * Validates `Origin` (or fallback `Referer`) against `BETTER_AUTH_URL`
+ * (and trusted Vercel deployment env origins when unset/using default env)
  * on state-changing HTTP methods. Fails closed when header or config is missing.
  */
 export function verifyCsrfOrigin(
@@ -173,21 +197,15 @@ export function verifyCsrfOrigin(
     return true;
   }
 
-  if (!expectedBaseUrl) {
-    return false;
-  }
-
-  let expectedOrigin: string;
-  try {
-    expectedOrigin = new URL(expectedBaseUrl).origin;
-  } catch {
+  const allowedOrigins = getAllowedOrigins(expectedBaseUrl);
+  if (allowedOrigins.size === 0) {
     return false;
   }
 
   const originHeader = request.headers.get("origin");
   if (originHeader) {
     try {
-      return new URL(originHeader).origin === expectedOrigin;
+      return allowedOrigins.has(new URL(originHeader).origin);
     } catch {
       return false;
     }
@@ -196,7 +214,7 @@ export function verifyCsrfOrigin(
   const refererHeader = request.headers.get("referer");
   if (refererHeader) {
     try {
-      return new URL(refererHeader).origin === expectedOrigin;
+      return allowedOrigins.has(new URL(refererHeader).origin);
     } catch {
       return false;
     }

@@ -39,7 +39,7 @@ export default async function AutomationsPage({
   const initialSuggest = rawSuggest === "1";
 
   return (
-    <div className="relative bg-[#050505]">
+    <div className="relative bg-[var(--bg)] text-[var(--fg)]">
       <AutomationsCatalog
         items={AUTOMATIONS}
         categories={AUTOMATION_CATEGORIES}

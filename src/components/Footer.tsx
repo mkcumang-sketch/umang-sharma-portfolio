@@ -61,23 +61,23 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
       };
 
   return (
-    <footer className="curtain-sheet relative z-60 w-full overflow-x-clip border-t border-white/12 bg-[#050505] text-[#FFFFFF]">
-      <div className="mx-auto max-w-360 px-4 pt-16 pb-10 sm:px-6 lg:px-10 lg:pt-20">
+    <footer className="curtain-sheet relative z-60 w-full overflow-x-clip border-t border-[var(--border)] bg-[var(--bg)] text-[var(--fg)]">
+      <div className="mx-auto max-w-360 px-4 pt-14 pb-10 sm:px-6 md:px-10 lg:px-12 lg:pt-20">
         {/* Sharp Monochrome Command CTA Block */}
         <motion.div
           {...fadeAnim}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-sm border border-white/12 bg-white/3 p-7 md:p-10"
+          className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-7 md:p-10"
         >
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-2.5">
-              <p className="editorial-index text-[#F5F0E6]/65">
+              <p className="editorial-index text-[var(--muted)]">
                 ■ INITIATE ENGAGEMENT
               </p>
-              <h2 className="font-display text-3xl font-bold leading-[1.02] tracking-[-0.04em] text-[#FFFFFF] sm:text-5xl">
+              <h2 className="font-display text-3xl font-bold leading-[1.02] tracking-[-0.04em] text-[var(--fg)] sm:text-5xl">
                 Let&apos;s build reliable systems.
               </h2>
-              <p className="text-[15px] leading-[1.6] text-[#F5F0E6]/70">
+              <p className="text-[15px] leading-[1.6] text-[var(--muted)]">
                 Available for custom software, automation pipelines, and production infrastructure deployments.
               </p>
             </div>
@@ -86,7 +86,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
               <Link
                 href="/contact"
                 data-cursor="link"
-                className="inline-flex items-center gap-2 rounded-xs border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[#050505] transition-colors duration-150 hover:bg-transparent hover:text-[#FFFFFF]"
+                className="inline-flex items-center gap-2 rounded-xs border border-[var(--cta-bg)] bg-[var(--cta-bg)] px-5 py-3 font-display text-xs font-semibold uppercase tracking-[0.03em] text-[var(--cta-fg)] transition-colors duration-150 hover:bg-transparent hover:text-[var(--fg)]"
               >
                 Start a Project
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
               <Link
                 href="/contact"
                 data-cursor="link"
-                className="inline-flex items-center gap-2 rounded-xs border border-white/24 bg-white/4 px-5 py-3 font-display text-xs font-medium uppercase tracking-[0.03em] text-[#F5F0E6] transition-colors duration-150 hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
+                className="inline-flex items-center gap-2 rounded-xs border border-[var(--border-strong)] bg-[var(--tint-base)] px-5 py-3 font-display text-xs font-medium uppercase tracking-[0.03em] text-[var(--fg-cream)] transition-colors duration-150 hover:border-[var(--fg)] hover:text-[var(--fg)]"
               >
                 <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
                 Drop Your Number
@@ -104,28 +104,28 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
         </motion.div>
 
         {/* Asymmetric 12-col Swiss Footer Grid */}
-        <div className="grid grid-cols-1 gap-10 border-b border-white/12 py-14 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 border-b border-[var(--border)] py-14 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column (5 cols) */}
           <motion.div
             {...fadeAnim}
             transition={{ duration: 0.35, delay: 0.04 }}
             className="space-y-3 lg:col-span-5"
           >
-            <p className="font-display text-2xl font-bold uppercase tracking-[-0.03em] text-[#F5F0E6]">
+            <p className="font-display text-2xl font-bold uppercase tracking-[-0.03em] text-[var(--fg-cream)]">
               UMANG SHARMA
             </p>
-            <p className="text-sm leading-relaxed text-[#A39F96]">
+            <p className="text-sm leading-relaxed text-[var(--muted)]">
               TRUV Tech &amp; Consultancy
               <br />
               {location}
             </p>
-            <div className="inline-flex items-center gap-2 pt-1 font-mono-label text-[11px] uppercase tracking-[0.08em] text-[#F5F0E6]">
+            <div className="inline-flex items-center gap-2 pt-1 font-mono-label text-[11px] uppercase tracking-[0.08em] text-[var(--fg-cream)]">
               <span
                 aria-hidden="true"
                 className={`h-2 w-2 rounded-[1px] ${
                   availabilityActive
-                    ? "availability-dot bg-[#F5F0E6]"
-                    : "bg-[#A39F96]"
+                    ? "availability-dot bg-[var(--fg-cream)]"
+                    : "bg-[var(--muted)]"
                 }`}
               />
               <span>Available for Systems Work</span>
@@ -138,14 +138,14 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
             transition={{ duration: 0.35, delay: 0.08 }}
             className="lg:col-span-2"
           >
-            <p className="editorial-index mb-4 text-[#A39F96]">INDEX</p>
+            <p className="editorial-index mb-4 text-[var(--muted)]">INDEX</p>
             <ul className="space-y-2">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     data-cursor="link"
-                    className="text-sm text-[#A39F96] transition-colors duration-150 hover:text-[#F5F0E6]"
+                    className="text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)]"
                   >
                     {item.label}
                   </Link>
@@ -160,10 +160,10 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
             transition={{ duration: 0.35, delay: 0.12 }}
             className="lg:col-span-3"
           >
-            <p className="editorial-index mb-4 text-[#A39F96]">DISCIPLINES</p>
+            <p className="editorial-index mb-4 text-[var(--muted)]">DISCIPLINES</p>
             <ul className="space-y-2">
               {CAPABILITY_ITEMS.map((cap) => (
-                <li key={cap} className="text-sm text-[#A39F96]">
+                <li key={cap} className="text-sm text-[var(--muted)]">
                   {cap}
                 </li>
               ))}
@@ -176,7 +176,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
             transition={{ duration: 0.35, delay: 0.16 }}
             className="lg:col-span-2"
           >
-            <p className="editorial-index mb-4 text-[#A39F96]">CHANNELS</p>
+            <p className="editorial-index mb-4 text-[var(--muted)]">CHANNELS</p>
             <ul className="space-y-2.5">
               {socialLinks.map((social) => {
                 const brand = resolveSocialBrand(social.label);
@@ -187,7 +187,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="link"
-                      className="inline-flex items-center gap-2 text-sm text-[#A39F96] transition-colors duration-150 hover:text-[#F5F0E6]"
+                      className="inline-flex items-center gap-2 text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)]"
                     >
                       {brand && (
                         <BrandIcon slug={brand} className="h-3.5 w-3.5 shrink-0" />
@@ -199,7 +199,7 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
                 );
               })}
               {settings?.contactEmail && (
-                <li className="pt-1 font-mono-label text-[11px] text-[#A39F96]">
+                <li className="break-all pt-1 font-mono-label text-[11px] text-[var(--muted)]">
                   {settings.contactEmail}
                 </li>
               )}
@@ -209,21 +209,21 @@ export function Footer({ settings }: { settings?: PortfolioSettings }) {
 
         {/* Restrained Architectural Wordmark */}
         <div aria-hidden="true" className="select-none overflow-hidden py-8">
-          <p className="font-display whitespace-nowrap text-center text-[clamp(2.4rem,11.2vw,11rem)] font-bold leading-[0.9] tracking-[-0.045em] text-[#F5F0E6]/6">
+          <p className="font-display whitespace-nowrap text-center text-[clamp(2rem,11.2vw,11rem)] font-bold leading-[0.9] tracking-[-0.045em] text-[var(--fg-ghost)]">
             UMANG SHARMA
           </p>
         </div>
 
         {/* Bottom Legal & Return Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/12 pt-6 sm:flex-row">
-          <p className="font-mono-label text-[11px] text-[#A39F96]">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-6 sm:flex-row">
+          <p className="font-mono-label text-[11px] text-[var(--muted)]">
             © {COPYRIGHT_YEAR} UMANG SHARMA · TRUV TECH &amp; CONSULTANCY
           </p>
           <button
             type="button"
             onClick={scrollToTop}
             data-cursor="link"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xs border border-white/12 bg-white/4 px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505]"
+            className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xs border border-[var(--border)] bg-[var(--tint-base)] px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.06em] text-[var(--fg)] transition-colors duration-150 hover:border-[var(--cta-bg)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] sm:w-auto"
           >
             Back to Top
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

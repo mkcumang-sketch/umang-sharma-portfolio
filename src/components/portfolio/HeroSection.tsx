@@ -146,14 +146,14 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
     <section
       id="home"
       ref={sectionRef}
-      className="sticky top-0 z-10 min-h-screen w-full overflow-hidden border-b border-white/12 bg-[#050505]"
+      className="sticky top-0 z-10 min-h-[100dvh] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]"
     >
       {/* Semantic page H1 */}
       <h1 className="sr-only">{heroName}</h1>
 
       <div
         ref={recedeRef}
-        className="relative flex min-h-screen w-full flex-col justify-between px-4 py-6 will-change-transform sm:px-6 lg:px-10"
+        className="relative flex min-h-[100dvh] w-full flex-col justify-between px-4 py-5 will-change-transform sm:px-6 sm:py-6 md:px-10 lg:px-12"
       >
 
       {/* Architectural hairline crosshair grid (no decorative gradients or glows) */}
@@ -164,9 +164,9 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
         fill="none"
         className="pointer-events-none absolute left-1/2 top-1/2 z-5 h-[54vw] max-h-[600px] w-[54vw] max-w-[600px] -translate-x-1/2 -translate-y-1/2 opacity-20 will-change-transform"
       >
-        <circle cx="300" cy="300" r="245" stroke="rgba(241,239,233,0.28)" strokeWidth="0.75" strokeDasharray="6 12" />
-        <line x1="300" y1="0" x2="300" y2="600" stroke="rgba(241,239,233,0.12)" strokeWidth="0.75" />
-        <line x1="0" y1="300" x2="600" y2="300" stroke="rgba(241,239,233,0.12)" strokeWidth="0.75" />
+        <circle cx="300" cy="300" r="245" stroke="var(--ring-stroke)" strokeWidth="0.75" strokeDasharray="6 12" />
+        <line x1="300" y1="0" x2="300" y2="600" stroke="var(--ring-axis)" strokeWidth="0.75" />
+        <line x1="0" y1="300" x2="600" y2="300" stroke="var(--ring-axis)" strokeWidth="0.75" />
       </svg>
 
       {/* Top minimal metadata strip */}
@@ -174,16 +174,16 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
         ref={(el) => {
           metaRefs.current[0] = el;
         }}
-        className="relative z-30 flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-4 editorial-index text-[#F5F0E6]/65"
+        className="relative z-30 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4 editorial-index text-[var(--muted)]"
       >
         <span>00 / {settings.location}</span>
-        <div className="inline-flex items-center gap-2 text-[#FFFFFF]">
+        <div className="inline-flex items-center gap-2 text-[var(--fg)]">
           <span
             aria-hidden="true"
             className={`inline-block h-2 w-2 rounded-[1px] ${
               settings.availabilityActive
-                ? "availability-dot bg-[#FFFFFF]"
-                : "bg-[#F5F0E6]/45"
+                ? "availability-dot bg-[var(--fg)]"
+                : "bg-[var(--fg-subtle)]"
             }`}
           />
           <span>{settings.availabilityText}</span>
@@ -201,11 +201,11 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
             {Array.from({ length: 4 }).map((_, idx) => (
               <span
                 key={`a-${idx}`}
-                className="font-display whitespace-nowrap pr-12 font-bold uppercase leading-[0.95] tracking-[-0.045em] text-[#F5F0E6]"
-                style={{ fontSize: "clamp(4rem, 14.5vw, 13.5rem)" }}
+                className="font-display whitespace-nowrap pr-8 font-bold uppercase leading-[0.95] tracking-[-0.045em] text-[var(--fg-cream)] sm:pr-12"
+                style={{ fontSize: "clamp(2.8rem, 13.5vw, 13.5rem)" }}
               >
                 {heroName}
-                <span className="ml-12 inline-block text-white/22">/</span>
+                <span className="ml-8 inline-block text-[var(--border-strong)] sm:ml-12">/</span>
               </span>
             ))}
           </div>
@@ -213,11 +213,11 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
             {Array.from({ length: 4 }).map((_, idx) => (
               <span
                 key={`b-${idx}`}
-                className="font-display whitespace-nowrap pr-12 font-bold uppercase leading-[0.95] tracking-[-0.045em] text-[#F5F0E6]"
-                style={{ fontSize: "clamp(4rem, 14.5vw, 13.5rem)" }}
+                className="font-display whitespace-nowrap pr-8 font-bold uppercase leading-[0.95] tracking-[-0.045em] text-[var(--fg-cream)] sm:pr-12"
+                style={{ fontSize: "clamp(2.8rem, 13.5vw, 13.5rem)" }}
               >
                 {heroName}
-                <span className="ml-12 inline-block text-white/22">/</span>
+                <span className="ml-8 inline-block text-[var(--border-strong)] sm:ml-12">/</span>
               </span>
             ))}
           </div>
@@ -228,7 +228,7 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
       {showPortrait && (
         <div
           ref={portraitRef}
-          className="pointer-events-none absolute bottom-0 left-1/2 z-20 flex h-[82vh] max-w-[92vw] -translate-x-1/2 items-end justify-center border-0 bg-transparent shadow-none will-change-transform md:h-[88vh]"
+          className="pointer-events-none absolute bottom-0 left-1/2 z-20 flex h-[66dvh] max-w-[94vw] -translate-x-1/2 items-end justify-center border-0 bg-transparent shadow-none will-change-transform sm:h-[76dvh] md:h-[86dvh]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -245,9 +245,9 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
         ref={(el) => {
           metaRefs.current[1] = el;
         }}
-        className="relative z-30 flex flex-col justify-between gap-5 border-t border-white/12 pt-5 md:flex-row md:items-end"
+        className="relative z-30 flex flex-col justify-between gap-5 border-t border-[var(--border)] pt-5 md:flex-row md:items-end"
       >
-        <p className="max-w-md editorial-index text-[11px] text-[#F5F0E6]">
+        <p className="max-w-md editorial-index text-[11px] text-[var(--fg-cream)]">
           {settings.heroSubtitle}
         </p>
 
@@ -261,7 +261,7 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
           }}
           data-cursor="link"
           aria-label="Scroll to App Automations section"
-          className="group inline-flex items-center gap-3 self-start rounded-xs border border-white/12 bg-white/4 px-3.5 py-2 editorial-index text-[11px] text-[#FFFFFF] transition-colors duration-150 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505] md:self-auto"
+          className="group inline-flex min-h-[44px] items-center gap-3 self-start rounded-xs border border-[var(--border)] bg-[var(--tint-base)] px-4 py-2 editorial-index text-[11px] text-[var(--fg)] transition-colors duration-150 hover:border-[var(--cta-bg)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] md:self-auto"
         >
           <span>SCROLL</span>
           <ChevronDown
@@ -270,7 +270,7 @@ export function HeroSection({ settings }: { settings: PortfolioSettings }) {
           />
         </a>
 
-        <p className="editorial-index text-[11px] text-[#F5F0E6]/65 md:text-right">
+        <p className="editorial-index text-[11px] text-[var(--muted)] md:text-right">
           {settings.roleLine}
         </p>
       </div>

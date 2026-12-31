@@ -152,27 +152,27 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
   return (
     <section
       id="work"
-      className="w-full border-b border-[rgba(255,255,255,0.12)] bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-32"
+      className="w-full border-b border-[var(--border)] bg-transparent px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-12 lg:py-32"
     >
       <div className="mx-auto max-w-360">
         <div
           data-reveal
-          className="mb-12 flex flex-col justify-between gap-4 border-b border-[rgba(255,255,255,0.12)] pb-6 sm:flex-row sm:items-end"
+          className="mb-12 flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end"
         >
           <div>
-            <p className="editorial-index mb-3 text-[#8A8A8A]">
+            <p className="editorial-index mb-3 text-[var(--muted)]">
               ■ 02 / SELECTED WORK
             </p>
-            <h2 className="font-display text-4xl font-bold uppercase text-[#F5F5F5] sm:text-6xl">
+            <h2 className="font-display text-4xl font-bold uppercase text-[var(--fg)] sm:text-6xl">
               PRODUCTION SYSTEMS
             </h2>
           </div>
-          <p className="editorial-index text-[#8A8A8A]">
-            {showAll ? `ALL ${totalLabel} BUILDS` : `DRAG STRIP · ${totalLabel} BUILDS`}
+          <p className="editorial-index text-[var(--muted)]">
+            {showAll ? `ALL ${totalLabel} BUILDS` : `FEATURED · ${totalLabel} BUILDS`}
           </p>
         </div>
 
-        {/* Horizontal drag strip vs expanded 3-column editorial grid */}
+        {/* Responsive featured grid (zero horizontal sliding) vs expanded 3-column grid */}
         {!showAll ? (
           <div
             ref={stripRef}
@@ -180,7 +180,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
             onPointerMove={onStripPointerMove}
             onPointerUp={onStripPointerUp}
             onPointerLeave={onStripPointerUp}
-            className="no-scrollbar -mx-5 flex cursor-grab gap-2.5 overflow-x-auto px-5 pb-4 active:cursor-grabbing sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
           >
             {featuredStrip.map((project) => (
               <button
@@ -188,9 +188,9 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
                 type="button"
                 data-cursor="view"
                 onClick={() => openProject(project)}
-                className="group relative flex w-[280px] shrink-0 cursor-pointer flex-col justify-between border border-white/10 bg-[#07090F] text-left transition-all duration-300 ease-out hover:scale-[1.02] hover:border-white sm:w-[330px] lg:w-[360px]"
+                className="group relative flex w-full min-w-0 cursor-pointer flex-col justify-between border border-[var(--border)] bg-[var(--surface)] text-left transition-all duration-300 ease-out hover:border-[var(--fg)]"
               >
-                <div className="editorial-frame relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden border-b border-[rgba(255,255,255,0.12)]">
+                <div className="editorial-frame relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden border-b border-[var(--border)]">
                   {project.coverMediaUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -231,9 +231,9 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
                   {/* Image-wipe hover overlay */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-20 flex translate-y-full items-center justify-center bg-[#FFFFFF]/95 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
+                    className="pointer-events-none absolute inset-0 z-20 flex translate-y-full items-center justify-center bg-[var(--cta-bg)]/95 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
                   >
-                    <span className="inline-flex items-center gap-2 editorial-index text-[11px] font-medium text-[#050505]">
+                    <span className="inline-flex items-center gap-2 editorial-index text-[11px] font-medium text-[var(--cta-fg)]">
                       VIEW CASE STUDY
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
@@ -242,14 +242,14 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <p className="editorial-index mb-2 text-[10px] text-[#8A8A8A]">
+                    <p className="editorial-index mb-2 text-[10px] text-[var(--muted)]">
                       {project.category}
                     </p>
-                    <p className="text-sm leading-relaxed text-[#F5F5F5]/90">
+                    <p className="text-sm leading-relaxed text-[var(--fg-soft)]">
                       {project.summary}
                     </p>
                   </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-[rgba(255,255,255,0.12)] pt-3 editorial-index text-[10px] text-[#F5F5F5]">
+                  <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3 editorial-index text-[10px] text-[var(--fg)]">
                     <span>CASE STUDY</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </div>
@@ -266,9 +266,9 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
                 data-grid-card
                 data-cursor="view"
                 onClick={() => openProject(project)}
-                className="group relative flex cursor-pointer flex-col justify-between border border-[rgba(255,255,255,0.12)] bg-[#0E0E0E] text-left transition-colors duration-300 hover:border-[#FFFFFF]"
+                className="group relative flex cursor-pointer flex-col justify-between border border-[var(--border)] bg-[var(--surface)] text-left transition-colors duration-300 hover:border-[var(--fg)]"
               >
-                <div className="editorial-frame relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden border-b border-[rgba(255,255,255,0.12)]">
+                <div className="editorial-frame relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden border-b border-[var(--border)]">
                   {project.coverMediaUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -303,9 +303,9 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-20 flex translate-y-full items-center justify-center bg-[#FFFFFF]/95 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
+                    className="pointer-events-none absolute inset-0 z-20 flex translate-y-full items-center justify-center bg-[var(--cta-bg)]/95 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0"
                   >
-                    <span className="inline-flex items-center gap-2 editorial-index text-[11px] font-medium text-[#050505]">
+                    <span className="inline-flex items-center gap-2 editorial-index text-[11px] font-medium text-[var(--cta-fg)]">
                       VIEW CASE STUDY
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
@@ -314,19 +314,19 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <p className="editorial-index mb-2 text-[10px] text-[#8A8A8A]">
+                    <p className="editorial-index mb-2 text-[10px] text-[var(--muted)]">
                       {project.category}
                     </p>
-                    <p className="text-sm leading-relaxed text-[#F5F5F5]/90">
+                    <p className="text-sm leading-relaxed text-[var(--fg-soft)]">
                       {project.summary}
                     </p>
                     {project.note && (
-                      <p className="mt-2 editorial-index text-[9px] text-[#8A8A8A]">
+                      <p className="mt-2 editorial-index text-[9px] text-[var(--muted)]">
                         * {project.note}
                       </p>
                     )}
                   </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-[rgba(255,255,255,0.12)] pt-3 editorial-index text-[10px] text-[#F5F5F5]">
+                  <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3 editorial-index text-[10px] text-[var(--fg)]">
                     <span>INSPECT BUILD</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </div>
@@ -341,7 +341,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
             type="button"
             data-cursor="link"
             onClick={() => setShowAll((prev) => !prev)}
-            className="btn-wipe btn-wipe-dark cursor-pointer px-8 py-4 editorial-index text-[11px]"
+            className="btn-wipe btn-wipe-dark min-h-[44px] w-full cursor-pointer px-8 py-4 editorial-index text-[11px] sm:w-auto"
           >
             {showAll ? "COLLAPSE TO STRIP" : `SEE ALL WORKS (${projects.length})`}
           </button>
@@ -355,26 +355,26 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-title"
-          className="fixed inset-0 z-80 flex justify-end bg-black/80"
+          className="fixed inset-0 z-80 flex justify-end bg-[var(--overlay-scrim)]"
           onClick={() => setSelected(null)}
         >
           <div
             ref={drawerPanelRef}
-            className="relative flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-[rgba(255,255,255,0.2)] bg-[#050505] p-6 will-change-transform sm:p-10"
+            className="relative flex h-[100dvh] w-full max-w-2xl flex-col overflow-y-auto border-l border-[var(--border-strong)] bg-[var(--bg)] p-4 text-[var(--fg)] will-change-transform sm:p-8 md:p-10"
             onClick={(e) => e.stopPropagation()}
           >
             <div
               data-drawer-item
-              className="mb-8 flex items-start justify-between gap-4 border-b border-[rgba(255,255,255,0.12)] pb-6"
+              className="mb-8 flex items-start justify-between gap-4 border-b border-[var(--border)] pb-6"
             >
               <div>
-                <p className="editorial-index mb-2 text-[10px] text-[#8A8A8A]">
+                <p className="editorial-index mb-2 text-[10px] text-[var(--muted)]">
                   {selected.indexLabel} / {totalLabel} · {selected.category} ·{" "}
                   {selected.status.replace("_", " ")}
                 </p>
                 <h3
                   id="case-study-title"
-                  className="font-display text-4xl font-bold uppercase text-[#F5F5F5] sm:text-5xl"
+                  className="font-display text-4xl font-bold uppercase text-[var(--fg)] sm:text-5xl"
                 >
                   {selected.title}
                 </h3>
@@ -384,7 +384,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
                 data-cursor="link"
                 onClick={() => setSelected(null)}
                 aria-label="Close case study drawer"
-                className="btn-wipe btn-wipe-dark flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center"
+                className="btn-wipe btn-wipe-dark flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -393,7 +393,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
             {selected.note && (
               <div
                 data-drawer-item
-                className="mb-6 border border-[rgba(255,255,255,0.2)] bg-[#0E0E0E] p-4 editorial-index text-[10px] text-[#F5F5F5]"
+                className="mb-6 border border-[var(--border-medium)] bg-[var(--surface)] p-4 editorial-index text-[10px] text-[var(--fg-cream)]"
               >
                 NOTE: {selected.note}
               </div>
@@ -403,7 +403,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
             {(selected.coverMediaUrl || selected.galleryMedia.length > 0) && (
               <div data-drawer-item className="mb-8 space-y-3">
                 {selected.coverMediaUrl && (
-                  <div className="aspect-[16/10] w-full overflow-hidden border border-[rgba(255,255,255,0.14)] bg-[#0E0E0E]">
+                  <div className="aspect-[16/10] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                     <SafeMediaImage
                       src={selected.coverMediaUrl}
                       alt={selected.coverMediaAlt}
@@ -418,7 +418,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
                     {selected.galleryMedia.map((img, i) => (
                       <div
                         key={`${img.url}-${i}`}
-                        className="aspect-[16/10] w-full overflow-hidden border border-[rgba(255,255,255,0.12)] bg-[#0E0E0E]"
+                        className="aspect-[16/10] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface)]"
                       >
                         <SafeMediaImage
                           src={img.url}
@@ -433,7 +433,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
               </div>
             )}
 
-            <div className="divide-y divide-[rgba(255,255,255,0.12)]">
+            <div className="divide-y divide-[var(--border)]">
               {[
                 { label: "PROBLEM", body: selected.problem },
                 { label: "SOLUTION", body: selected.solution },
@@ -441,11 +441,11 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
                 { label: "CONTRIBUTION", body: selected.contribution },
               ].map((block, idx) => (
                 <div key={block.label} data-drawer-item className="py-6 first:pt-0">
-                  <h4 className="editorial-index mb-2 text-[10px] text-[#8A8A8A]">
+                  <h4 className="editorial-index mb-2 text-[10px] text-[var(--muted)]">
                     ■ {String(idx + 1).padStart(2, "0")} / {block.label}
                   </h4>
                   <p
-                    className={`whitespace-pre-line leading-relaxed text-[#F5F5F5] ${
+                    className={`whitespace-pre-line leading-relaxed text-[var(--fg-soft)] ${
                       block.label === "SOLUTION" && block.body.includes("\n")
                         ? "font-mono-label text-xs sm:text-[13px] tracking-[0.01em]"
                         : "text-sm sm:text-base"
@@ -457,14 +457,14 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
               ))}
 
               <div data-drawer-item className="py-6">
-                <h4 className="editorial-index mb-3 text-[10px] text-[#8A8A8A]">
+                <h4 className="editorial-index mb-3 text-[10px] text-[var(--muted)]">
                   ■ 05 / STACK
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {selected.stackTags.map((tag) => (
                     <span
                       key={tag}
-                      className="border border-[rgba(255,255,255,0.2)] bg-[#0E0E0E] px-3 py-1 editorial-index text-[10px] text-[#F5F5F5]"
+                      className="border border-[var(--border-medium)] bg-[var(--surface)] px-3 py-1 editorial-index text-[10px] text-[var(--fg-cream)]"
                     >
                       {tag}
                     </span>
@@ -475,7 +475,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
 
             <div
               data-drawer-item
-              className="mt-8 flex flex-wrap gap-3 border-t border-[rgba(255,255,255,0.12)] pt-6"
+              className="mt-8 flex flex-wrap gap-3 border-t border-[var(--border)] pt-6"
             >
               <Link
                 href={`/work/${encodeURIComponent(selected.slug)}`}
@@ -528,7 +528,7 @@ export function WorkSection({ projects }: { projects: PortfolioProject[] }) {
                 </a>
               )}
               {!safeHref(selected.liveUrl) && !safeHref(selected.repoUrl) && (
-                <span className="editorial-index text-[10px] text-[#8A8A8A]">
+                <span className="editorial-index text-[10px] text-[var(--muted)]">
                   PRIVATE / INTERNAL DEPLOYMENT
                 </span>
               )}

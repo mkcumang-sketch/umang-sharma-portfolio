@@ -28,6 +28,8 @@ export default async function AdminLayout({
   void requestHeaders.get("x-nonce");
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#F5F5F5]">{children}</div>
+    <div className="min-h-[100dvh] overflow-x-clip bg-[var(--bg)] text-[var(--fg)]">
+      {children}
+    </div>
   );
 }

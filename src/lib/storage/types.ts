@@ -29,6 +29,7 @@ export interface StorageSaveResult {
 export interface StorageAdapter {
   readonly provider: string;
   save(storageKey: string, data: Buffer, mimeType: string): Promise<StorageSaveResult>;
+  read(storageKey: string): Promise<Buffer | null>;
   delete(storageKey: string): Promise<void>;
   getUrl(storageKey: string): string;
 }

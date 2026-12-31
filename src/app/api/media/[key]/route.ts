@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { LocalStorageAdapter } from "@/lib/storage/local";
+import { getStorageAdapter } from "@/lib/storage";
 
 const STRICT_MEDIA_KEY_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/;
 
@@ -25,9 +25,16 @@ export async function GET(
 
   let data: Buffer | null;
   try {
-    const adapter = new LocalStorageAdapter();
+    const adapter = getStorageAdapter();
     data = await adapter.read(key);
-  } catch {
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "";
+    if (/missing env vars|Unsupported STORAGE_PROVIDER/i.test(msg)) {
+      return NextResponse.json(
+        { error: "STORAGE_UNAVAILABLE", message: "Object storage is not configured." },
+        { status: 503 },
+      );
+    }
     return NextResponse.json(
       { error: "INVALID_KEY", message: "Invalid media key." },
       { status: 400 },

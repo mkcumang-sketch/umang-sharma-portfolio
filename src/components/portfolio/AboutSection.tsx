@@ -111,23 +111,23 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
     <section
       id="about"
       ref={sectionRef}
-      className="min-h-screen w-full bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-32"
+      className="min-h-[100dvh] w-full bg-transparent px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-12 lg:py-32"
     >
       <div className="mx-auto max-w-360">
         {/* Top manifesto split with progressive word opacity scrub */}
         <div
           ref={curtainHeaderRef}
-          className="grid grid-cols-1 gap-8 border-b border-[rgba(255,255,255,0.12)] pb-16 will-change-transform lg:grid-cols-12"
+          className="grid grid-cols-1 gap-8 border-b border-[var(--border)] pb-16 will-change-transform lg:grid-cols-12"
         >
           <div className="lg:col-span-3">
-            <span className="editorial-index text-white">
+            <span className="editorial-index text-[var(--fg)]">
               ■ 01 / ABOUT
             </span>
           </div>
           <div className="lg:col-span-9">
             <h2
               ref={manifestoRef}
-              className="display-heading font-bold uppercase text-[#F5F0E6]"
+              className="display-heading font-bold uppercase text-[var(--fg-cream)]"
             >
               {manifestoWords.map((word, index) => (
                 <span
@@ -143,15 +143,15 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
         </div>
 
         {/* Alternating split 1 */}
-        <div className="grid grid-cols-1 gap-10 border-b border-[rgba(255,255,255,0.12)] py-16 lg:grid-cols-12 lg:items-center lg:py-24">
-          <div className="border-l-2 border-white pl-5 lg:col-span-6 lg:pl-8 lg:pr-12">
-            <p className="editorial-index mb-4 text-white">
+        <div className="grid grid-cols-1 gap-10 border-b border-[var(--border)] py-16 lg:grid-cols-12 lg:items-center lg:py-24">
+          <div className="border-l-2 border-[var(--fg)] pl-5 lg:col-span-6 lg:pl-8 lg:pr-12">
+            <p className="editorial-index mb-4 text-[var(--fg)]">
               01.A / PRACTICE
             </p>
-            <h3 className="font-display mb-5 text-3xl font-bold uppercase leading-[1.08] text-white sm:text-4xl">
+            <h3 className="font-display mb-5 text-3xl font-bold uppercase leading-[1.08] text-[var(--fg)] sm:text-4xl">
               {settings.aboutSplitOneTitle}
             </h3>
-            <p className="max-w-xl text-[15px] leading-[1.6] text-[#A39F96] md:text-base">
+            <p className="max-w-xl text-[15px] leading-[1.6] text-[var(--muted)] md:text-base">
               {settings.aboutSplitOneBody}
             </p>
           </div>
@@ -160,7 +160,7 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
               ref={(el) => {
                 frameRefs.current[0] = el;
               }}
-              className="mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden border border-[rgba(255,255,255,0.14)] bg-[#0E0E0E] will-change-transform"
+              className="mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden border border-[var(--border)] bg-[var(--surface)] will-change-transform"
             >
               <SafeMediaImage
                 src={settings.aboutFrame1Media?.url}
@@ -175,13 +175,13 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
         </div>
 
         {/* Alternating split 2 */}
-        <div className="grid grid-cols-1 gap-10 border-b border-[rgba(255,255,255,0.12)] py-16 lg:grid-cols-12 lg:items-center lg:py-24">
+        <div className="grid grid-cols-1 gap-10 border-b border-[var(--border)] py-16 lg:grid-cols-12 lg:items-center lg:py-24">
           <div className="order-2 lg:order-1 lg:col-span-6">
             <div
               ref={(el) => {
                 frameRefs.current[1] = el;
               }}
-              className="mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden border border-[rgba(255,255,255,0.14)] bg-[#0E0E0E] will-change-transform"
+              className="mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden border border-[var(--border)] bg-[var(--surface)] will-change-transform"
             >
               <SafeMediaImage
                 src={settings.aboutFrame2Media?.url}
@@ -193,25 +193,25 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
               />
             </div>
           </div>
-          <div className="order-1 border-l-2 border-white pl-5 lg:order-2 lg:col-span-6 lg:pl-8">
-            <p className="editorial-index mb-4 text-white">
+          <div className="order-1 border-l-2 border-[var(--fg)] pl-5 lg:order-2 lg:col-span-6 lg:pl-8">
+            <p className="editorial-index mb-4 text-[var(--fg)]">
               01.B / PRINCIPLES
             </p>
-            <h3 className="font-display mb-6 text-3xl font-bold uppercase leading-[1.08] text-white sm:text-4xl">
+            <h3 className="font-display mb-6 text-3xl font-bold uppercase leading-[1.08] text-[var(--fg)] sm:text-4xl">
               {settings.aboutSplitTwoTitle}
             </h3>
             <ul className="space-y-4">
               {settings.aboutSplitTwoBullets.map((bullet, i) => (
                 <li
                   key={bullet}
-                  className="flex items-start gap-3 text-[15px] leading-[1.65] text-[#F5F0E6] md:text-base"
+                  className="flex items-start gap-3 text-[15px] leading-[1.65] text-[var(--fg-cream)] md:text-base"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-2 inline-block h-2 w-2 shrink-0 bg-white"
+                    className="mt-2 inline-block h-2 w-2 shrink-0 bg-[var(--fg)]"
                   />
                   <span>
-                    <span className="editorial-index mr-2 text-white">
+                    <span className="editorial-index mr-2 text-[var(--fg)]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {bullet}
@@ -224,26 +224,26 @@ export function AboutSection({ settings }: { settings: PortfolioSettings }) {
 
         {/* Workflow strip */}
         <div className="pt-12">
-          <p className="editorial-index mb-5 text-white">
+          <p className="editorial-index mb-5 text-[var(--fg)]">
             01.C / WORKFLOW PIPELINE
           </p>
             <ol
             ref={workflowRef}
-            className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[3px] border border-white/12 bg-[#050505] p-6"
+            className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[3px] border border-[var(--border)] bg-[var(--surface)] p-6"
           >
             {settings.workflowSteps.map((step, index) => (
               <li
                 key={step}
                 data-step
-                className="flex items-center gap-3 editorial-index text-[11px] text-[#F5F0E6]"
+                className="flex items-center gap-3 editorial-index text-[11px] text-[var(--fg-cream)]"
               >
                 <span
                   aria-hidden="true"
-                  className="inline-block h-1.5 w-1.5 bg-white"
+                  className="inline-block h-1.5 w-1.5 bg-[var(--fg)]"
                 />
                 <span>{step}</span>
                 {index < settings.workflowSteps.length - 1 && (
-                  <span aria-hidden="true" className="ml-2 text-white/50">
+                  <span aria-hidden="true" className="ml-2 text-[var(--fg-subtle)]">
                     →
                   </span>
                 )}

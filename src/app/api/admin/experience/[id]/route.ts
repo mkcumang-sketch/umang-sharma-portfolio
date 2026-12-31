@@ -1,6 +1,6 @@
-import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import {
+  formatZodIssues,
   handleAdminApiError,
   parseJsonBody,
   safeRequestMeta,
@@ -11,6 +11,7 @@ import {
   verifyCsrfOrigin,
 } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
+import { revalidatePortfolio } from "@/lib/revalidate-portfolio";
 import { logAuditEvent } from "@/lib/security/audit";
 import { cuidIdSchema, experienceSchema } from "@/lib/validation";
 
@@ -41,7 +42,10 @@ export async function PUT(
     const validated = experienceSchema.safeParse(parsedBody.data);
     if (!validated.success) {
       return NextResponse.json(
-        { error: "VALIDATION_FAILED", message: "Invalid experience payload." },
+        {
+          error: "VALIDATION_FAILED",
+          message: formatZodIssues(validated.error),
+        },
         { status: 400 },
       );
     }
@@ -76,7 +80,7 @@ export async function PUT(
       return exp;
     });
 
-    revalidatePath("/");
+    revalidatePortfolio();
     return NextResponse.json({ experience: updated }, { status: 200 });
   } catch (error) {
     return handleAdminApiError(error);
@@ -125,7 +129,7 @@ export async function DELETE(
       });
     });
 
-    revalidatePath("/");
+    revalidatePortfolio();
     return NextResponse.json({ ok: true }, { status: 200 });
   } catch (error) {
     return handleAdminApiError(error);

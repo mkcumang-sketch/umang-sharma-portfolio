@@ -14,7 +14,7 @@ export function PageShell({
   return (
     <MotionProvider>
       <CustomCursor />
-      <div className="flex min-h-screen flex-col bg-[#050505] text-[#FFFFFF]">
+      <div className="flex min-h-[100dvh] flex-col bg-[var(--bg)] text-[var(--fg)]">
         <Navbar />
         <main className="relative flex-1 overflow-x-clip">{children}</main>
         <Footer settings={settings} />

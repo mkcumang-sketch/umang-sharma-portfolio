@@ -1,5 +1,6 @@
 import {
   DeleteObjectCommand,
+  GetObjectCommand,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
@@ -123,6 +124,30 @@ export class R2StorageAdapter implements StorageAdapter {
       provider: this.provider,
       url: this.getUrl(safeKey),
     };
+  }
+
+  async read(storageKey: string): Promise<Buffer | null> {
+    const safeKey = assertSafeObjectKey(storageKey);
+
+    try {
+      const response = await this.client.send(
+        new GetObjectCommand({
+          Bucket: this.bucket,
+          Key: safeKey,
+        }),
+      );
+      if (!response.Body) return null;
+      const bytes = await response.Body.transformToByteArray();
+      return Buffer.from(bytes);
+    } catch (err: unknown) {
+      const status = (err as { $metadata?: { httpStatusCode?: number } })
+        ?.$metadata?.httpStatusCode;
+      const name = err instanceof Error ? err.name : "";
+      if (status === 404 || name === "NoSuchKey" || name === "NotFound") {
+        return null;
+      }
+      throw err;
+    }
   }
 
   async delete(storageKey: string): Promise<void> {

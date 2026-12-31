@@ -123,15 +123,15 @@ export function Preloader() {
       onClick={handleSkip}
       className="fixed inset-0 z-90 flex cursor-pointer items-center justify-center overflow-hidden"
     >
-      {/* Top & bottom graphite curtains */}
+      {/* Top & bottom curtains */}
       <div
         ref={topCurtainRef}
-        className="pointer-events-none fixed inset-0 bg-[#050505]"
+        className="pointer-events-none fixed inset-0 bg-[var(--bg)]"
         style={{ clipPath: "inset(0% 0% 50% 0%)" }}
       />
       <div
         ref={bottomCurtainRef}
-        className="pointer-events-none fixed inset-0 bg-[#050505]"
+        className="pointer-events-none fixed inset-0 bg-[var(--bg)]"
         style={{ clipPath: "inset(50% 0% 0% 0%)" }}
       />
 
@@ -140,54 +140,54 @@ export function Preloader() {
         ref={svgRef}
         aria-hidden="true"
         viewBox="0 0 280 340"
-        className="pointer-events-none relative z-10 h-[300px] w-[248px] sm:h-[340px] sm:w-[280px]"
+        className="pointer-events-none relative z-10 h-auto max-h-[65dvh] w-[min(280px,78vw)]"
         fill="none"
       >
         {/* Outer hand-drawn-feel double border */}
         <path
           data-sketch
           d="M16 18 L264 16 L262 324 L18 322 Z"
-          stroke="#F5F5F5"
+          stroke="var(--fg)"
           strokeWidth="1.2"
         />
         <path
           data-sketch
           d="M28 28 L252 30 L252 312 L28 310 Z"
-          stroke="#8A8A8A"
+          stroke="var(--placeholder-muted)"
           strokeWidth="0.6"
         />
 
         {/* Construction crosshairs & extension lines */}
-        <line data-sketch x1="140" y1="6" x2="140" y2="334" stroke="#8A8A8A" strokeWidth="0.5" />
-        <line data-sketch x1="6" y1="170" x2="274" y2="170" stroke="#8A8A8A" strokeWidth="0.5" />
+        <line data-sketch x1="140" y1="6" x2="140" y2="334" stroke="var(--placeholder-muted)" strokeWidth="0.5" />
+        <line data-sketch x1="6" y1="170" x2="274" y2="170" stroke="var(--placeholder-muted)" strokeWidth="0.5" />
 
         {/* Subtle diagonal graphite crosshatching corners */}
-        <path data-sketch d="M28 70 L70 28 M28 90 L90 28 M28 110 L110 28" stroke="#8A8A8A" strokeWidth="0.55" />
-        <path data-sketch d="M210 312 L252 270 M190 312 L252 250 M170 312 L252 230" stroke="#8A8A8A" strokeWidth="0.55" />
+        <path data-sketch d="M28 70 L70 28 M28 90 L90 28 M28 110 L110 28" stroke="var(--placeholder-muted)" strokeWidth="0.55" />
+        <path data-sketch d="M210 312 L252 270 M190 312 L252 250 M170 312 L252 230" stroke="var(--placeholder-muted)" strokeWidth="0.55" />
 
         {/* Minimalist geometric portrait wireframe silhouette */}
         <path
           data-sketch
           d="M140 82 C164 82 178 102 176 128 C174 152 158 168 140 168 C122 168 106 152 104 128 C102 102 116 82 140 82 Z"
-          stroke="#F5F5F5"
+          stroke="var(--fg)"
           strokeWidth="1.3"
         />
         <path
           data-sketch
           d="M84 268 C88 218 112 194 140 194 C168 194 192 218 196 268"
-          stroke="#F5F5F5"
+          stroke="var(--fg)"
           strokeWidth="1.3"
         />
         {/* Inner structural shading lines */}
-        <path data-sketch d="M126 168 L126 196 M154 168 L154 196" stroke="#8A8A8A" strokeWidth="0.8" />
-        <path data-sketch d="M108 124 L172 124" stroke="#8A8A8A" strokeWidth="0.5" />
-        <path data-sketch d="M124 228 L156 228 M116 244 L164 244" stroke="#8A8A8A" strokeWidth="0.55" />
+        <path data-sketch d="M126 168 L126 196 M154 168 L154 196" stroke="var(--placeholder-muted)" strokeWidth="0.8" />
+        <path data-sketch d="M108 124 L172 124" stroke="var(--placeholder-muted)" strokeWidth="0.5" />
+        <path data-sketch d="M124 228 L156 228 M116 244 L164 244" stroke="var(--placeholder-muted)" strokeWidth="0.55" />
 
         {/* Architectural registration corner marks */}
-        <path data-sketch d="M8 26 L8 8 L26 8" stroke="#FFFFFF" strokeWidth="1.2" />
-        <path data-sketch d="M254 8 L272 8 L272 26" stroke="#FFFFFF" strokeWidth="1.2" />
-        <path data-sketch d="M272 314 L272 332 L254 332" stroke="#FFFFFF" strokeWidth="1.2" />
-        <path data-sketch d="M26 332 L8 332 L8 314" stroke="#FFFFFF" strokeWidth="1.2" />
+        <path data-sketch d="M8 26 L8 8 L26 8" stroke="var(--fg)" strokeWidth="1.2" />
+        <path data-sketch d="M254 8 L272 8 L272 26" stroke="var(--fg)" strokeWidth="1.2" />
+        <path data-sketch d="M272 314 L272 332 L254 332" stroke="var(--fg)" strokeWidth="1.2" />
+        <path data-sketch d="M26 332 L8 332 L8 314" stroke="var(--fg)" strokeWidth="1.2" />
       </svg>
 
       {/* Unveiled wordmark */}
@@ -195,12 +195,12 @@ export function Preloader() {
         ref={wordmarkRef}
         className="pointer-events-none fixed z-20 px-6 text-center opacity-0"
       >
-        <span className="font-display block text-4xl font-bold uppercase text-[#FFFFFF] sm:text-6xl">
+        <span className="font-display block text-4xl font-bold uppercase text-[var(--fg)] sm:text-6xl">
           UMANG SHARMA
         </span>
       </div>
 
-      <span className="editorial-index pointer-events-none fixed bottom-8 z-20 text-[#8A8A8A]">
+      <span className="editorial-index pointer-events-none fixed bottom-8 z-20 text-[var(--muted)]">
         CLICK OR ESC TO SKIP
       </span>
     </div>

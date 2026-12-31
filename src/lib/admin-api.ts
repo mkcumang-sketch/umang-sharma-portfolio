@@ -1,10 +1,25 @@
 import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
+import type { z } from "zod";
 import { AuthGuardError } from "@/lib/auth-guards";
 import { hashIp } from "@/lib/security/crypto";
 import { extractClientIp } from "@/lib/security/rate-limit";
 
 export const DEFAULT_MAX_JSON_BYTES = 64 * 1024; // 64 KiB
+
+/**
+ * Formats Zod validation issues into a concise, human-readable message
+ * so admin forms show exact field errors instead of failing generically.
+ */
+export function formatZodIssues(error: z.ZodError): string {
+  const details = error.issues.slice(0, 4).map((issue) => {
+    const path = issue.path.length > 0 ? issue.path.join(".") : "payload";
+    return `${path}: ${issue.message}`;
+  });
+  return details.length > 0
+    ? `Validation failed — ${details.join("; ")}`
+    : "Invalid payload.";
+}
 
 export function safeRequestMeta(request: Request): {
   ipHash: string | null;
@@ -109,6 +124,38 @@ export function handleAdminApiError(error: unknown): NextResponse {
 
   const errorName = error instanceof Error ? error.name : "";
   const errorMessage = error instanceof Error ? error.message : "";
+  const isStorageReadOnly =
+    code === "EROFS" ||
+    code === "EACCES" ||
+    code === "EPERM" ||
+    /read-only file system/i.test(errorMessage);
+  const isStorageConfigError =
+    /STORAGE_PROVIDER|R2_ACCOUNT_ID|R2_ACCESS_KEY_ID|R2_SECRET_ACCESS_KEY|R2_BUCKET_NAME/i.test(
+      errorMessage,
+    );
+
+  if (isStorageReadOnly) {
+    return NextResponse.json(
+      {
+        error: "STORAGE_READ_ONLY",
+        message:
+          "Serverless filesystem is read-only. Configure STORAGE_PROVIDER=\"r2\" with object storage credentials, or paste an https:// image URL instead.",
+      },
+      { status: 503 },
+    );
+  }
+
+  if (isStorageConfigError) {
+    return NextResponse.json(
+      {
+        error: "STORAGE_UNAVAILABLE",
+        message:
+          "Object storage is not configured on the server. Set STORAGE_PROVIDER=\"r2\" and R2 credentials, or paste an https:// image URL.",
+      },
+      { status: 503 },
+    );
+  }
+
   const isConfigUnavailable =
     errorName === "BetterAuthError" ||
     /BETTER_AUTH_SECRET|TOTP_ENCRYPTION_KEY|IP_HASH_SALT|DATABASE_URL|Environment variable not found/i.test(
@@ -128,6 +175,7 @@ export function handleAdminApiError(error: unknown): NextResponse {
   console.error(
     "[admin-api] Unexpected error:",
     error instanceof Error ? error.name : "UnknownError",
+    code ?? "",
   );
   return NextResponse.json(
     { error: "INTERNAL_ERROR", message: "An unexpected error occurred." },

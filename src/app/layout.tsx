@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { ScrollProgressRail } from "@/components/portfolio/ScrollProgressRail";
 import "./globals.css";
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+
+export const instant = false;
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -58,17 +63,27 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
+
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${geist.variable} ${ibmPlexMono.variable} bg-[#050505] text-[#FFFFFF] antialiased`}
+      suppressHydrationWarning
+      className={`${spaceGrotesk.variable} ${geist.variable} ${ibmPlexMono.variable} bg-[var(--bg)] text-[var(--fg)] antialiased`}
     >
-      <body className="min-h-screen overflow-x-clip bg-[#050505] font-sans text-[#FFFFFF]">
+      <head>
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
+      </head>
+      <body className="min-h-[100dvh] overflow-x-clip bg-[var(--bg)] font-sans text-[var(--fg)]">
         <AmbientBackdrop />
         <ScrollProgressRail />
         <div className="relative z-10">{children}</div>

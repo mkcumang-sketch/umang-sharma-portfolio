@@ -33,8 +33,8 @@ export function StackLayer({
   children,
   zClass = "z-10",
   zIndex,
-  minHeightClass = "min-h-screen",
-  bgClass = "bg-[#07090F]",
+  minHeightClass = "min-h-[100dvh]",
+  bgClass = "bg-[var(--surface)]",
   className = "",
   first = false,
   recede = true,
@@ -88,7 +88,7 @@ export function StackLayer({
 
   const sheetClasses = first
     ? ""
-    : "stack-deck-sheet rounded-t-[32px] border-t border-white/10 shadow-[0_-12px_32px_rgba(0,0,0,0.6)] md:rounded-t-[48px]";
+    : "stack-deck-sheet rounded-t-[32px] border-t border-[var(--border)] shadow-[var(--sheet-shadow)] md:rounded-t-[48px]";
 
   const motionEnabled = !prefersReduced && recede;
 
@@ -114,12 +114,12 @@ export function StackLayer({
         <div className="flex w-full flex-1 flex-col">{children}</div>
       )}
 
-      {/* Lightweight solid black overlay — zero GPU filter repaint */}
+      {/* Lightweight solid scrim overlay — zero GPU filter repaint */}
       {motionEnabled && (
         <motion.div
           aria-hidden="true"
           style={{ opacity: scrimOpacity }}
-          className="pointer-events-none absolute inset-0 z-20 bg-black will-change-opacity"
+          className="pointer-events-none absolute inset-0 z-20 bg-[var(--stack-scrim)] will-change-opacity"
         />
       )}
     </div>

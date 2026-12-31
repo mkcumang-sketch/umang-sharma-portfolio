@@ -57,24 +57,24 @@ export function StatementFlip() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-[rgba(0,0,0,0.12)] bg-[#050505]"
+      className="relative overflow-hidden border-b border-[var(--invert-border)] bg-[var(--bg)]"
     >
       <div
         ref={surfaceRef}
-        className="flex min-h-[82svh] items-center justify-center bg-[#FFFFFF] px-5 py-24 text-[#050505] will-change-transform sm:px-8 lg:px-12"
+        className="flex min-h-[72dvh] items-center justify-center bg-[var(--invert-bg)] px-4 py-20 text-[var(--invert-fg)] will-change-transform sm:min-h-[82dvh] sm:px-6 md:px-10 lg:px-12 lg:py-24"
       >
         <div
           ref={copyRef}
-          className="mx-auto flex max-w-5xl flex-col items-center text-center"
+          className="mx-auto flex w-full max-w-5xl flex-col items-center text-center"
         >
-          <p className="editorial-index mb-8 text-[#555555]">
+          <p className="editorial-index mb-8 text-[var(--invert-muted)]">
             ■ 04 / BUILT TO LAST
           </p>
           <h2
-            className="font-display mb-10 font-bold uppercase text-[#050505]"
+            className="font-display mb-10 max-w-full font-bold uppercase text-[var(--invert-fg)]"
             style={{
-              fontSize: "clamp(2.8rem, 7.2vw, 6.2rem)",
-              lineHeight: 0.88,
+              fontSize: "clamp(2rem, 7.2vw, 6.2rem)",
+              lineHeight: 0.9,
               letterSpacing: "-0.04em",
             }}
           >
@@ -84,7 +84,7 @@ export function StatementFlip() {
             <br />
             REAL OPERATIONS.
           </h2>
-          <p className="mb-12 max-w-xl text-sm leading-relaxed text-[#050505]/70 sm:text-base">
+          <p className="mb-12 max-w-xl text-sm leading-relaxed text-[var(--invert-muted)] sm:text-base">
             If your workflow, storefront, or internal platform needs reliable
             engineering without bloat or guesswork, let&apos;s scope the system cleanly.
           </p>
